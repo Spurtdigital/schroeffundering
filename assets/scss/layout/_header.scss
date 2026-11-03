@@ -1,0 +1,50 @@
+.header {
+	&__toggle {
+		cursor: pointer;
+		height: 28px;
+		position: relative;
+		width: 28px;
+		span {
+			background-color: $primary;
+			height: 2px;
+			left: 50%;
+			position: absolute;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			transition: background-color 0s ease 0.3s;
+			width: 28px;
+			&:before,
+			&:after {
+				background-color: $primary;
+				content: '';
+				height: 100%;
+				left: 0;
+				position: absolute;
+				width: 100%;
+			}
+			&:before {
+				top: -7px;
+				transition: top 0.3s ease 0.3s, transform 0.3s ease;
+			}
+			&:after {
+				bottom: -7px;
+				transition: bottom 0.3s ease 0.3s, transform 0.3s ease;
+			}
+		}
+		&.is-active {
+			span {
+				background-color: rgba(0, 0, 0, 0);
+				&:before {
+					top: 0;
+					transform: rotate(45deg);
+					transition: top 0.3s ease, transform 0.3s ease 0.3s;
+				}
+				&:after {
+					bottom: 0;
+					transform: rotate(-45deg);
+					transition: bottom 0.3s ease, transform 0.3s ease 0.3s;
+				}
+			}
+		}
+	}
+}

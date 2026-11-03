@@ -1,0 +1,32 @@
+{
+    "name": "creators",
+    "version": "1.0.0",
+    "description": "Snel en lichtgewicht WordPress basisthema door Spurt Digital.",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "watch": "vite build --watch",
+        "preview": "vite preview"
+    },
+    "browserslist": [
+        "last 2 versions",
+        "> 1%",
+        "not dead"
+    ],
+    "dependencies": {
+        "@fancyapps/ui": "^6.1.15",
+        "bootstrap": "^5.3.8",
+        "jquery": "^4.0.0",
+        "swiper": "^14.4.0"
+    },
+    "devDependencies": {
+        "@fullhuman/postcss-purgecss": "^8.0.0",
+        "autoprefixer": "^10.6.2",
+        "postcss": "^8.5.32",
+        "sass": "^1.107.1",
+        "vite": "^8.3.5"
+    },
+    "author": "Spurt Digital",
+    "license": "MIT"
+}

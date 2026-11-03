@@ -1,0 +1,26 @@
+// --- UTILS
+@import "bootstrap/scss/functions";
+@import "utils/variables";
+@import "utils/variables-dark";
+@import "utils/functions";
+@import "utils/mixins";
+
+// --- VENDORS
+@import "@fancyapps/ui/dist/fancybox/fancybox.css";
+@import "vendors/bootstrap";
+
+// --- BASE
+@import "base/reset";
+@import "base/type";
+@import "base/fonts";
+
+// --- COMPONENTS
+@import "components/buttons";
+
+// --- LAYOUT
+@import "layout/header";
+@import "layout/footer";
+@import "layout/panel";
+
+// --- PAGES
+// (voeg hier page-specifieke imports toe)
