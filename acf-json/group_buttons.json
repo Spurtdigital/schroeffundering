@@ -36,6 +36,7 @@
                         "outline-primary": "Outline Primary",
                         "outline-secondary": "Outline Secondary",
                         "outline-dark": "Outline Dark",
+                        "outline-light": "Outline Light",
                         "dark": "Dark",
                         "light": "Light"
                     },

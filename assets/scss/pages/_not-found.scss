@@ -1,0 +1,67 @@
+.not-found {
+	&-badge {
+		display: inline-block;
+		font-size: 12px;
+		line-height: 1;
+		font-weight: 600;
+		padding: 6px 10px;
+	}
+
+	&-subtitle {
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	&-title {
+		letter-spacing: -.02em;
+		line-height: 1.05;
+		max-width: 520px;
+	}
+
+	&-text {
+		max-width: 420px;
+		opacity: .8;
+	}
+
+	&-search {
+		max-width: 440px;
+
+		&-input {
+			font-size: 14px;
+		}
+	}
+
+	&-media {
+		min-height: 360px;
+	}
+
+	&-number {
+		bottom: -.1em;
+		color: $white;
+		font-family: $display-font-family;
+		font-size: 280px;
+		font-weight: 800;
+		left: 50%;
+		letter-spacing: -.04em;
+		line-height: 1;
+		opacity: .05;
+		pointer-events: none;
+		position: absolute;
+		transform: translateX(-50%);
+		user-select: none;
+	}
+
+	&-image {
+		height: auto;
+		max-height: 440px;
+		width: auto;
+	}
+
+	&-more {
+		font-size: 14px;
+
+		&:hover {
+			color: $primary !important;
+		}
+	}
+}

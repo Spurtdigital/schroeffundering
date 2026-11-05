@@ -1,0 +1,288 @@
+{
+    "key": "group_theme_options",
+    "title": "Thema opties",
+    "fields": [
+        {
+            "key": "field_theme_options_tab_header",
+            "label": "Header",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_header",
+            "label": "Header",
+            "name": "header",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_header_buttons",
+                    "label": "Buttons",
+                    "name": "buttons",
+                    "type": "clone",
+                    "instructions": "Bijv. \"Offerte aanvragen\" met kleur Secondary.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "clone": [
+                        "field_buttons"
+                    ],
+                    "display": "seamless",
+                    "layout": "block",
+                    "prefix_label": 0,
+                    "prefix_name": 0
+                }
+            ]
+        },
+        {
+            "key": "field_theme_options_tab_footer",
+            "label": "Footer",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_footer",
+            "label": "Footer",
+            "name": "footer",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_footer_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Witte tekst, bijv. \"Klaar om te bouwen?\"",
+                    "required": 0,
+                    "default_value": "Klaar om te bouwen?"
+                },
+                {
+                    "key": "field_footer_highlight",
+                    "label": "Titel (accent)",
+                    "name": "highlight",
+                    "type": "text",
+                    "instructions": "Oranje tekst achter de titel, bijv. \"Wij zorgen voor de basis.\"",
+                    "required": 0,
+                    "default_value": "Wij zorgen voor de basis."
+                },
+                {
+                    "key": "field_footer_buttons",
+                    "label": "Buttons",
+                    "name": "buttons",
+                    "type": "clone",
+                    "instructions": "Gebruik voor het telefoonnummer een link als tel:0547745678 met kleur Outline Light.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "clone": [
+                        "field_buttons"
+                    ],
+                    "display": "seamless",
+                    "layout": "block",
+                    "prefix_label": 0,
+                    "prefix_name": 0
+                }
+            ]
+        },
+        {
+            "key": "field_theme_options_tab_not_found",
+            "label": "404",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_not_found",
+            "label": "404 pagina",
+            "name": "not_found",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_not_found_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "default_value": "Fout 404",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_not_found_subtitle",
+                    "label": "Subtitel",
+                    "name": "subtitle",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "default_value": "Pagina niet gevonden",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_not_found_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "default_value": "Deze pagina staat niet op"
+                },
+                {
+                    "key": "field_not_found_highlight",
+                    "label": "Titel (accent)",
+                    "name": "highlight",
+                    "type": "text",
+                    "instructions": "Oranje tekst achter de titel.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "default_value": "een stevige fundering"
+                },
+                {
+                    "key": "field_not_found_text",
+                    "label": "Tekst",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 3,
+                    "new_lines": "",
+                    "default_value": "De pagina is verplaatst of bestaat niet meer. Zoek wat je nodig hebt of kies hieronder een toepassing."
+                },
+                {
+                    "key": "field_not_found_image",
+                    "label": "Afbeelding",
+                    "name": "image",
+                    "type": "image",
+                    "instructions": "Uitgesneden foto (transparante PNG/WebP) rechts in de hero.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "return_format": "id",
+                    "preview_size": "thumbnail",
+                    "library": "all"
+                },
+                {
+                    "key": "field_not_found_buttons",
+                    "label": "Buttons",
+                    "name": "buttons",
+                    "type": "clone",
+                    "instructions": "Bijv. \"← Naar de homepagina\" en \"App de monteur\" met kleur Outline Light.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "clone": [
+                        "field_buttons"
+                    ],
+                    "display": "seamless",
+                    "layout": "block",
+                    "prefix_label": 0,
+                    "prefix_name": 0
+                },
+                {
+                    "key": "field_not_found_links_title",
+                    "label": "Titel suggesties",
+                    "name": "links_title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "default_value": "Misschien zocht je dit"
+                },
+                {
+                    "key": "field_not_found_links_link",
+                    "label": "Link naast titel",
+                    "name": "links_link",
+                    "type": "link",
+                    "instructions": "Bijv. \"Alle toepassingen\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_not_found_links",
+                    "label": "Suggesties",
+                    "name": "links",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "min": 0,
+                    "max": 4,
+                    "button_label": "Suggestie toevoegen",
+                    "sub_fields": [
+                        {
+                            "key": "field_not_found_links_item_link",
+                            "label": "Link",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_not_found_links_item_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "Bijv. \"Van aanbouw tot tiny house\".",
+                            "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-thema-velden"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1793736780
+}

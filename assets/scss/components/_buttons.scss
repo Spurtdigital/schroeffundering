@@ -148,6 +148,16 @@
         $active-background: tint-color($value, $btn-active-bg-tint-amount),
         $active-border: tint-color($value, $btn-active-border-tint-amount)
       );
+    } @else if $color == "primary" {
+      // Oranje haalt de 4.5 contrast-ratio niet met wit; forceer witte tekst
+      @include button-variant(
+        $value,
+        $value,
+        $color: $white,
+        $hover-color: $white,
+        $active-color: $white,
+        $disabled-color: $white
+      );
     } @else {
       @include button-variant($value, $value);
     }
@@ -156,7 +166,11 @@
 
 @each $color, $value in $theme-colors {
   .btn-outline-#{$color} {
-    @include button-outline-variant($value);
+    @if $color == "primary" {
+      @include button-outline-variant($value, $color-hover: $white, $active-color: $white);
+    } @else {
+      @include button-outline-variant($value);
+    }
   }
 }
 // scss-docs-end btn-variant-loops

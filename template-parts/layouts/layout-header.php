@@ -1,17 +1,21 @@
-<header class="header bg-light py-4">
-	<div class="header-main">
-		<div class="container-sm d-flex justify-content-between align-items-center">
-			<a class="header__logo" href="<?php echo home_url(); ?>"></a>
-			<div class="d-flex justify-content-end align-items-center">
-				<nav class="js-main-nav me-lg-2">
-					<?php creators_hoofdmenu(); ?>
-				</nav>
-				<?php if ( get_field('header_button_link', 'options') ) : ?>
-						<a href="<?php echo get_field( 'header_button_link', 'options' )['url'];?>" class="btn btn-primary me-2 d-flex"><span class="">Gratis&nbsp;</span> bespaaradvies</a>
-				<?php endif; ?>
-				<div class="nav-bar__toggle js-toggle-panel">
+<?php
+$header  = get_field( 'header', 'option' ) ?: [];
+$company = get_field( 'algemeen_bedrijfsnaam', 'option' ) ?: get_bloginfo( 'name' );
+?>
+<header class="header py-lg-3 py-2">
+	<div class="container">
+		<div class="header-bar d-flex justify-content-between align-items-center gap-3 bg-white rounded-4 p-1">
+			<a class="header-logo flex-shrink-0" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( $company ); ?> - home">
+				<img src="<?php echo esc_url( CREATORS_THEME_URI . '/assets/images/schroeffunderingholland-logo.svg' ); ?>" alt="<?php echo esc_attr( $company ); ?>" width="179" height="41">
+			</a>
+			<nav class="header-nav js-main-nav d-none d-xl-block" aria-label="Hoofdmenu">
+				<?php creators_hoofdmenu(); ?>
+			</nav>
+			<div class="header-actions d-flex align-items-center gap-2">
+				<?php spurt_add_btns( $header['buttons'] ?? [], 'header-buttons d-none d-md-flex' ); ?>
+				<button class="header-toggle js-toggle-panel d-xl-none" type="button" aria-label="Menu openen" aria-expanded="false">
 					<span></span>
-				</div>
+				</button>
 			</div>
 		</div>
 	</div>

@@ -22,7 +22,12 @@ const purgeCssPlugin = purgecss({
             /^wpadminbar/,
             /^swiper-/,
             /^spurt-/,
-            /^svg/
+            /^svg/,
+            // WordPress nav menu classes (worden door wp_nav_menu gegenereerd)
+            /^menu-/,
+            /^sub-menu/,
+            /^current-/,
+            "li"
         ],
         // Behoud alle Bootstrap spacing utilities (m-, p-, gap-) met responsive prefixes
         greedy: [

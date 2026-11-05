@@ -16,6 +16,7 @@
 
 // --- COMPONENTS
 @import "components/buttons";
+@import "components/blocks";
 
 // --- LAYOUT
 @import "layout/header";
@@ -24,3 +25,4 @@
 
 // --- PAGES
 // (voeg hier page-specifieke imports toe)
+@import "pages/not-found";

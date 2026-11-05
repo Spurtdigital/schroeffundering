@@ -16,18 +16,27 @@ function creators_topmenu() {
 }
 
 function creators_hoofdmenu() {
-	creators_nav_menu('hoofdmenu', 'js-main-menu d-lg-flex align-items-center reset-list gap-xl-3 gap-2', 2);
+	creators_nav_menu('hoofdmenu', 'header-menu js-main-menu reset-list', 2);
 }
 
-function creators_footermenu() {
-	creators_nav_menu('footermenu', 'columns-2 reset-list', 2);
+/**
+ * Footer menu locaties (location => label). De menunaam wordt als kolomtitel getoond.
+ */
+function creators_footer_menus() {
+	return [
+		'footer_applications' => __( 'Footer: Toepassingen', 'creators' ),
+		'footer_services'     => __( 'Footer: All-in service', 'creators' ),
+		'footer_products'     => __( 'Footer: Producten', 'creators' ),
+		'footer_regions'      => __( 'Footer: Werkgebied', 'creators' ),
+		'footer_company'      => __( 'Footer: Bedrijf', 'creators' ),
+	];
 }
 
-function creators_footermenu2() {
-	creators_nav_menu('footermenu2', 'reset-list', 2);
+function creators_footer_menu($location) {
+	creators_nav_menu($location, 'footer-menu reset-list', 1);
 }
 
 function creators_privacymenu() {
-	creators_nav_menu('privacymenu', 'd-flex reset-list gap-2', 2);
+	creators_nav_menu('privacymenu', 'footer-legal d-flex flex-wrap reset-list', 1);
 }
 

@@ -9,10 +9,8 @@ add_action( 'after_setup_theme', function() {
 	register_nav_menus([
 		'topmenu'   => __( 'topmenu', 'creators' ),
 		'hoofdmenu'   => __( 'Hoofdmenu', 'creators' ),
-		'footermenu'  => __( 'Footer menu', 'creators' ),
-		'footermenu2'  => __( 'Footer menu 2', 'creators' ),
 		'privacymenu' => __( 'Privacy menu', 'creators' ),
-	]);
+	] + creators_footer_menus() );
 } );
 
 add_action( 'after_setup_theme', function() {

@@ -1,0 +1,31 @@
+.block {
+	&-link {
+		transition: box-shadow .2s ease;
+
+		&:hover {
+			box-shadow: $box-shadow;
+		}
+
+		&__title {
+			font-weight: 700;
+		}
+
+		&__text {
+			font-size: 13px;
+			opacity: .7;
+		}
+
+		&__icon {
+			background-color: $light;
+			color: $secondary;
+			height: 36px;
+			transition: background-color .2s ease, color .2s ease;
+			width: 36px;
+		}
+
+		&:hover &__icon {
+			background-color: $primary;
+			color: $white;
+		}
+	}
+}

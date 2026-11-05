@@ -53,25 +53,19 @@ const mq = {
 $(document).on("click", ".js-toggle-panel", function (e) {
     e.preventDefault();
     $(this).toggleClass("is-active");
+    $(this).attr("aria-expanded", $(this).hasClass("is-active"));
     $("body").toggleClass("lock");
-});
-
-// Close Panel
-$(document).on("click", ".js-close-panel", function (e) {
-    e.preventDefault();
-    $(".js-toggle-panel").removeClass("is-active");
-    $("body").removeClass("lock");
 });
 
 var replaceMenu = function () {
     if ($(window).width() < mq.xl) {
-        $(".js-panel").append($(".js-main-menu"));
-        $(".js-panel").append($(".js-header-top-menu"));
+        $(".js-panel-menu").append($(".js-main-menu"));
+        $(".js-panel-menu").append($(".js-header-top-menu"));
     } else {
         $(".js-header-top").append($(".js-header-top-menu"));
         $(".js-main-nav").prepend($(".js-main-menu"));
         $(".js-panel").removeClass("panel-active");
-        $(".js-toggle-panel").removeClass("is-active");
+        $(".js-toggle-panel").removeClass("is-active").attr("aria-expanded", false);
         $("body").removeClass("lock");
     }
 };
