@@ -1,0 +1,123 @@
+.customer-service {
+	&-hero {
+		&-card {
+			min-height: 400px;
+
+			@include bleed;
+		}
+
+		&-text {
+			font-size: 15px;
+			max-width: 520px;
+			opacity: .85;
+		}
+
+		&-image {
+			display: block;
+			height: auto;
+			max-height: 380px;
+			width: auto;
+		}
+	}
+
+	&-search {
+		max-width: 540px;
+
+		&-input {
+			font-size: 14px;
+		}
+	}
+
+	&-popular {
+		font-size: 12px;
+		opacity: .9;
+	}
+
+	&-tag {
+		background-color: rgba($white, .12);
+		color: $white;
+		font-size: 12px;
+		font-weight: 600;
+		padding: 4px 10px;
+		transition: background-color .2s ease;
+
+		&:hover {
+			background-color: $primary;
+			color: $white;
+		}
+	}
+
+	&-arrow {
+		color: $primary;
+		flex-shrink: 0;
+		font-size: 14px;
+		transition: transform .2s ease;
+	}
+
+	&-label {
+		color: $primary;
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	&-count {
+		font-size: 13px;
+		font-weight: 600;
+		opacity: .7;
+	}
+
+	&-intro {
+		font-size: 15px;
+		opacity: .75;
+	}
+
+	&-number {
+		background-color: $orange-100;
+		color: $primary;
+		font-size: 13px;
+		font-weight: 700;
+		height: 44px;
+		min-width: 44px;
+		padding: 0 8px;
+		transition: background-color .2s ease, color .2s ease;
+		width: fit-content;
+	}
+
+	&-topic {
+		&-title {
+			font-size: 18px;
+			font-weight: 700;
+		}
+
+		&-count {
+			font-size: 12px;
+			opacity: .6;
+		}
+	}
+
+	&-articles {
+		border-top: 1px solid $border-color;
+
+		li {
+			border-bottom: 1px solid $border-color;
+
+			&:last-child {
+				border-bottom: 0;
+			}
+		}
+	}
+
+	&-article {
+		font-size: 14px;
+		font-weight: 500;
+		min-height: 48px;
+
+		&:hover {
+			color: $primary !important;
+
+			.customer-service-arrow {
+				transform: translateX(4px);
+			}
+		}
+	}
+}

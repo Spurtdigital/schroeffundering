@@ -99,6 +99,252 @@
             ]
         },
         {
+            "key": "field_theme_options_tab_contact",
+            "label": "Contact",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_contact_options",
+            "label": "Contact",
+            "name": "contact",
+            "type": "group",
+            "instructions": "Nummers, e-mail, adres, KvK en btw staan bij de Algemene opties (NAW-gegevens).",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_contact_options_page",
+                    "label": "Contactpagina",
+                    "name": "page",
+                    "type": "page_link",
+                    "instructions": "Link voor \"Contactformulier\" en \"Offerte\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "post_type": [
+                        "page"
+                    ],
+                    "allow_null": 1,
+                    "allow_archives": 0,
+                    "multiple": 0
+                },
+                {
+                    "key": "field_contact_options_phone_text",
+                    "label": "Tekst bij telefoon",
+                    "name": "phone_text",
+                    "type": "text",
+                    "instructions": "Bijv. \"Werkdagen 08.00 – 17.00\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_contact_options_whatsapp_text",
+                    "label": "Tekst bij WhatsApp",
+                    "name": "whatsapp_text",
+                    "type": "text",
+                    "instructions": "Bijv. \"Stuur ook foto's mee\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_contact_options_email_text",
+                    "label": "Tekst bij e-mail",
+                    "name": "email_text",
+                    "type": "text",
+                    "instructions": "Bijv. \"Offertes en tekeningen\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_contact_options_form_title",
+                    "label": "Titel formulier",
+                    "name": "form_title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Maatwerk binnen 24 uur\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_contact_options_form_text",
+                    "label": "Tekst formulier",
+                    "name": "form_text",
+                    "type": "text",
+                    "instructions": "Bijv. \"Via het formulier\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_contact_options_hours",
+                    "label": "Openingstijden",
+                    "name": "hours",
+                    "type": "repeater",
+                    "instructions": "Maandag t/m zondag in volgorde; vandaag wordt automatisch uitgelicht.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Dag toevoegen",
+                    "min": 0,
+                    "max": 7,
+                    "sub_fields": [
+                        {
+                            "key": "field_contact_options_hours_day",
+                            "label": "Dag",
+                            "name": "day",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        },
+                        {
+                            "key": "field_contact_options_hours_time",
+                            "label": "Tijd",
+                            "name": "time",
+                            "type": "text",
+                            "instructions": "Bijv. \"08.00 – 17.00\" of \"Gesloten\".",
+                            "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_theme_options_tab_usps",
+            "label": "USP's",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_usps",
+            "label": "USP's",
+            "name": "usps",
+            "type": "group",
+            "instructions": "Het blok \"Waarom Schroeffundering Holland\". Wordt getoond waar het in een template staat (o.a. klantenservice).",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_usps_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Waarom Schroeffundering Holland\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_usps_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_usps_text",
+                    "label": "Tekst",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 3
+                },
+                {
+                    "key": "field_usps_items",
+                    "label": "Blokken",
+                    "name": "items",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "block",
+                    "button_label": "Blok toevoegen",
+                    "min": 0,
+                    "max": 4,
+                    "collapsed": "field_usps_items_title",
+                    "sub_fields": [
+                        {
+                            "key": "field_usps_items_badge",
+                            "label": "Badge",
+                            "name": "badge",
+                            "type": "text",
+                            "instructions": "Korte tekst, bijv. \"CE\" of \"100\".",
+                            "required": 0,
+                            "conditional_logic": 0
+                        },
+                        {
+                            "key": "field_usps_items_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        },
+                        {
+                            "key": "field_usps_items_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "rows": 2
+                        },
+                        {
+                            "key": "field_usps_items_featured",
+                            "label": "Uitgelicht",
+                            "name": "featured",
+                            "type": "true_false",
+                            "instructions": "Donkere achtergrond.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "ui": 1,
+                            "default_value": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_usps_list",
+                    "label": "Korte USP's",
+                    "name": "list",
+                    "type": "repeater",
+                    "instructions": "Korte punten met vinkje, o.a. bij het contactformulier.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "USP toevoegen",
+                    "min": 0,
+                    "max": 0,
+                    "sub_fields": [
+                        {
+                            "key": "field_usps_list_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "key": "field_theme_options_tab_not_found",
             "label": "404",
             "name": "",
@@ -182,16 +428,20 @@
                     "default_value": "De pagina is verplaatst of bestaat niet meer. Zoek wat je nodig hebt of kies hieronder een toepassing."
                 },
                 {
-                    "key": "field_not_found_image",
-                    "label": "Afbeelding",
-                    "name": "image",
-                    "type": "image",
-                    "instructions": "Uitgesneden foto (transparante PNG/WebP) rechts in de hero.",
+                    "key": "field_not_found_employee",
+                    "label": "Medewerker",
+                    "name": "employee",
+                    "type": "select",
+                    "instructions": "Kies een medewerker uit Thema opties → Medewerkers.",
                     "required": 0,
                     "conditional_logic": 0,
-                    "return_format": "id",
-                    "preview_size": "thumbnail",
-                    "library": "all"
+                    "choices": {},
+                    "default_value": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0
                 },
                 {
                     "key": "field_not_found_buttons",
@@ -264,6 +514,200 @@
                     ]
                 }
             ]
+        },
+        {
+            "key": "field_theme_options_tab_employees",
+            "label": "Medewerkers",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_employees",
+            "label": "Medewerkers",
+            "name": "employees",
+            "type": "repeater",
+            "instructions": "Foto's van medewerkers die op de site gebruikt worden (404, klantenservice, contact). Bij verwijderen of verslepen verschuift de keuze op pagina's mee.",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "table",
+            "button_label": "Medewerker toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_employees_name",
+            "sub_fields": [
+                {
+                    "key": "field_employees_name",
+                    "label": "Naam",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_employees_role",
+                    "label": "Functie",
+                    "name": "role",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_employees_image",
+                    "label": "Foto",
+                    "name": "image",
+                    "type": "image",
+                    "instructions": "Uitgesneden PNG met transparante achtergrond.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "return_format": "id",
+                    "preview_size": "thumbnail",
+                    "library": "all"
+                }
+            ]
+        },
+        {
+            "key": "field_theme_options_tab_reviews",
+            "label": "Reviews",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_reviews",
+            "label": "Reviews",
+            "name": "reviews",
+            "type": "group",
+            "instructions": "Gebruikt in de reviews-slider en de score bij de hero.",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_reviews_score",
+                    "label": "Gemiddelde score",
+                    "name": "score",
+                    "type": "text",
+                    "instructions": "Bijv. \"9.2\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_reviews_count",
+                    "label": "Aantal reviews",
+                    "name": "count",
+                    "type": "text",
+                    "instructions": "Bijv. \"18+\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_reviews_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Wat onze klanten zeggen\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "34",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_reviews_items",
+                    "label": "Reviews",
+                    "name": "items",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "block",
+                    "button_label": "Review toevoegen",
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "field_reviews_items_name",
+                    "sub_fields": [
+                        {
+                            "key": "field_reviews_items_name",
+                            "label": "Naam",
+                            "name": "name",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_reviews_items_date",
+                            "label": "Datum",
+                            "name": "date",
+                            "type": "date_picker",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
+                            "first_day": 1,
+                            "wrapper": {
+                                "width": "30",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_reviews_items_score",
+                            "label": "Score",
+                            "name": "score",
+                            "type": "text",
+                            "instructions": "Bijv. \"10.0\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "30",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_reviews_items_text",
+                            "label": "Review",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "location": [
@@ -284,5 +728,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1793736780
+    "modified": 1794058764
 }

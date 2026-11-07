@@ -9,3 +9,21 @@
 .reset-list {
     @include reset-list;
 }
+// Alleen zichtbaar voor screenreaders (o.a. gebruikt door spurt_social)
+.screen-reader-text {
+    @include visually-hidden;
+}
+
+// Achtergrondkleur voor zachte vlakken (bijv. contactformulier)
+.bg-gray-200 {
+    background-color: $gray-200 !important;
+}
+
+// Accent in titels via markdown (**tekst**) uit een alternatieve titel
+h1,
+.display-1 {
+    strong {
+        color: $primary;
+        font-weight: inherit;
+    }
+}

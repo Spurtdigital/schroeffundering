@@ -8,7 +8,7 @@
 // scss-docs-start gray-color-variables
 $white:    #fff !default;
 $gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
+$gray-200: #E9E5DC !default;
 $gray-300: #dee2e6 !default;
 $gray-400: #ced4da !default;
 $gray-500: #adb5bd !default;
@@ -36,12 +36,12 @@ $grays: (
 // fusv-enable
 
 // scss-docs-start color-variables
-$blue:    #0B2440 !default;
+$blue:    #150C2F !default;
 $indigo:  #6610f2 !default;
 $purple:  #6f42c1 !default;
 $pink:    #d63384 !default;
 $red:     #dc3545 !default;
-$orange:  #E8650F !default;
+$orange:  #EF7D00 !default;
 $yellow:  #ffc107 !default;
 $green:   #198754 !default;
 $teal:    #20c997 !default;
@@ -485,7 +485,8 @@ $grid-breakpoints: (
   md: 768px,
   lg: 992px,
   xl: 1200px,
-  xxl: 1400px
+  xxl: 1400px,
+  xxxl: 1600px
 ) !default;
 // scss-docs-end grid-breakpoints
 
@@ -503,7 +504,8 @@ $container-max-widths: (
   md: 720px,
   lg: 960px,
   xl: 1140px,
-  xxl: 1320px
+  xxl: 1320px,
+  xxxl: 1520px
 ) !default;
 // scss-docs-end container-max-widths
 
@@ -659,22 +661,22 @@ $headings-color:              inherit !default;
 
 // scss-docs-start display-headings
 $display-font-sizes: (
-  1: 52px,
-  2: 44px,
-  3: 36px,
-  4: 32px,
+  1: 62px,
+  2: 54px,
+  3: 46px,
+  4: 38px,
   5: 28px,
-  6: 24px
+  6: 18px
 ) !default;
 
 $display-font-family: "Bricolage Grotesque", $font-family-sans-serif !default;
 $display-font-style:  null !default;
-$display-font-weight: 300 !default;
+$display-font-weight: $font-weight-bold !default;
 $display-line-height: $headings-line-height !default;
 // scss-docs-end display-headings
 
 // scss-docs-start type-variables
-$lead-font-size:              $font-size-base * 1.25 !default;
+$lead-font-size:              $font-size-base * 1.125 !default;
 $lead-font-weight:            300 !default;
 
 $small-font-size:             .875em !default;
@@ -896,7 +898,7 @@ $input-padding-y-lg:                    $input-btn-padding-y-lg !default;
 $input-padding-x-lg:                    $input-btn-padding-x-lg !default;
 $input-font-size-lg:                    $input-btn-font-size-lg !default;
 
-$input-bg:                              var(--#{$prefix}body-bg) !default;
+$input-bg:                              $white !default;
 $input-disabled-color:                  null !default;
 $input-disabled-bg:                     var(--#{$prefix}secondary-bg) !default;
 $input-disabled-border-color:           null !default;

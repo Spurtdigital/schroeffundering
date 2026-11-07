@@ -17,6 +17,8 @@ require_once CREATORS_THEME_DIR . '/inc/scripts.php';
 require_once CREATORS_THEME_DIR . '/inc/menus.php';
 require_once CREATORS_THEME_DIR . '/inc/contactform7.php';
 require_once CREATORS_THEME_DIR . '/inc/buttons.php';
+require_once CREATORS_THEME_DIR . '/inc/contact.php';
+require_once CREATORS_THEME_DIR . '/inc/employees.php';
 
 
 

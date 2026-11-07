@@ -1,0 +1,150 @@
+{
+    "key": "group_customer_service",
+    "title": "Klantenservice",
+    "fields": [
+        {
+            "key": "field_customer_service_tab_hero",
+            "label": "Hero",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_customer_service_hero",
+            "label": "Hero",
+            "name": "hero",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_customer_service_hero_alternative_title",
+                    "label": "Alternatieve titel",
+                    "name": "alternative_title",
+                    "type": "text",
+                    "instructions": "Laat leeg om de paginatitel te gebruiken. Gebruik **dubbele sterretjes** voor het oranje accent, bijv. \"Contact **opnemen**\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_customer_service_hero_text",
+                    "label": "Tekst",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 3
+                },
+                {
+                    "key": "field_customer_service_hero_employee",
+                    "label": "Medewerker",
+                    "name": "employee",
+                    "type": "select",
+                    "instructions": "Kies een medewerker uit Thema opties → Medewerkers.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "choices": {},
+                    "default_value": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0
+                },
+                {
+                    "key": "field_customer_service_hero_popular",
+                    "label": "Veel gezocht",
+                    "name": "popular",
+                    "type": "repeater",
+                    "instructions": "Zoektermen onder het zoekveld.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Zoekterm toevoegen",
+                    "min": 0,
+                    "max": 0,
+                    "sub_fields": [
+                        {
+                            "key": "field_customer_service_hero_popular_text",
+                            "label": "Zoekterm",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_customer_service_tab_knowledge",
+            "label": "Kennisbank",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_customer_service_knowledge",
+            "label": "Kennisbank",
+            "name": "knowledge",
+            "type": "group",
+            "instructions": "De kaarten worden automatisch gevuld met de klantenservice-artikelen per categorie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_customer_service_knowledge_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Kennisbank\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_customer_service_knowledge_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Van sondering tot test\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-klantenservice.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1794057514
+}

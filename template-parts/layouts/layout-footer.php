@@ -1,6 +1,11 @@
 <?php
 $footer  = get_field( 'footer', 'option' ) ?: [];
-$company = get_field( 'algemeen_bedrijfsnaam', 'option' ) ?: get_bloginfo( 'name' );
+$company  = get_field( 'algemeen_bedrijfsnaam', 'option' ) ?: get_bloginfo( 'name' );
+$street   = get_field( 'algemeen_straatnaam', 'option' );
+$postcode = get_field( 'algemeen_postcode', 'option' );
+$city     = get_field( 'algemeen_plaats', 'option' );
+$phone    = get_field( 'algemeen_telefoonnummer', 'option' );
+$email    = get_field( 'algemeen_mailadres', 'option' );
 ?>
 <footer class="footer pb-lg-3 pb-2">
 	<div class="container">
@@ -8,7 +13,7 @@ $company = get_field( 'algemeen_bedrijfsnaam', 'option' ) ?: get_bloginfo( 'name
 			<?php if ( ! empty( $footer['title'] ) || ! empty( $footer['buttons'] ) ) : ?>
 				<div class="footer-cta border-bottom border-white border-opacity-10 d-lg-flex justify-content-between align-items-end gap-4 px-lg-6 px-3 py-lg-8 py-5">
 					<?php if ( ! empty( $footer['title'] ) || ! empty( $footer['highlight'] ) ) : ?>
-						<h2 class="footer-title display-1 fw-bold mb-lg-0 mb-4">
+						<h2 class="footer-title display-1 mb-lg-0 mb-4">
 							<?php echo esc_html( $footer['title'] ?? '' ); ?>
 							<?php if ( ! empty( $footer['highlight'] ) ) : ?>
 								<span class="text-primary"><?php echo esc_html( $footer['highlight'] ); ?></span>
@@ -17,10 +22,33 @@ $company = get_field( 'algemeen_bedrijfsnaam', 'option' ) ?: get_bloginfo( 'name
 					<?php endif; ?>
 					<?php spurt_add_btns( $footer['buttons'] ?? [], 'footer-buttons flex-shrink-0' ); ?>
 				</div>
-			<?php endif; ?>fo
+			<?php endif; ?>
 
 			<div class="footer-main px-lg-6 px-3 py-lg-5 py-4">
 				<div class="row gy-4">
+					<div class="footer-column footer-contact col-lg col-md-4 col-12">
+						<strong class="footer-heading d-block mb-2"><?php echo esc_html( $company ); ?></strong>
+						<?php if ( $street || $postcode || $city ) : ?>
+							<address class="footer-address mb-2">
+								<?php if ( $street ) : ?>
+									<?php echo esc_html( $street ); ?><br>
+								<?php endif; ?>
+								<?php echo esc_html( trim( $postcode . ' ' . $city ) ); ?>
+							</address>
+						<?php endif; ?>
+						<?php if ( $phone || $email ) : ?>
+							<ul class="footer-menu reset-list mb-3">
+								<?php if ( $phone ) : ?>
+									<li><a href="<?php echo esc_url( creators_tel( $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></li>
+								<?php endif; ?>
+								<?php if ( $email ) : ?>
+									<li><a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a></li>
+								<?php endif; ?>
+							</ul>
+						<?php endif; ?>
+						<?php do_action( 'spurt_social' ); ?>
+					</div>
+
 					<?php foreach ( array_keys( creators_footer_menus() ) as $location ) : ?>
 						<?php if ( has_nav_menu( $location ) ) : ?>
 							<nav class="footer-column col-lg col-md-4 col-6" aria-label="<?php echo esc_attr( wp_get_nav_menu_name( $location ) ); ?>">

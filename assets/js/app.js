@@ -75,3 +75,17 @@ replaceMenu();
 $(window).on("resize", function () {
     replaceMenu();
 });
+
+// Reviews-slider met eigen pijlen buiten de slider
+document.querySelectorAll(".js-reviews").forEach((el) => {
+    const section = el.closest(".reviews");
+    new Swiper(el, {
+        modules: [Navigation],
+        // Breedte komt van de Bootstrap-kolommen op de slides
+        slidesPerView: "auto",
+        navigation: {
+            prevEl: section.querySelector(".js-reviews-prev"),
+            nextEl: section.querySelector(".js-reviews-next")
+        }
+    });
+});

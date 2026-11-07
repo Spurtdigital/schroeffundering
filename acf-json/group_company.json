@@ -1,0 +1,53 @@
+{
+    "key": "group_company",
+    "title": "Bedrijfsgegevens",
+    "fields": [
+        {
+            "key": "field_algemeen_kvk",
+            "label": "KvK-nummer",
+            "name": "algemeen_kvk",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_algemeen_btw",
+            "label": "Btw-nummer",
+            "name": "algemeen_btw",
+            "type": "text",
+            "instructions": "Bijv. NL123456789B01.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-algemeen"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Aanvulling op de NAW-gegevens van de Creators plugin.",
+    "show_in_rest": 0,
+    "modified": 1794057673
+}

@@ -35,6 +35,9 @@ function creators_is_vite_dev() {
 }
 
 add_action( 'wp_enqueue_scripts', function() {
+	// Font Awesome Pro (lokaal in het thema), o.a. voor de social iconen van spurt_social().
+	wp_enqueue_style( 'creators-fontawesome', CREATORS_THEME_URI . '/assets/fontawesome/css/all.min.css', [], '7.1.0' );
+
 	if ( creators_is_vite_dev() ) {
 		// Dev: laad vanuit de Vite dev server met HMR. CSS wordt live via JS geïnjecteerd.
 		wp_enqueue_script( 'creators-vite-client', CREATORS_VITE_DEV_ORIGIN . '/@vite/client', [], null, false );

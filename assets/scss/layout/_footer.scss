@@ -1,4 +1,8 @@
 .footer {
+	&-card {
+		@include bleed;
+	}
+
 	&-title {
 		letter-spacing: -.02em;
 		line-height: 1.05;
@@ -26,6 +30,41 @@
 
 			&:hover {
 				opacity: 1;
+			}
+		}
+	}
+
+	&-address {
+		color: $white;
+		font-size: 13px;
+		font-style: normal;
+		line-height: 1.5;
+		opacity: .65;
+	}
+
+	&-contact {
+		.spurt-social {
+			@include reset-list;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+
+			&__link {
+				align-items: center;
+				background-color: rgba($white, .1);
+				border-radius: 50%;
+				color: $white;
+				display: flex;
+				font-size: 14px;
+				height: 36px;
+				justify-content: center;
+				text-decoration: none;
+				transition: background-color .2s ease, color .2s ease;
+				width: 36px;
+
+				&:hover {
+					background-color: $primary;
+				}
 			}
 		}
 	}

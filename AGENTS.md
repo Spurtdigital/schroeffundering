@@ -17,6 +17,8 @@ Conventions for this WordPress theme. Follow these when changing code.
   ```
 - Keep this grouping in `components/_blocks.scss`, `layout/_header.scss`, `pages/_news.scss`, `pages/_contact.scss`, `pages/_builder.scss`.
 - Use simple, descriptive English words for class names.
+- No `box-shadow` on `:hover` states.
+- Don't write custom `font-size`/`font-weight` rules in SCSS when a Bootstrap typography utility class covers it.
 
 ## Class ordering (markup)
 - In `class="..."` attributes, order classes from large to small: the block/element class first, then any modifiers, then utility classes last.
@@ -24,10 +26,19 @@ Conventions for this WordPress theme. Follow these when changing code.
   <div class="block-post__media position-relative overflow-hidden rounded-3">
   ```
 
+## Typography
+- Headings use Bootstrap display utilities: `display-1` … `display-6`. Intro paragraphs use `lead`; small labels use `small` (+ `fw-semibold` where needed); body text is a plain `<p>`.
+- `display-*` is bold by default (`$display-font-weight`). Don't add `fw-*` on top of a display class.
+- Put the `display-*` utility first among the utility classes, right after the block/element class: `class="block-link__title display-4 mb-0"`.
+
+## Icons
+- Use Font Awesome (`<i class="fa-solid fa-arrow-right-long"></i>`) instead of inline SVG.
+
 ## ACF
 - Field *names* (machine names) are English: `day`, `location`, `time`, `text`, `name`, `icon`, `title`, `value`, `color`.
 - Field *labels* may stay Dutch (admin UI).
 - Repeater sub-fields use short English names too.
+- In templates keep variables minimal: one group variable (`$group = get_field( 'group', 'option' ) ?: [];`) and read the rest inline (`$group['title'] ?? '' ?: __( 'Fallback', 'creators' )`).
 
 ## Builder
 - All flexible-content layouts live in `template-parts/layouts/layout-builder.php` (no `template-parts/builder/` folder).

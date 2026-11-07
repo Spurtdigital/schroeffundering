@@ -1,11 +1,5 @@
 .block {
 	&-link {
-		transition: box-shadow .2s ease;
-
-		&:hover {
-			box-shadow: $box-shadow;
-		}
-
 		&__title {
 			font-weight: 700;
 		}
@@ -28,4 +22,9 @@
 			color: $white;
 		}
 	}
+}
+
+.breadcrumb-nav {
+	font-size: 12px;
+	font-weight: 600;
 }

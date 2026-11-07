@@ -1,0 +1,74 @@
+.faq {
+	&-label {
+		color: $primary;
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	&-intro {
+		font-size: 15px;
+		opacity: .75;
+	}
+
+	&-question {
+		cursor: pointer;
+		font-size: 15px;
+		font-weight: 600;
+		min-height: 56px;
+		list-style: none;
+		transition: color .2s ease;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&:hover {
+			color: $primary;
+		}
+	}
+
+	// Plus/min-icoon met twee lijntjes
+	&-toggle {
+		border: 1px solid rgba($secondary, .15);
+		height: 28px;
+		transition: background-color .2s ease, border-color .2s ease;
+		width: 28px;
+
+		&::before,
+		&::after {
+			background-color: currentColor;
+			content: "";
+			height: 1.5px;
+			left: 50%;
+			position: absolute;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			transition: transform .2s ease;
+			width: 10px;
+		}
+
+		&::after {
+			transform: translate(-50%, -50%) rotate(90deg);
+		}
+	}
+
+	&-item[open] &-toggle {
+		background-color: $primary;
+		border-color: $primary;
+		color: $white;
+
+		&::after {
+			transform: translate(-50%, -50%) rotate(0deg);
+		}
+	}
+
+	&-answer {
+		font-size: 15px;
+		max-width: 680px;
+		opacity: .75;
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+}

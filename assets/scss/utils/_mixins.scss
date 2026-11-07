@@ -79,3 +79,9 @@
         @content;
     }
 }
+// Laat een element (in een .container) max. $max buiten de container uitsteken,
+// maar altijd min. $edge van de schermrand. 100% = breedte van de container-inhoud.
+@mixin bleed($max: 40px, $edge: 8px) {
+    margin-left: max(-#{$max}, calc(#{$edge} - (100vw - 100%) / 2));
+    margin-right: max(-#{$max}, calc(#{$edge} - (100vw - 100%) / 2));
+}

@@ -8,7 +8,7 @@ const isProduction = process.env.NODE_ENV === "production";
 
 // PurgeCSS configuratie (alleen in productie)
 const purgeCssPlugin = purgecss({
-    content: ["./**/*.php", "./assets/js/**/*.js"],
+    content: ["./**/*.php", "./acf-json/*.json", "./assets/js/**/*.js"],
     safelist: {
         standard: [
             /^btn-/,
@@ -22,6 +22,13 @@ const purgeCssPlugin = purgecss({
             /^wpadminbar/,
             /^swiper-/,
             /^spurt-/,
+            // Classes uit Contact Form 7 (markup staat in de database)
+            /^wpcf7/,
+            "form-floating",
+            "fieldset",
+            "legend",
+            "textarea",
+            "screen-reader-text",
             /^svg/,
             // WordPress nav menu classes (worden door wp_nav_menu gegenereerd)
             /^menu-/,

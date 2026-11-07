@@ -24,7 +24,6 @@ function creators_hoofdmenu() {
  */
 function creators_footer_menus() {
 	return [
-		'footer_applications' => __( 'Footer: Toepassingen', 'creators' ),
 		'footer_services'     => __( 'Footer: All-in service', 'creators' ),
 		'footer_products'     => __( 'Footer: Producten', 'creators' ),
 		'footer_regions'      => __( 'Footer: Werkgebied', 'creators' ),

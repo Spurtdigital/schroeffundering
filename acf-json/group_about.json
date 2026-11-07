@@ -1,0 +1,317 @@
+{
+    "key": "group_about",
+    "title": "Over ons",
+    "fields": [
+        {
+            "key": "field_about_tab_hero",
+            "label": "Hero",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_about_hero",
+            "label": "Hero",
+            "name": "hero",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "clone": [
+                "field_hero_media"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_about_tab_values",
+            "label": "Waarden",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_about_values",
+            "label": "Waarden",
+            "name": "values",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_about_values_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Waar we voor staan\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_about_values_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Afspraak is afspraak\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_about_values_items",
+                    "label": "Waarden",
+                    "name": "items",
+                    "type": "repeater",
+                    "instructions": "Worden automatisch genummerd.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "block",
+                    "button_label": "Waarde toevoegen",
+                    "min": 0,
+                    "max": 3,
+                    "collapsed": "field_about_values_items_title",
+                    "sub_fields": [
+                        {
+                            "key": "field_about_values_items_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        },
+                        {
+                            "key": "field_about_values_items_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_about_tab_team",
+            "label": "Team",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_about_team",
+            "label": "Team",
+            "name": "team",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_about_team_employee",
+                    "label": "Medewerker",
+                    "name": "employee",
+                    "type": "select",
+                    "instructions": "Kies uit Thema opties → Medewerkers.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "choices": {},
+                    "default_value": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0
+                },
+                {
+                    "key": "field_about_team_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Onze monteurs\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_about_team_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_about_team_text",
+                    "label": "Tekst",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_about_team_steps",
+                    "label": "Stappen",
+                    "name": "steps",
+                    "type": "repeater",
+                    "instructions": "Worden automatisch genummerd.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Stap toevoegen",
+                    "min": 0,
+                    "max": 6,
+                    "sub_fields": [
+                        {
+                            "key": "field_about_team_steps_text",
+                            "label": "Stap",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_about_tab_gallery",
+            "label": "Foto's",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_about_gallery",
+            "label": "Foto's",
+            "name": "gallery",
+            "type": "gallery",
+            "instructions": "Eerste foto groot links, de volgende twee rechts.",
+            "required": 0,
+            "conditional_logic": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "min": 0,
+            "max": 3,
+            "insert": "append"
+        },
+        {
+            "key": "field_about_tab_cta",
+            "label": "Werken bij",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_about_cta",
+            "label": "Werken bij",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_about_cta_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Werken bij\".",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_about_cta_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_about_cta_text",
+                    "label": "Tekst",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 2,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_about_cta_buttons",
+                    "label": "Buttons",
+                    "name": "buttons",
+                    "type": "clone",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "clone": [
+                        "field_buttons"
+                    ],
+                    "display": "seamless",
+                    "layout": "block",
+                    "prefix_label": 0,
+                    "prefix_name": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-about.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1794059259
+}

@@ -1,0 +1,63 @@
+// Hero met tekst + afbeelding en medewerker-badge (component-hero-media)
+.hero-media {
+	&-intro {
+		font-size: 15px;
+	}
+
+	&-text {
+		font-size: 14px;
+		opacity: .75;
+	}
+
+	&-note {
+		box-shadow: 0 1px 2px rgba($black, .04);
+
+		&-image {
+			height: 40px;
+			object-fit: cover;
+			width: 40px;
+		}
+
+		&-title {
+			font-size: 12px;
+		}
+
+		&-text {
+			font-size: 11px;
+			opacity: .7;
+		}
+	}
+
+	&-image-wrap {
+		aspect-ratio: 9 / 8;
+		background-color: $gray-200;
+	}
+
+	&-image {
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	&-badge {
+		bottom: 16px;
+		left: 16px;
+		padding: 6px;
+
+		&-image {
+			height: 44px;
+			object-fit: cover;
+			object-position: top;
+			width: 44px;
+		}
+
+		&-title {
+			font-size: 13px;
+		}
+
+		&-text {
+			font-size: 11px;
+			opacity: .7;
+		}
+	}
+}

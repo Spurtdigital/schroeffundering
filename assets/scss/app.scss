@@ -17,6 +17,11 @@
 // --- COMPONENTS
 @import "components/buttons";
 @import "components/blocks";
+@import "components/usps";
+@import "components/faq";
+@import "components/contact";
+@import "components/hero-media";
+@import "components/reviews";
 
 // --- LAYOUT
 @import "layout/header";
@@ -26,3 +31,6 @@
 // --- PAGES
 // (voeg hier page-specifieke imports toe)
 @import "pages/not-found";
+@import "pages/customer-service";
+@import "pages/contact";
+@import "pages/about";
