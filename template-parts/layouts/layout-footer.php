@@ -27,7 +27,7 @@ $email    = get_field( 'algemeen_mailadres', 'option' );
 			<div class="footer-main px-lg-6 px-3 py-lg-5 py-4">
 				<div class="row gy-4">
 					<div class="footer-column footer-contact col-lg col-md-4 col-12">
-						<strong class="footer-heading d-block mb-2"><?php echo esc_html( $company ); ?></strong>
+						<strong class="small fw-semibold d-block mb-2"><?php echo esc_html( $company ); ?></strong>
 						<?php if ( $street || $postcode || $city ) : ?>
 							<address class="footer-address mb-2">
 								<?php if ( $street ) : ?>
@@ -52,7 +52,7 @@ $email    = get_field( 'algemeen_mailadres', 'option' );
 					<?php foreach ( array_keys( creators_footer_menus() ) as $location ) : ?>
 						<?php if ( has_nav_menu( $location ) ) : ?>
 							<nav class="footer-column col-lg col-md-4 col-6" aria-label="<?php echo esc_attr( wp_get_nav_menu_name( $location ) ); ?>">
-								<strong class="footer-heading d-block mb-2"><?php echo esc_html( wp_get_nav_menu_name( $location ) ); ?></strong>
+								<strong class="small fw-semibold d-block mb-2"><?php echo esc_html( wp_get_nav_menu_name( $location ) ); ?></strong>
 								<?php creators_footer_menu( $location ); ?>
 							</nav>
 						<?php endif; ?>

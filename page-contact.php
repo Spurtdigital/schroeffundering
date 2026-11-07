@@ -66,7 +66,7 @@
 			<div class="col-lg-5">
 				<div class="contact-visit-card h-100 bg-white rounded-5 p-lg-3 p-2">
 					<span class="contact-label d-block mb-1"><?php echo esc_html( get_field( 'visit_label' ) ); ?></span>
-					<h2 class="display-4 fw-bold mb-1"><?php echo esc_html( get_field( 'algemeen_bedrijfsnaam', 'option' ) ); ?></h2>
+					<h2 class="display-4 mb-1"><?php echo esc_html( get_field( 'algemeen_bedrijfsnaam', 'option' ) ); ?></h2>
 					<div class="contact-details row gx-2 gy-1 pb-2 mb-2">
 						<address class="col-auto mb-0">
 							<?php echo esc_html( get_field( 'algemeen_straatnaam', 'option' ) ); ?><br>

@@ -14,7 +14,7 @@ if ( ! have_rows( 'reviews_items', 'option' ) ) {
 				<span class="reviews-score lh-1"><?php echo esc_html( get_field( 'reviews_score', 'option' ) ); ?></span>
 				<div>
 					<span class="rating-stars d-block" aria-hidden="true"><?php for ( $i = 0; $i < 5; $i++ ) : ?><i class="fa-sharp fa-solid fa-star"></i><?php endfor; ?></span>
-					<h2 class="display-5 fw-bold mb-0"><?php echo esc_html( get_field( 'reviews_title', 'option' ) ); ?></h2>
+					<h2 class="display-5 mb-0"><?php echo esc_html( get_field( 'reviews_title', 'option' ) ); ?></h2>
 				</div>
 			</div>
 			<div class="d-flex gap-1 flex-shrink-0">

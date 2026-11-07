@@ -12,7 +12,7 @@ if ( ! have_rows( 'faq_questions' ) ) {
 		<div class="row gy-4 gx-lg-10">
 			<div class="col-lg-4">
 				<span class="faq-label d-block mb-1"><?php echo esc_html( get_field( 'faq_label' ) ); ?></span>
-				<h2 class="display-4 fw-bold mb-2"><?php echo esc_html( get_field( 'faq_title' ) ); ?></h2>
+				<h2 class="display-4 mb-2"><?php echo esc_html( get_field( 'faq_title' ) ); ?></h2>
 				<p class="faq-intro mb-0"><?php echo esc_html( get_field( 'faq_text' ) ); ?></p>
 			</div>
 

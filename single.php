@@ -2,7 +2,7 @@
 
 <section>
 	<div class="container">
-		<?php the_title(); ?>
+		<h1 class="display-3"><?php the_title(); ?></h1>
 		<?php the_content(); ?>
 	</div>
 </section>

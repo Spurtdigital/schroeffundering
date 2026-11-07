@@ -81,7 +81,7 @@
 			<div class="about-cta-card d-md-flex justify-content-between align-items-center gap-3 bg-white rounded-5 p-lg-4 p-3">
 				<div class="mb-md-0 mb-2">
 					<span class="about-label d-block mb-1"><?php echo esc_html( get_field( 'cta_label' ) ); ?></span>
-					<h2 class="display-4 fw-bold mb-1"><?php echo esc_html( get_field( 'cta_title' ) ); ?></h2>
+					<h2 class="display-4 mb-1"><?php echo esc_html( get_field( 'cta_title' ) ); ?></h2>
 					<p class="about-cta-text mb-0"><?php echo esc_html( get_field( 'cta_text' ) ); ?></p>
 				</div>
 				<?php spurt_add_btns( get_field( 'cta' )['buttons'] ?? [], 'flex-shrink-0' ); ?>
