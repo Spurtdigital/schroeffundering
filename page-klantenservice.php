@@ -7,7 +7,7 @@
 				<div class="col-lg-7 px-lg-10 px-3 py-lg-6 py-5">
 					<?php get_template_part( 'template-parts/components/component', 'breadcrumb' ); ?>
 
-					<h1 class="display-1 mb-2"><?php echo get_field( 'hero_alternative_title' ) ? wp_kses( creators_markdown( get_field( 'hero_alternative_title' ) ), [ 'strong' => [], 'em' => [], 'br' => [] ] ) : get_the_title(); ?></h1>
+					<h1 class="display-1 mb-2"><?php echo creators_title( get_field( 'hero_alternative_title' ) ); ?></h1>
 
 					<?php if ( get_field( 'hero_text' ) ) : ?>
 						<p class="customer-service-hero-text mb-3"><?php echo esc_html( get_field( 'hero_text' ) ); ?></p>

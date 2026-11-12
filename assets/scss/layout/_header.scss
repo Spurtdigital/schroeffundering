@@ -28,45 +28,47 @@
 		height: 28px;
 		position: relative;
 		width: 28px;
+		// Hele pixels, geen translate: zo worden alle drie de lijnen gelijk gerenderd
 		span {
 			background-color: $secondary;
+			display: block;
 			height: 2px;
-			left: 50%;
+			left: 0;
 			position: absolute;
-			top: 50%;
-			transform: translate(-50%, -50%);
+			top: 13px;
 			transition: background-color 0s ease 0.3s;
 			width: 28px;
 			&:before,
 			&:after {
 				background-color: $secondary;
 				content: '';
-				height: 100%;
+				height: 2px;
 				left: 0;
 				position: absolute;
 				width: 100%;
 			}
 			&:before {
-				top: -7px;
+				top: -8px;
 				transition: top 0.3s ease 0.3s, transform 0.3s ease;
 			}
 			&:after {
-				bottom: -7px;
-				transition: bottom 0.3s ease 0.3s, transform 0.3s ease;
+				top: 8px;
+				transition: top 0.3s ease 0.3s, transform 0.3s ease;
 			}
 		}
 		&.is-active {
 			span {
 				background-color: transparent;
-				&:before {
+				&:before,
+				&:after {
 					top: 0;
-					transform: rotate(45deg);
 					transition: top 0.3s ease, transform 0.3s ease 0.3s;
 				}
+				&:before {
+					transform: rotate(45deg);
+				}
 				&:after {
-					bottom: 0;
 					transform: rotate(-45deg);
-					transition: bottom 0.3s ease, transform 0.3s ease 0.3s;
 				}
 			}
 		}

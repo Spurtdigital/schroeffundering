@@ -1,0 +1,183 @@
+{
+    "key": "group_project",
+    "title": "Project",
+    "fields": [
+        {
+            "key": "field_project_tab_general",
+            "label": "Algemeen",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_project_info",
+            "label": "",
+            "name": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "message": "De hoofdafbeelding is de <strong>uitgelichte afbeelding</strong>. Toepassing en plaats verschijnen als labels op de kaart en in de hero.",
+            "new_lines": "",
+            "esc_html": 0
+        },
+        {
+            "key": "field_project_application",
+            "label": "Toepassing",
+            "name": "application",
+            "type": "post_object",
+            "instructions": "Badge op de kaart en filter op het projectenoverzicht.",
+            "required": 0,
+            "conditional_logic": 0,
+            "post_type": [
+                "application"
+            ],
+            "return_format": "id",
+            "ui": 1,
+            "allow_null": 1,
+            "multiple": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_project_location",
+            "label": "Plaats",
+            "name": "location",
+            "type": "text",
+            "instructions": "Bijv. \"Markelo\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_project_tab_hero",
+            "label": "Hero",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_project_hero",
+            "label": "Hero",
+            "name": "hero",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_project_hero_alternative_title",
+                    "label": "Alternatieve titel",
+                    "name": "alternative_title",
+                    "type": "textarea",
+                    "instructions": "Laat leeg voor de projecttitel. **Dubbele sterretjes** = oranje accent, bijv. \"Aanbouw woonkeuken\n**in één dag gefundeerd**\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 2,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_project_hero_intro",
+                    "label": "Intro",
+                    "name": "intro",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_project_hero_specs",
+                    "label": "Kenmerken",
+                    "name": "specs",
+                    "type": "repeater",
+                    "instructions": "Maximaal 3, bijv. Oppervlak 24 m², Schroeven 12, Montage 1 dag.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Kenmerk toevoegen",
+                    "min": 0,
+                    "max": 3,
+                    "sub_fields": [
+                        {
+                            "key": "field_project_hero_specs_label",
+                            "label": "Label",
+                            "name": "label",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        },
+                        {
+                            "key": "field_project_hero_specs_value",
+                            "label": "Waarde",
+                            "name": "value",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_project_hero_gallery",
+                    "label": "Extra foto's",
+                    "name": "gallery",
+                    "type": "gallery",
+                    "instructions": "Verschijnen als thumbnails rechtsboven; klikken wisselt de achtergrond.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "return_format": "id",
+                    "preview_size": "thumbnail",
+                    "library": "all",
+                    "min": 0,
+                    "max": 6,
+                    "insert": "append"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1794062269
+}

@@ -1,0 +1,46 @@
+{
+    "key": "group_page",
+    "title": "Titel",
+    "fields": [
+        {
+            "key": "field_page_alternative_title",
+            "label": "Alternatieve titel",
+            "name": "alternative_title",
+            "type": "text",
+            "instructions": "Laat leeg voor de gewone titel. **Dubbele sterretjes** = oranje accent.",
+            "required": 0,
+            "conditional_logic": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "default"
+            },
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1794062688
+}

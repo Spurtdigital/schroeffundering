@@ -1,4 +1,121 @@
 .block {
+	&-project {
+		background-color: $gray-200;
+		height: 480px;
+
+		@include media-breakpoint-down(lg) {
+			height: 380px;
+		}
+
+		&--large {
+			@include media-breakpoint-up(lg) {
+				height: 620px;
+			}
+		}
+
+		&--small {
+			@include media-breakpoint-up(lg) {
+				height: 420px;
+			}
+		}
+
+		&-image {
+			height: 100%;
+			inset: 0;
+			object-fit: cover;
+			transition: transform .8s ease;
+			width: 100%;
+		}
+
+		// Donkere verloop onderin voor leesbare tekst
+		&::after {
+			background: linear-gradient(to top, rgba($secondary, .85), rgba($secondary, 0) 55%);
+			content: "";
+			inset: 0;
+			pointer-events: none;
+			position: absolute;
+		}
+
+		&:hover &-image {
+			transform: scale(1.015);
+		}
+
+		&-badge {
+			color: $secondary;
+			font-size: 11px;
+			font-weight: 600;
+			left: 12px;
+			padding: 4px 10px;
+			top: 12px;
+			z-index: 1;
+		}
+
+		&-content {
+			bottom: 0;
+			left: 0;
+			padding: 16px;
+			right: 0;
+			z-index: 1;
+
+			@include media-breakpoint-up(lg) {
+				padding: 20px 24px;
+			}
+		}
+
+		&-location {
+			color: rgba($white, .8);
+			font-size: 11px;
+
+			&::before {
+				background-color: $primary;
+				border-radius: 50%;
+				content: "";
+				height: 6px;
+				width: 6px;
+			}
+		}
+
+		&-title {
+			font-size: 22px;
+			font-weight: 700;
+			line-height: 1.15;
+		}
+
+		// Pijl schaalt op bij hover (op touch-apparaten altijd zichtbaar)
+		&-arrow {
+			background-color: $primary;
+			color: $white;
+			height: 48px;
+			transform: scale(0);
+			transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+			width: 48px;
+
+			i {
+				transform: rotate(-45deg);
+				transition: transform .35s ease .05s;
+			}
+
+			@media (hover: none) {
+				transform: scale(1);
+			}
+		}
+
+		&:hover &-arrow,
+		&:focus-visible &-arrow {
+			transform: scale(1);
+
+			i {
+				transform: rotate(0);
+			}
+		}
+
+		&--large &-title {
+			@include media-breakpoint-up(lg) {
+				font-size: 36px;
+			}
+		}
+	}
+
 	&-link {
 		&__title {
 			font-weight: 700;
@@ -27,4 +144,45 @@
 .breadcrumb-nav {
 	font-size: 12px;
 	font-weight: 600;
+}
+
+// Paginering (component-pagination)
+.pagination-nav {
+	.page-numbers {
+		align-items: center;
+		background-color: $white;
+		border-radius: 50%;
+		color: $secondary;
+		display: flex;
+		font-size: 14px;
+		font-weight: 600;
+		height: 44px;
+		justify-content: center;
+		text-decoration: none;
+		transition: background-color .2s ease, color .2s ease;
+		width: 44px;
+
+		&:hover {
+			background-color: $gray-200;
+		}
+
+		&.current {
+			background-color: $secondary;
+			color: $white;
+		}
+
+		&.dots {
+			background-color: transparent;
+		}
+
+		&.prev,
+		&.next {
+			background-color: $primary;
+			color: $white;
+
+			&:hover {
+				background-color: shade-color($primary, 10%);
+			}
+		}
+	}
 }

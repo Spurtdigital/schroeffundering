@@ -89,3 +89,38 @@ document.querySelectorAll(".js-reviews").forEach((el) => {
         }
     });
 });
+
+// Projecthero: klik op een thumbnail om de achtergrond te wisselen
+document.querySelectorAll(".js-project-hero-thumb").forEach((thumb, _, thumbs) => {
+    thumb.addEventListener("click", () => {
+        const image = document.querySelector(".js-project-hero-image");
+        if (!image || thumb.classList.contains("is-active")) return;
+
+        image.classList.add("is-fading");
+        const next = new Image();
+        next.onload = () => {
+            image.removeAttribute("srcset");
+            image.src = thumb.dataset.src;
+            image.classList.remove("is-fading");
+        };
+        next.src = thumb.dataset.src;
+
+        thumbs.forEach((el) => el.classList.toggle("is-active", el === thumb));
+    });
+});
+
+// Inhoudsopgave (builder): vult zich met alle H2's uit de builder-rijen
+document.querySelectorAll(".js-toc").forEach((list) => {
+    document.querySelectorAll(".builder-row:not(.builder-toc) h2").forEach((heading, index) => {
+        if (!heading.textContent.trim()) return;
+        if (!heading.id) {
+            heading.id = heading.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || `sectie-${index + 1}`;
+        }
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent.trim();
+        item.appendChild(link);
+        list.appendChild(item);
+    });
+});

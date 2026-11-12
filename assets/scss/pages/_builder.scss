@@ -1,0 +1,226 @@
+// Contentbuilder (template-parts/layouts/layout-builder.php)
+
+// Ruimte tussen rijen en onder de laatste rij
+.builder-row {
+	& + & {
+		margin-top: 64px;
+
+		@include media-breakpoint-up(lg) {
+			margin-top: 96px;
+		}
+	}
+
+	// Artikelblokken (tekst, afbeeldingen, inhoudsopgave, FAQ) lezen als één doorlopend verhaal
+	&:is(.builder-article, .builder-image, .builder-toc, .builder-faq) + &:is(.builder-article, .builder-image, .builder-toc, .builder-faq):not(.builder-row--white) {
+		margin-top: 40px;
+	}
+
+	&:not(:has(+ .builder-row)) {
+		margin-bottom: 64px;
+
+		@include media-breakpoint-up(lg) {
+			margin-bottom: 96px;
+		}
+	}
+
+	// Witte achtergrond: volle breedte met afgeronde hoeken (gelijk aan rounded-5) en eigen binnenruimte
+	&--white {
+		background-color: $white;
+		border-radius: var(--#{$prefix}border-radius-xxl);
+		padding-bottom: 48px;
+		padding-top: 48px;
+
+		@include media-breakpoint-up(lg) {
+			padding-bottom: 80px;
+			padding-top: 80px;
+		}
+
+		// Twee witte rijen achter elkaar vloeien in elkaar over: geen tussenruimte en geen hoeken op de naad
+		&:has(+ .builder-row--white) {
+			border-bottom-left-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		& + & {
+			border-top-left-radius: 0;
+			border-top-right-radius: 0;
+			margin-top: 0;
+			padding-top: 0;
+		}
+	}
+}
+
+// Gedeelde elementen
+.builder {
+	&-label {
+		color: $primary;
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	// Bijschrift onder afbeeldingen (Afbeelding en Fotogalerij)
+	&-caption {
+		font-size: 12px;
+		opacity: .6;
+	}
+
+	&-text-small {
+		font-size: 14px;
+		opacity: .75;
+	}
+
+	// Lopende tekst uit de editor
+	&-content {
+		font-size: 15px;
+		line-height: 1.7;
+
+		h2,
+		h3 {
+			font-weight: 700;
+			margin-bottom: 12px;
+			margin-top: 32px;
+		}
+
+		h2 {
+			font-size: 26px;
+			scroll-margin-top: 120px;
+		}
+
+		h3 {
+			font-size: 20px;
+		}
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+
+		p {
+			opacity: .85;
+		}
+
+		a:not(.btn) {
+			color: $primary;
+		}
+	}
+
+	// Split content (afbeelding + content)
+	&-split {
+		&-image {
+			aspect-ratio: 4 / 3;
+			display: block;
+			height: auto;
+			object-fit: cover;
+			width: 100%;
+		}
+
+		&-label {
+			color: $primary;
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		&-number {
+			background-color: $primary;
+			color: $white;
+			font-size: 11px;
+			height: 22px;
+			width: 22px;
+		}
+
+		&-text {
+			font-size: 14px;
+			opacity: .75;
+
+			> :last-child {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	// Fotogalerij
+	&-gallery {
+		&-image {
+			display: block;
+			height: 320px;
+			object-fit: cover;
+			width: 100%;
+
+			&--large {
+				@include media-breakpoint-up(lg) {
+					height: 560px;
+				}
+			}
+		}
+	}
+
+	// Quote + CTA
+	&-quote {
+		&-text {
+			font-family: $display-font-family;
+			font-size: 22px;
+			font-weight: 700;
+			line-height: 1.3;
+
+			@include media-breakpoint-up(lg) {
+				font-size: 28px;
+			}
+		}
+
+		&-author {
+			font-size: 13px;
+			opacity: .8;
+		}
+	}
+
+	// Inhoudsopgave
+	&-toc {
+		&-list {
+			columns: 2;
+			column-gap: 24px;
+			counter-reset: toc;
+			font-size: 13px;
+
+			@include media-breakpoint-down(md) {
+				columns: 1;
+			}
+
+			li {
+				border-top: 1px solid $border-color;
+				break-inside: avoid;
+				counter-increment: toc;
+				padding: 8px 0;
+			}
+
+			a {
+				color: $secondary;
+				font-weight: 600;
+				text-decoration: none;
+
+				&::before {
+					color: $primary;
+					content: counter(toc, decimal-leading-zero);
+					margin-right: 8px;
+				}
+
+				&:hover {
+					color: $primary;
+				}
+			}
+		}
+	}
+
+	// Afbeelding
+	&-image {
+		&-image {
+			aspect-ratio: 16 / 9;
+			display: block;
+			height: auto;
+			object-fit: cover;
+			width: 100%;
+		}
+	}
+}

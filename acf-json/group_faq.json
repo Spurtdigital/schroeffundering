@@ -1,13 +1,13 @@
 {
     "key": "group_faq",
-    "title": "Veelgestelde vragen",
+    "title": "Veelgestelde vragen (gedeeld)",
     "fields": [
         {
             "key": "field_customer_service_faq",
             "label": "Veelgestelde vragen",
             "name": "faq",
             "type": "group",
-            "instructions": "Wordt getoond via het FAQ-component (template-parts/components/component-faq.php).",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "layout": "block",
@@ -19,33 +19,43 @@
                     "type": "text",
                     "instructions": "Bijv. \"Veelgestelde vragen\".",
                     "required": 0,
-                    "conditional_logic": 0
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
                 },
                 {
                     "key": "field_customer_service_faq_title",
                     "label": "Titel",
                     "name": "title",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Bijv. \"Nog even checken\".",
                     "required": 0,
-                    "conditional_logic": 0
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
                 },
                 {
                     "key": "field_customer_service_faq_text",
                     "label": "Tekst",
                     "name": "text",
                     "type": "textarea",
-                    "instructions": "",
+                    "instructions": "Wordt niet getoond als er een CTA-kaart naast de vragen staat (projectenoverzicht).",
                     "required": 0,
                     "conditional_logic": 0,
-                    "rows": 3
+                    "rows": 2
                 },
                 {
                     "key": "field_customer_service_faq_questions",
                     "label": "Vragen",
                     "name": "questions",
                     "type": "repeater",
-                    "instructions": "De eerste vraag staat open.",
+                    "instructions": "Sleep om de volgorde te wijzigen. De eerste vraag staat open.",
                     "required": 0,
                     "conditional_logic": 0,
                     "layout": "block",
@@ -96,8 +106,8 @@
     "label_placement": "top",
     "instruction_placement": "label",
     "hide_on_screen": "",
-    "active": true,
-    "description": "",
+    "active": false,
+    "description": "Kloonbron: wordt als tab \"Veelgestelde vragen\" gebruikt in Klantenservice en het Projectenoverzicht.",
     "show_in_rest": 0,
-    "modified": 1794055245
+    "modified": 1794062143
 }

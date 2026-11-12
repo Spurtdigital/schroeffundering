@@ -14,7 +14,7 @@ $reverse = ! empty( $args['reverse'] );
 				<?php get_template_part( 'template-parts/components/component', 'breadcrumb' ); ?>
 
 				<h1 class="display-1 mb-3">
-					<?php echo get_field( 'hero_alternative_title' ) ? wp_kses( creators_markdown( get_field( 'hero_alternative_title' ) ), [ 'strong' => [], 'em' => [], 'br' => [] ] ) : get_the_title(); ?>
+					<?php echo creators_title( get_field( 'hero_alternative_title' ) ); ?>
 				</h1>
 
 				<?php if ( get_field( 'hero_intro' ) ) : ?>

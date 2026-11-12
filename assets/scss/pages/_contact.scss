@@ -38,6 +38,15 @@
 	}
 
 	&-form {
+		// CF7-velden krijgen standaard de Bootstrap form-control styling
+		.wpcf7-text,
+		.wpcf7-textarea,
+		.wpcf7-select,
+		.wpcf7-number,
+		.wpcf7-date {
+			@extend .form-control;
+		}
+
 		fieldset {
 			border: 0;
 			margin: 0;
@@ -103,7 +112,7 @@
 				padding-top: 1.625rem;
 
 				&::placeholder {
-					color: $input-placeholder-color;
+					color: rgba(var(--#{$prefix}body-color-rgb), .5);
 				}
 			}
 
@@ -112,7 +121,8 @@
 			}
 
 			> label {
-				color: rgba(var(--#{$prefix}body-color-rgb), .65);
+				color: var(--#{$prefix}body-color);
+				font-size: 12px;
 				transform: $form-floating-label-transform;
 			}
 		}

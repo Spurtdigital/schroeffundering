@@ -1,0 +1,882 @@
+{
+    "key": "group_builder",
+    "title": "Contentbuilder",
+    "fields": [
+        {
+            "key": "field_builder",
+            "label": "Contentbuilder",
+            "name": "builder",
+            "type": "flexible_content",
+            "instructions": "Voeg blokken toe en sleep ze in de juiste volgorde.",
+            "required": 0,
+            "conditional_logic": 0,
+            "layouts": {
+                "layout_builder_content": {
+                    "key": "layout_builder_content",
+                    "name": "content",
+                    "label": "Tekst",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_content_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "wysiwyg",
+                            "instructions": "Koppen (H2) verschijnen automatisch in de inhoudsopgave.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 0,
+                            "delay": 1,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_content_buttons",
+                            "label": "Buttons",
+                            "name": "buttons",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "clone": [
+                                "field_buttons"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_content_width",
+                            "label": "Breedte",
+                            "name": "width",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "narrow": "Smal",
+                                "wide": "Breed"
+                            },
+                            "default_value": "narrow",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_content_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_builder_image": {
+                    "key": "layout_builder_image",
+                    "name": "image",
+                    "label": "Afbeelding",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_image_image",
+                            "label": "Afbeelding",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all",
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_image_show_caption",
+                            "label": "Bijschrift tonen",
+                            "name": "show_caption",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "ui": 1,
+                            "default_value": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_image_caption",
+                            "label": "Bijschrift",
+                            "name": "caption",
+                            "type": "text",
+                            "instructions": "Leeg = bijschrift uit de mediabibliotheek.",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_builder_image_show_caption",
+                                        "operator": "==",
+                                        "value": "1"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "75",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_image_width",
+                            "label": "Breedte",
+                            "name": "width",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "narrow": "Smal",
+                                "wide": "Breed"
+                            },
+                            "default_value": "narrow",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_image_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ]
+                },
+                "layout_builder_gallery": {
+                    "key": "layout_builder_gallery",
+                    "name": "gallery",
+                    "label": "Fotogalerij",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_gallery_label",
+                            "label": "Label",
+                            "name": "label",
+                            "type": "text",
+                            "instructions": "Bijv. \"Fotogalerij\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_gallery_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_gallery_items",
+                            "label": "Foto's",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "Eerste foto groot, daarna steeds 3 op een rij.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "layout": "table",
+                            "button_label": "Foto toevoegen",
+                            "min": 0,
+                            "max": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_builder_gallery_items_image",
+                                    "label": "Foto",
+                                    "name": "image",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "return_format": "id",
+                                    "preview_size": "thumbnail",
+                                    "library": "all",
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                },
+                                {
+                                    "key": "field_builder_gallery_items_caption",
+                                    "label": "Bijschrift",
+                                    "name": "caption",
+                                    "type": "text",
+                                    "instructions": "Leeg = bijschrift uit de mediabibliotheek.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "70",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                }
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_gallery_show_caption",
+                            "label": "Bijschrift tonen",
+                            "name": "show_caption",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "ui": 1,
+                            "default_value": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_gallery_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_builder_faq": {
+                    "key": "layout_builder_faq",
+                    "name": "faq",
+                    "label": "Veelgestelde vragen",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_faq_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "Bijv. \"Veelgestelde vragen\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_faq_questions",
+                            "label": "Vragen",
+                            "name": "questions",
+                            "type": "repeater",
+                            "instructions": "De eerste vraag staat open.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "layout": "block",
+                            "button_label": "Vraag toevoegen",
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_builder_faq_questions_question",
+                            "sub_fields": [
+                                {
+                                    "key": "field_builder_faq_questions_question",
+                                    "label": "Vraag",
+                                    "name": "question",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0
+                                },
+                                {
+                                    "key": "field_builder_faq_questions_answer",
+                                    "label": "Antwoord",
+                                    "name": "answer",
+                                    "type": "wysiwyg",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "tabs": "all",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 1
+                                }
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_faq_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_builder_split": {
+                    "key": "layout_builder_split",
+                    "name": "split",
+                    "label": "Split content (afbeelding + content)",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_split_items",
+                            "label": "Rijen",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "layout": "block",
+                            "button_label": "Rij toevoegen",
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_builder_split_items_title",
+                            "sub_fields": [
+                                {
+                                    "key": "field_builder_split_items_number",
+                                    "label": "Stapnummer",
+                                    "name": "number",
+                                    "type": "text",
+                                    "instructions": "Optioneel, bijv. \"1\".",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "maxlength": 3,
+                                    "wrapper": {
+                                        "width": "20",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                },
+                                {
+                                    "key": "field_builder_split_items_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "Optioneel, bijv. \"De vraag\".",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                },
+                                {
+                                    "key": "field_builder_split_items_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                },
+                                {
+                                    "key": "field_builder_split_items_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "wysiwyg",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "tabs": "all",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 1,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                },
+                                {
+                                    "key": "field_builder_split_items_buttons",
+                                    "label": "Buttons",
+                                    "name": "buttons",
+                                    "type": "clone",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "clone": [
+                                        "field_buttons"
+                                    ],
+                                    "display": "seamless",
+                                    "layout": "block",
+                                    "prefix_label": 0,
+                                    "prefix_name": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                },
+                                {
+                                    "key": "field_builder_split_items_image",
+                                    "label": "Afbeelding",
+                                    "name": "image",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "return_format": "id",
+                                    "preview_size": "medium",
+                                    "library": "all",
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                },
+                                {
+                                    "key": "field_builder_split_items_image_position",
+                                    "label": "Positie afbeelding",
+                                    "name": "image_position",
+                                    "type": "button_group",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "choices": {
+                                        "left": "Links",
+                                        "right": "Rechts"
+                                    },
+                                    "default_value": "left",
+                                    "layout": "horizontal",
+                                    "return_format": "value",
+                                    "allow_null": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_builder_split_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ]
+                },
+                "layout_builder_text": {
+                    "key": "layout_builder_text",
+                    "name": "text",
+                    "label": "Tekst in 2 kolommen",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_text_label",
+                            "label": "Label",
+                            "name": "label",
+                            "type": "text",
+                            "instructions": "Bijv. \"Over dit project\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_text_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_text_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "tabs": "all",
+                            "toolbar": "basic",
+                            "media_upload": 0,
+                            "delay": 1,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_text_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_builder_quote": {
+                    "key": "layout_builder_quote",
+                    "name": "quote",
+                    "label": "Quote + CTA-kaart",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_quote_info",
+                            "label": "",
+                            "name": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "message": "De oranje kaart ernaast vul je in <em>Thema opties → CTA-kaart</em>.",
+                            "new_lines": "",
+                            "esc_html": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_quote_quote",
+                            "label": "Quote",
+                            "name": "quote",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "rows": 3,
+                            "new_lines": "",
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_quote_name",
+                            "label": "Naam",
+                            "name": "name",
+                            "type": "text",
+                            "instructions": "Bijv. \"Familie Jansen\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_quote_meta",
+                            "label": "Toelichting",
+                            "name": "meta",
+                            "type": "text",
+                            "instructions": "Bijv. \"Markelo · 10/10\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_quote_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_builder_toc": {
+                    "key": "layout_builder_toc",
+                    "name": "toc",
+                    "label": "Inhoudsopgave",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_toc_info",
+                            "label": "",
+                            "name": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "message": "Vult zich automatisch met alle H2-koppen uit de builder.",
+                            "new_lines": "",
+                            "esc_html": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_toc_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "Standaard \"In dit artikel\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "placeholder": "In dit artikel",
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_toc_background",
+                            "label": "Achtergrond",
+                            "name": "background",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "choices": {
+                                "none": "Geen",
+                                "white": "Wit"
+                            },
+                            "default_value": "none",
+                            "layout": "horizontal",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "button_label": "Blok toevoegen",
+            "min": "",
+            "max": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "default"
+            },
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1794064188
+}

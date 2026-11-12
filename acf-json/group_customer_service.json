@@ -124,6 +124,33 @@
                     "conditional_logic": 0
                 }
             ]
+        },
+        {
+            "key": "field_customer_service_tab_faq_clone",
+            "label": "Veelgestelde vragen",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_customer_service_faq_clone",
+            "label": "Veelgestelde vragen",
+            "name": "faq",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "clone": [
+                "field_customer_service_faq"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
         }
     ],
     "location": [
@@ -146,5 +173,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794057514
+    "modified": 1794062143
 }

@@ -1,0 +1,115 @@
+{
+    "key": "group_projects_page",
+    "title": "Projectenoverzicht",
+    "fields": [
+        {
+            "key": "field_projects_page_tab_intro",
+            "label": "Intro",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_projects_page_info",
+            "label": "Wat staat waar?",
+            "name": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "new_lines": "wpautop",
+            "esc_html": 0,
+            "message": "<strong>Projecten</strong> beheer je in het menu <em>Projecten</em> (afbeelding = uitgelichte afbeelding, toepassing en plaats per project).<br><strong>Filter</strong> toont alle <em>Toepassingen</em>.<br><strong>CTA-kaart</strong> en <strong>reviewscore</strong> vul je in <em>Thema opties</em>."
+        },
+        {
+            "key": "field_projects_page_alternative_title",
+            "label": "Alternatieve titel",
+            "name": "alternative_title",
+            "type": "text",
+            "instructions": "Laat leeg voor de paginatitel. **Dubbele sterretjes** = oranje accent.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_projects_page_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Korte tekst onder de titel.",
+            "required": 0,
+            "conditional_logic": 0,
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_projects_page_tab_faq",
+            "label": "Veelgestelde vragen",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_projects_page_faq",
+            "label": "Veelgestelde vragen",
+            "name": "faq",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "clone": [
+                "field_customer_service_faq"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-project.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1794062143
+}

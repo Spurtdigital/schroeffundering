@@ -1,0 +1,134 @@
+.project {
+	&-hero {
+		&-card {
+			@include bleed;
+			background-color: $secondary;
+			min-height: 560px;
+
+			@include media-breakpoint-up(lg) {
+				min-height: 760px;
+			}
+
+			// Verloop links/onder voor leesbare tekst
+			&::after {
+				background:
+					linear-gradient(to top, rgba($secondary, .85), rgba($secondary, 0) 60%),
+					linear-gradient(to right, rgba($secondary, .5), rgba($secondary, 0) 60%);
+				content: "";
+				inset: 0;
+				pointer-events: none;
+				position: absolute;
+
+				// Mobiel: tekst staat over de hele foto, dus egaal donkerder
+				@include media-breakpoint-down(lg) {
+					background: linear-gradient(to top, rgba($secondary, .9), rgba($secondary, .55));
+				}
+			}
+		}
+
+		&-top,
+		&-card > .row {
+			z-index: 1;
+		}
+
+		&-image {
+			height: 100%;
+			inset: 0;
+			object-fit: cover;
+			transition: opacity .3s ease;
+			width: 100%;
+
+			&.is-fading {
+				opacity: .4;
+			}
+		}
+
+		&-thumb {
+			background: none;
+			border: 2px solid transparent;
+			height: 56px;
+			opacity: .75;
+			transition: border-color .2s ease, opacity .2s ease;
+			width: 80px;
+
+			&:hover,
+			&.is-active {
+				opacity: 1;
+			}
+
+			&.is-active {
+				border-color: $primary;
+			}
+
+			&-image {
+				display: block;
+				height: 100%;
+				object-fit: cover;
+				width: 100%;
+			}
+		}
+
+		&-badge {
+			font-size: 13px;
+			font-weight: 600;
+			padding: 6px 14px;
+
+			&--location {
+				color: $secondary;
+
+				&::before {
+					background-color: $primary;
+					border-radius: 50%;
+					content: "";
+					height: 8px;
+					width: 8px;
+				}
+			}
+		}
+
+		&-title {
+			line-height: 1;
+		}
+
+		&-intro {
+			font-size: 17px;
+			max-width: 640px;
+			opacity: .9;
+		}
+
+		&-panel {
+			color: $secondary;
+		}
+
+		&-spec {
+			background-color: $light;
+
+			&-label {
+				font-size: 13px;
+				font-weight: 400;
+				opacity: .7;
+			}
+
+			&-value {
+				font-family: $display-font-family;
+				font-size: 24px;
+				font-weight: 700;
+				line-height: 1.2;
+				white-space: nowrap;
+
+				@include media-breakpoint-down(md) {
+					font-size: 18px;
+				}
+			}
+		}
+
+		&-button {
+			white-space: normal;
+		}
+
+		&-note {
+			font-size: 12px;
+			opacity: .7;
+		}
+	}
+}

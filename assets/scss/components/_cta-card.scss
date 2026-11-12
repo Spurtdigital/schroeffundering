@@ -1,0 +1,30 @@
+// Oranje CTA-kaart met medewerker (component-cta-card)
+.cta-card {
+	min-height: 320px;
+
+	&-label {
+		font-size: 12px;
+		opacity: .85;
+	}
+
+	&-title {
+		font-family: $display-font-family;
+		font-size: 28px;
+		font-weight: 700;
+		line-height: 1.1;
+		max-width: 260px;
+	}
+
+	&-image {
+		bottom: 0;
+		height: auto;
+		max-height: 75%;
+		right: 0;
+		width: auto;
+	}
+
+	&-content,
+	&-buttons {
+		z-index: 1;
+	}
+}

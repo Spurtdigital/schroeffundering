@@ -31,6 +31,11 @@ const purgeCssPlugin = purgecss({
             "screen-reader-text",
             /^svg/,
             // WordPress nav menu classes (worden door wp_nav_menu gegenereerd)
+            /^page-numbers/,
+            "current",
+            "dots",
+            "prev",
+            "next",
             /^menu-/,
             /^sub-menu/,
             /^current-/,
