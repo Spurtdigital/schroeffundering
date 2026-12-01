@@ -1,9 +1,7 @@
 .not-found {
 	&-badge {
 		display: inline-block;
-		font-size: 12px;
 		line-height: 1;
-		font-weight: 600;
 		padding: 6px 10px;
 	}
 
@@ -42,8 +40,6 @@
 	}
 
 	&-more {
-		font-size: 14px;
-
 		&:hover {
 			color: $primary !important;
 		}

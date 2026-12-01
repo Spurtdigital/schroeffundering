@@ -8,7 +8,7 @@ get_header();
 		<div class="row">
 			<div class="col-xl-6">
 				<h1 class="display-1"><?php the_title(); ?></h1>
-				<?php spurt_add_btns( get_field( 'buttons_buttons' ) ?: [] ); ?>
+				<?php spurt_add_btns( get_field( 'buttons' ) ?: [] ); ?>
 			</div>
 		</div>
 	</div>

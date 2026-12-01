@@ -82,23 +82,22 @@
                             "key": "field_builder_content_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",
@@ -193,23 +192,22 @@
                             "key": "field_builder_image_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ]
                 },
@@ -318,23 +316,22 @@
                             "key": "field_builder_gallery_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",
@@ -407,23 +404,22 @@
                             "key": "field_builder_faq_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",
@@ -578,23 +574,22 @@
                             "key": "field_builder_split_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ]
                 },
@@ -654,23 +649,22 @@
                             "key": "field_builder_text_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",
@@ -747,23 +741,22 @@
                             "key": "field_builder_quote_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",
@@ -811,23 +804,22 @@
                             "key": "field_builder_toc_background",
                             "label": "Achtergrond",
                             "name": "background",
-                            "type": "button_group",
+                            "type": "clone",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
-                            "choices": {
-                                "none": "Geen",
-                                "white": "Wit"
-                            },
-                            "default_value": "none",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "allow_null": 0,
                             "wrapper": {
                                 "width": "50",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "clone": [
+                                "field_row_background"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
                         }
                     ],
                     "min": "",
@@ -865,6 +857,13 @@
                 "operator": "==",
                 "value": "project"
             }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "application"
+            }
         ]
     ],
     "menu_order": 10,
@@ -878,5 +877,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794064188
+    "modified": 1794860281
 }

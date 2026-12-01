@@ -1,22 +1,14 @@
 .contact {
-	&-text {
-		font-size: 14px;
-		opacity: .75;
-	}
-
-	&-label {
-		color: $primary;
-		font-size: 13px;
-		font-weight: 600;
-	}
-
 	// Formulier
+	// Foto vult de resterende hoogte, zodat de kolom gelijk eindigt met het formulier
 	&-quote {
-		aspect-ratio: 4 / 3;
+		min-height: 240px;
 
 		&-image {
 			height: 100%;
+			inset: 0;
 			object-fit: cover;
+			position: absolute;
 			width: 100%;
 		}
 
@@ -26,14 +18,8 @@
 			right: 12px;
 		}
 
-		&-text {
-			font-size: 13px;
-		}
-
 		&-author {
-			font-size: 11px;
 			font-style: normal;
-			opacity: .6;
 		}
 	}
 
@@ -58,11 +44,6 @@
 			font-size: 14px;
 			font-weight: 700;
 			margin-bottom: 8px;
-		}
-
-		&-note {
-			font-size: 11px;
-			opacity: .6;
 		}
 
 		// Onderwerp als keuzekaarten
@@ -198,7 +179,6 @@
 
 	&-details {
 		border-bottom: 1px solid $border-color;
-		font-size: 14px;
 
 		address {
 			font-style: normal;
@@ -215,11 +195,6 @@
 				color: $primary;
 				opacity: 1;
 			}
-		}
-
-		&-small {
-			font-size: 11px;
-			opacity: .6;
 		}
 	}
 }

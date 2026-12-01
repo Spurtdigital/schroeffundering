@@ -42,6 +42,336 @@
             ]
         },
         {
+            "key": "field_theme_options_tab_main_menu",
+            "label": "Hoofdmenu",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_main_menu",
+            "label": "Hoofdmenu",
+            "name": "main_menu",
+            "type": "repeater",
+            "instructions": "De items van het hoofdmenu in de header (en het mobiele menu). Zet \"Mega menu\" aan voor een uitklapmenu met kolommen.",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "button_label": "Menu-item toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_main_menu_link",
+            "sub_fields": [
+                {
+                    "key": "field_main_menu_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Titel en URL van het hoofdmenu-item.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_main_menu_mega",
+                    "label": "Mega menu",
+                    "name": "mega",
+                    "type": "true_false",
+                    "instructions": "Uitklapmenu met kolommen onder dit item.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 1,
+                    "ui": 1,
+                    "ui_on_text": "",
+                    "ui_off_text": ""
+                },
+                {
+                    "key": "field_main_menu_style",
+                    "label": "Weergave",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Alleen links, of links met een kleine afbeelding en tekst.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_main_menu_mega",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "mega-menu--links": "Alleen menu-items",
+                        "mega-menu--media": "Met afbeelding en tekst"
+                    },
+                    "default_value": "mega-menu--media",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0
+                },
+                {
+                    "key": "field_main_menu_columns",
+                    "label": "Kolommen",
+                    "name": "columns",
+                    "type": "repeater",
+                    "instructions": "Bijv. Particulier, Zakelijk, Recreatie.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_main_menu_mega",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "layout": "block",
+                    "button_label": "Kolom toevoegen",
+                    "min": 0,
+                    "max": 4,
+                    "collapsed": "field_main_menu_columns_title",
+                    "sub_fields": [
+                        {
+                            "key": "field_main_menu_columns_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0
+                        },
+                        {
+                            "key": "field_main_menu_columns_items",
+                            "label": "Menu-items",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "layout": "table",
+                            "button_label": "Item toevoegen",
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_main_menu_columns_items_link",
+                            "sub_fields": [
+                                {
+                                    "key": "field_main_menu_columns_items_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "return_format": "array"
+                                },
+                                {
+                                    "key": "field_main_menu_columns_items_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "text",
+                                    "instructions": "Alleen bij weergave met afbeelding.",
+                                    "required": 0,
+                                    "conditional_logic": 0
+                                },
+                                {
+                                    "key": "field_main_menu_columns_items_image",
+                                    "label": "Afbeelding",
+                                    "name": "image",
+                                    "type": "image",
+                                    "instructions": "Alleen bij weergave met afbeelding.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "return_format": "id",
+                                    "preview_size": "thumbnail",
+                                    "library": "all"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "field_main_menu_feature",
+                    "label": "Uitgelichte kaart",
+                    "name": "feature",
+                    "type": "group",
+                    "instructions": "Grote afbeelding rechts. Geen afbeelding = kaart verbergen.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_main_menu_mega",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_main_menu_feature_image",
+                            "label": "Afbeelding",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "preview_size": "thumbnail",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_main_menu_feature_link",
+                            "label": "Link",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_main_menu_feature_label",
+                            "label": "Label",
+                            "name": "label",
+                            "type": "text",
+                            "instructions": "Bijv. \"Licht bouwen, sterke basis\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_main_menu_feature_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "Bijv. \"Prefab & Modulair\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_mega_menu",
+            "label": "Onderbalk",
+            "name": "mega_menu",
+            "type": "group",
+            "instructions": "Balk onderin elk mega menu.",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_mega_menu_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Twijfel je of het past?\". Leeg = balk verbergen.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_mega_menu_text",
+                    "label": "Tekst",
+                    "name": "text",
+                    "type": "text",
+                    "instructions": "Bijv. \"Vraag het Bob\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_mega_menu_employee",
+                    "label": "Medewerker",
+                    "name": "employee",
+                    "type": "select",
+                    "instructions": "Kies uit Thema opties → Medewerkers.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "34",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {},
+                    "default_value": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0
+                },
+                {
+                    "key": "field_mega_menu_buttons",
+                    "label": "Buttons",
+                    "name": "buttons",
+                    "type": "clone",
+                    "instructions": "Bijv. \"Contact opnemen\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "clone": [
+                        "field_buttons"
+                    ],
+                    "display": "seamless",
+                    "layout": "block",
+                    "prefix_label": 0,
+                    "prefix_name": 0
+                }
+            ]
+        },
+        {
             "key": "field_theme_options_tab_footer",
             "label": "Footer",
             "name": "",
@@ -124,7 +454,7 @@
                     "label": "Contactpagina",
                     "name": "page",
                     "type": "page_link",
-                    "instructions": "Link voor \"Contactformulier\" en \"Offerte\".",
+                    "instructions": "Link voor \"Contactformulier\".",
                     "required": 0,
                     "conditional_logic": 0,
                     "post_type": [
@@ -132,7 +462,32 @@
                     ],
                     "allow_null": 1,
                     "allow_archives": 0,
-                    "multiple": 0
+                    "multiple": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_contact_options_quote_page",
+                    "label": "Offertepagina",
+                    "name": "quote_page",
+                    "type": "page_link",
+                    "instructions": "Pagina met het maatwerk-/offerteformulier. Leeg = contactformulier.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "post_type": [
+                        "page"
+                    ],
+                    "allow_null": 1,
+                    "allow_archives": 0,
+                    "multiple": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
                 },
                 {
                     "key": "field_contact_options_phone_text",
@@ -338,6 +693,31 @@
                             "type": "text",
                             "instructions": "",
                             "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_usps_promises",
+                    "label": "Beloftes",
+                    "name": "promises",
+                    "type": "repeater",
+                    "instructions": "Korte beloftes met vinkje onder het contactformulier en de offerteknop op projecten, bijv. \"100% vrijblijvend\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Belofte toevoegen",
+                    "min": 0,
+                    "max": 3,
+                    "collapsed": "field_usps_promises_text",
+                    "sub_fields": [
+                        {
+                            "key": "field_usps_promises_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1,
                             "conditional_logic": 0
                         }
                     ]
@@ -811,5 +1191,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794061768
+    "modified": 1794860941
 }

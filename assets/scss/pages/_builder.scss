@@ -52,26 +52,8 @@
 
 // Gedeelde elementen
 .builder {
-	&-label {
-		color: $primary;
-		font-size: 13px;
-		font-weight: 600;
-	}
-
-	// Bijschrift onder afbeeldingen (Afbeelding en Fotogalerij)
-	&-caption {
-		font-size: 12px;
-		opacity: .6;
-	}
-
-	&-text-small {
-		font-size: 14px;
-		opacity: .75;
-	}
-
 	// Lopende tekst uit de editor
 	&-content {
-		font-size: 15px;
 		line-height: 1.7;
 
 		h2,
@@ -117,24 +99,14 @@
 			width: 100%;
 		}
 
-		&-label {
-			color: $primary;
-			font-size: 13px;
-			font-weight: 600;
-		}
-
 		&-number {
 			background-color: $primary;
 			color: $white;
-			font-size: 11px;
 			height: 22px;
 			width: 22px;
 		}
 
 		&-text {
-			font-size: 14px;
-			opacity: .75;
-
 			> :last-child {
 				margin-bottom: 0;
 			}
@@ -169,11 +141,6 @@
 				font-size: 28px;
 			}
 		}
-
-		&-author {
-			font-size: 13px;
-			opacity: .8;
-		}
 	}
 
 	// Inhoudsopgave
@@ -182,7 +149,6 @@
 			columns: 2;
 			column-gap: 24px;
 			counter-reset: toc;
-			font-size: 13px;
 
 			@include media-breakpoint-down(md) {
 				columns: 1;

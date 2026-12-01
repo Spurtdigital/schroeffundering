@@ -23,9 +23,11 @@
 @import "components/hero-media";
 @import "components/reviews";
 @import "components/cta-card";
+@import "components/filter";
 
 // --- LAYOUT
 @import "layout/header";
+@import "layout/mega-menu";
 @import "layout/footer";
 @import "layout/panel";
 
@@ -36,5 +38,7 @@
 @import "pages/contact";
 @import "pages/about";
 @import "pages/projects";
+@import "pages/search";
+@import "pages/applications";
 @import "pages/project";
 @import "pages/builder";

@@ -42,3 +42,7 @@ add_action('wp_enqueue_scripts', function() {
         wp_deregister_script('admin-bar');
     }
 }, 100);
+// Creators-plugin: voorbeeldfilter dat "© jaar site. Alle rechten voorbehouden." onder elke content plakt
+add_action( 'wp', function () {
+	remove_filter( 'the_content', [ 'Creators_General_Premium_Features', 'enhance_content' ], 20 );
+} );

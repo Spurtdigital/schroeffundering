@@ -1,46 +1,26 @@
 <?php
 /**
- * Contactkaartjes met gekleurd icoon: contactformulier, WhatsApp en telefoon (gegevens uit de opties).
+ * Contactkaartjes met gekleurd icoon: contactformulier, WhatsApp, telefoon en e-mail (gegevens uit de opties).
  * Gebruik: get_template_part( 'template-parts/components/component', 'contact-cards' );
  */
+$cards = [
+	[ 'icon' => 'contact-card-icon bg-secondary', 'glyph' => 'fa-sharp fa-solid fa-envelope', 'url' => creators_contact_url(), 'title' => __( 'Contactformulier', 'creators' ), 'text' => get_field( 'contact_form_text', 'option' ) ],
+	[ 'icon' => 'contact-card-icon bg-success', 'glyph' => 'fa-brands fa-whatsapp', 'url' => creators_whatsapp_url(), 'title' => __( 'WhatsApp', 'creators' ), 'text' => get_field( 'contact_whatsapp_text', 'option' ), 'external' => true ],
+	[ 'icon' => 'contact-card-icon bg-primary', 'glyph' => 'fa-sharp fa-solid fa-phone', 'url' => creators_tel( get_field( 'algemeen_telefoonnummer', 'option' ) ), 'title' => get_field( 'algemeen_telefoonnummer', 'option' ), 'text' => get_field( 'contact_phone_text', 'option' ) ],
+	[ 'icon' => 'contact-card-icon bg-secondary', 'glyph' => 'fa-sharp fa-solid fa-at', 'url' => 'mailto:' . creators_email(), 'title' => creators_email(), 'text' => get_field( 'contact_email_text', 'option' ) ],
+];
 ?>
 <div class="contact-cards row g-1">
-	<?php if ( get_field( 'contact_page', 'option' ) ) : ?>
+	<?php foreach ( $cards as $card ) : if ( ! $card['title'] || ! $card['url'] || 'tel:' === $card['url'] ) continue; ?>
 		<div class="col-lg-4">
 			<div class="contact-card position-relative d-flex align-items-center gap-2 h-100 bg-white rounded-4 p-2">
-				<span class="contact-card-icon bg-secondary d-flex justify-content-center align-items-center flex-shrink-0 rounded-3" aria-hidden="true"><i class="fa-sharp fa-solid fa-envelope"></i></span>
-				<div class="flex-grow-1">
-					<a class="contact-card-title stretched-link d-block text-reset text-decoration-none" href="<?php echo esc_url( get_field( 'contact_page', 'option' ) . '#contactformulier' ); ?>"><?php esc_html_e( 'Contactformulier', 'creators' ); ?></a>
-					<span class="contact-card-text d-block"><?php echo esc_html( get_field( 'contact_form_text', 'option' ) ); ?></span>
+				<span class="<?php echo esc_attr( $card['icon'] ); ?> d-flex justify-content-center align-items-center flex-shrink-0 rounded-3" aria-hidden="true"><i class="<?php echo esc_attr( $card['glyph'] ); ?>"></i></span>
+				<div class="flex-grow-1 text-break">
+					<a class="contact-card-title small fw-semibold stretched-link d-block text-reset text-decoration-none" href="<?php echo esc_url( $card['url'] ); ?>"<?php echo empty( $card['external'] ) ? '' : ' target="_blank" rel="noopener"'; ?>><?php echo esc_html( $card['title'] ); ?></a>
+					<span class="contact-card-text small opacity-50 d-block"><?php echo esc_html( $card['text'] ); ?></span>
 				</div>
 				<i class="contact-card-arrow fa-sharp fa-solid fa-arrow-right-long" aria-hidden="true"></i>
 			</div>
 		</div>
-	<?php endif; ?>
-
-	<?php if ( creators_whatsapp_url() ) : ?>
-		<div class="col-lg-4">
-			<div class="contact-card position-relative d-flex align-items-center gap-2 h-100 bg-white rounded-4 p-2">
-				<span class="contact-card-icon bg-success d-flex justify-content-center align-items-center flex-shrink-0 rounded-3" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
-				<div class="flex-grow-1">
-					<a class="contact-card-title stretched-link d-block text-reset text-decoration-none" href="<?php echo esc_url( creators_whatsapp_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'WhatsApp', 'creators' ); ?></a>
-					<span class="contact-card-text d-block"><?php echo esc_html( get_field( 'contact_whatsapp_text', 'option' ) ); ?></span>
-				</div>
-				<i class="contact-card-arrow fa-sharp fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-			</div>
-		</div>
-	<?php endif; ?>
-
-	<?php if ( get_field( 'algemeen_telefoonnummer', 'option' ) ) : ?>
-		<div class="col-lg-4">
-			<div class="contact-card position-relative d-flex align-items-center gap-2 h-100 bg-white rounded-4 p-2">
-				<span class="contact-card-icon bg-primary d-flex justify-content-center align-items-center flex-shrink-0 rounded-3" aria-hidden="true"><i class="fa-sharp fa-solid fa-phone"></i></span>
-				<div class="flex-grow-1">
-					<a class="contact-card-title stretched-link d-block text-reset text-decoration-none" href="<?php echo esc_url( creators_tel( get_field( 'algemeen_telefoonnummer', 'option' ) ) ); ?>"><?php echo esc_html( get_field( 'algemeen_telefoonnummer', 'option' ) ); ?></a>
-					<span class="contact-card-text d-block"><?php echo esc_html( get_field( 'contact_phone_text', 'option' ) ); ?></span>
-				</div>
-				<i class="contact-card-arrow fa-sharp fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-			</div>
-		</div>
-	<?php endif; ?>
+	<?php endforeach; ?>
 </div>

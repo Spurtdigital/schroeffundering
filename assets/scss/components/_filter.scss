@@ -1,0 +1,30 @@
+// Filterbalk met pillen (component-filter)
+.filter {
+	// Op mobiel één horizontaal scrollbare rij
+	&-list {
+		min-width: 0;
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	&-link {
+		color: $secondary;
+		flex-shrink: 0;
+		padding: 6px 14px;
+		transition: background-color .2s ease, color .2s ease;
+		white-space: nowrap;
+
+		&:hover {
+			background-color: $gray-200;
+		}
+
+		&.is-active {
+			background-color: $secondary;
+			color: $white;
+		}
+	}
+}

@@ -1,0 +1,101 @@
+{
+    "key": "group_customer_service_article",
+    "title": "Klantenservice artikel",
+    "fields": [
+        {
+            "key": "field_customer_service_article_content",
+            "label": "Inhoud",
+            "name": "content",
+            "type": "flexible_content",
+            "instructions": "Bouw het artikel op met tekst- en afbeeldingblokken.",
+            "required": 0,
+            "conditional_logic": 0,
+            "button_label": "Blok toevoegen",
+            "min": "",
+            "max": "",
+            "layouts": {
+                "layout_customer_service_article_text": {
+                    "key": "layout_customer_service_article_text",
+                    "name": "text",
+                    "label": "Tekst",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_customer_service_article_text_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 0,
+                            "delay": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_customer_service_article_image": {
+                    "key": "layout_customer_service_article_image",
+                    "name": "image",
+                    "label": "Afbeelding",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_customer_service_article_image_image",
+                            "label": "Afbeelding",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_customer_service_article_image_caption",
+                            "label": "Bijschrift",
+                            "name": "caption",
+                            "type": "text",
+                            "instructions": "Optioneel.",
+                            "required": 0,
+                            "conditional_logic": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "customerservice"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795564800
+}

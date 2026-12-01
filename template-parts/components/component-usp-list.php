@@ -7,7 +7,7 @@ if ( ! have_rows( 'usps_list', 'option' ) ) {
 	return;
 }
 ?>
-<ul class="usp-list reset-list d-flex flex-column gap-1">
+<ul class="usp-list reset-list small d-flex flex-column gap-1">
 	<?php while ( have_rows( 'usps_list', 'option' ) ) : the_row(); ?>
 		<li class="d-flex align-items-center gap-1">
 			<span class="usp-list-check d-flex justify-content-center align-items-center flex-shrink-0 rounded-circle" aria-hidden="true"><i class="fa-sharp fa-solid fa-check"></i></span>

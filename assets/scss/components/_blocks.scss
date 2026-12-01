@@ -1,22 +1,12 @@
 .block {
-	&-project {
+	// Beeldkaart met verloop, badge en pijl: gedeeld door project en toepassing
+	&-project,
+	&-application {
 		background-color: $gray-200;
 		height: 480px;
 
 		@include media-breakpoint-down(lg) {
 			height: 380px;
-		}
-
-		&--large {
-			@include media-breakpoint-up(lg) {
-				height: 620px;
-			}
-		}
-
-		&--small {
-			@include media-breakpoint-up(lg) {
-				height: 420px;
-			}
 		}
 
 		&-image {
@@ -36,14 +26,8 @@
 			position: absolute;
 		}
 
-		&:hover &-image {
-			transform: scale(1.015);
-		}
-
 		&-badge {
 			color: $secondary;
-			font-size: 11px;
-			font-weight: 600;
 			left: 12px;
 			padding: 4px 10px;
 			top: 12px;
@@ -60,25 +44,6 @@
 			@include media-breakpoint-up(lg) {
 				padding: 20px 24px;
 			}
-		}
-
-		&-location {
-			color: rgba($white, .8);
-			font-size: 11px;
-
-			&::before {
-				background-color: $primary;
-				border-radius: 50%;
-				content: "";
-				height: 6px;
-				width: 6px;
-			}
-		}
-
-		&-title {
-			font-size: 22px;
-			font-weight: 700;
-			line-height: 1.15;
 		}
 
 		// Pijl schaalt op bij hover (op touch-apparaten altijd zichtbaar)
@@ -99,6 +64,24 @@
 				transform: scale(1);
 			}
 		}
+	}
+
+	&-project {
+		&--large {
+			@include media-breakpoint-up(lg) {
+				height: 620px;
+			}
+		}
+
+		&--small {
+			@include media-breakpoint-up(lg) {
+				height: 420px;
+			}
+		}
+
+		&:hover &-image {
+			transform: scale(1.015);
+		}
 
 		&:hover &-arrow,
 		&:focus-visible &-arrow {
@@ -109,6 +92,24 @@
 			}
 		}
 
+		&-location {
+			color: rgba($white, .8);
+
+			&::before {
+				background-color: $primary;
+				border-radius: 50%;
+				content: "";
+				height: 6px;
+				width: 6px;
+			}
+		}
+
+		&-title {
+			font-size: 22px;
+			font-weight: 700;
+			line-height: 1.15;
+		}
+
 		&--large &-title {
 			@include media-breakpoint-up(lg) {
 				font-size: 36px;
@@ -116,17 +117,74 @@
 		}
 	}
 
+	// Toepassingen: alle kaarten even hoog, doelgroep en pijl verschijnen bij hover
+	&-application {
+		@include media-breakpoint-up(lg) {
+			height: 420px;
+		}
+
+		&-badge {
+			opacity: 0;
+			transform: translateY(-4px);
+			transition: opacity .25s ease, transform .25s ease;
+
+			@media (hover: none) {
+				opacity: 1;
+				transform: none;
+			}
+		}
+
+		&-arrow {
+			height: 40px;
+			width: 40px;
+		}
+
+		&:hover &-image {
+			transform: scale(1.015);
+		}
+
+		&:hover &-badge,
+		&:focus-visible &-badge {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		&:hover &-arrow,
+		&:focus-visible &-arrow {
+			transform: scale(1);
+
+			i {
+				transform: rotate(0);
+			}
+		}
+	}
+
+	// Bericht/pagina-kaart (o.a. zoekresultaten): beeld, titel en pijl
+	&-post {
+		&-media {
+			aspect-ratio: 4 / 3;
+			background-color: $gray-200;
+		}
+
+		&-image {
+			height: 100%;
+			object-fit: cover;
+			transition: transform .8s ease;
+			width: 100%;
+		}
+
+		&:hover &-image {
+			transform: scale(1.015);
+		}
+
+		&:hover .block-link-icon {
+			background-color: $primary;
+			color: $white;
+		}
+	}
+
 	&-link {
-		&__title {
-			font-weight: 700;
-		}
-
-		&__text {
-			font-size: 13px;
-			opacity: .7;
-		}
-
-		&__icon {
+		&-icon {
 			background-color: $light;
 			color: $secondary;
 			height: 36px;
@@ -134,16 +192,47 @@
 			width: 36px;
 		}
 
-		&:hover &__icon {
+		&:hover &-icon {
 			background-color: $primary;
 			color: $white;
 		}
 	}
 }
 
+// Yoast-breadcrumb (component-breadcrumb): links en laatste item komen uit Yoast
 .breadcrumb-nav {
-	font-size: 12px;
-	font-weight: 600;
+	a {
+		color: inherit;
+		text-decoration: none;
+		transition: color .2s ease;
+
+		&:hover {
+			color: $primary;
+		}
+	}
+
+	.breadcrumb_last {
+		font-weight: $font-weight-bold;
+	}
+
+	// Mobiel: één regel, horizontaal scrollbaar; de huidige pagina staat al in de titel eronder
+	@include media-breakpoint-down(md) {
+		> span {
+			display: flex;
+			overflow-x: auto;
+			scrollbar-width: none;
+			white-space: nowrap;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+
+		.breadcrumb_last,
+		span:has(+ .breadcrumb_last) {
+			display: none;
+		}
+	}
 }
 
 // Paginering (component-pagination)

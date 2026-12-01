@@ -1,0 +1,11 @@
+// Toepassingen-overzicht (page-toepassingen.php)
+.applications {
+	&-intro {
+		max-width: 640px;
+	}
+
+	// CTA-kaart even hoog als de toepassingskaarten (ook op mobiel, 1 kolom)
+	.cta-card {
+		min-height: 380px;
+	}
+}

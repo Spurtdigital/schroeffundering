@@ -10,7 +10,7 @@ $not_found = get_field( 'not_found', 'option' ) ?: [];
 			<div class="row">
 				<div class="col-lg-7 py-lg-8 py-5">
 					<div class="d-flex flex-wrap align-items-center gap-1 mb-3">
-						<span class="not-found-badge bg-primary text-white rounded-pill"><?php echo esc_html( $not_found['label'] ?? '' ?: __( 'Fout 404', 'creators' ) ); ?></span>
+						<span class="not-found-badge small fw-semibold bg-primary text-white rounded-pill"><?php echo esc_html( $not_found['label'] ?? '' ?: __( 'Fout 404', 'creators' ) ); ?></span>
 						<span class="small fw-semibold text-primary"><?php echo esc_html( $not_found['subtitle'] ?? '' ?: __( 'Pagina niet gevonden', 'creators' ) ); ?></span>
 					</div>
 
@@ -30,7 +30,7 @@ $not_found = get_field( 'not_found', 'option' ) ?: [];
 					<?php spurt_add_btns( $not_found['buttons'] ?? [], 'not-found-buttons' ); ?>
 				</div>
 
-				<div class="col-lg-5 position-relative d-none d-lg-flex justify-content-center align-items-end not-found-media ">
+				<div class="not-found-media col-lg-5 position-relative d-none d-lg-flex justify-content-center align-items-end">
 					<span class="not-found-number" aria-hidden="true">404</span>
 					<?php $employee = creators_employee( $not_found['employee'] ?? '' ); ?>
 					<?php echo wp_get_attachment_image( $employee['image'], 'full', false, [ 'class' => 'not-found-image position-relative', 'alt' => $employee['name'] ] ); ?>
@@ -48,9 +48,9 @@ $not_found = get_field( 'not_found', 'option' ) ?: [];
 					<h2 class="display-3 mb-0"><?php echo esc_html( $not_found['links_title'] ); ?></h2>
 				<?php endif; ?>
 				<?php if ( ! empty( $not_found['links_link']['url'] ) ) : ?>
-					<a class="not-found-more d-inline-flex align-items-center gap-1 fw-semibold text-secondary text-decoration-none" href="<?php echo esc_url( $not_found['links_link']['url'] ); ?>" target="<?php echo esc_attr( $not_found['links_link']['target'] ?? '_self' ); ?>">
+					<a class="not-found-more small d-inline-flex align-items-center gap-1 fw-semibold text-secondary text-decoration-none" href="<?php echo esc_url( $not_found['links_link']['url'] ); ?>" target="<?php echo esc_attr( $not_found['links_link']['target'] ?? '_self' ); ?>">
 						<?php echo esc_html( $not_found['links_link']['title'] ); ?>
-						<i class="fa-sharp fa-sharp fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+						<i class="fa-sharp fa-solid fa-arrow-right-long" aria-hidden="true"></i>
 					</a>
 				<?php endif; ?>
 			</div>

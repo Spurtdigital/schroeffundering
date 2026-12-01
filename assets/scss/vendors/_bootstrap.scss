@@ -5,6 +5,14 @@
 @import "bootstrap/scss/mixins";
 @import "bootstrap/scss/utilities";
 
+// Responsive font-weight (bijv. fw-normal fw-xl-semibold voor mobiel panel vs. desktop)
+$utilities: map-merge(
+	$utilities,
+	(
+		"font-weight": map-merge(map-get($utilities, "font-weight"), (responsive: true)),
+	)
+);
+
 // Layout & components
 @import "bootstrap/scss/root";
 @import "bootstrap/scss/reboot";

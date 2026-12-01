@@ -29,6 +29,8 @@ const purgeCssPlugin = purgecss({
             "legend",
             "textarea",
             "screen-reader-text",
+            // Yoast-breadcrumb (laatste item)
+            "breadcrumb_last",
             /^svg/,
             // WordPress nav menu classes (worden door wp_nav_menu gegenereerd)
             /^page-numbers/,

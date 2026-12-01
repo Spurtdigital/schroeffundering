@@ -12,21 +12,6 @@
 }
 
 .contact-channel {
-	&-label {
-		font-size: 11px;
-		opacity: .6;
-	}
-
-	&-title {
-		font-size: 15px;
-		font-weight: 700;
-	}
-
-	&-text {
-		font-size: 11px;
-		opacity: .6;
-	}
-
 	&-icon {
 		border: 1px solid $primary;
 		color: $primary;
@@ -49,16 +34,6 @@
 		width: 40px;
 	}
 
-	&-title {
-		font-size: 14px;
-		font-weight: 600;
-	}
-
-	&-text {
-		font-size: 12px;
-		opacity: .6;
-	}
-
 	&-arrow {
 		color: $primary;
 		flex-shrink: 0;
@@ -73,10 +48,7 @@
 
 // Openingstijden (component-opening-hours)
 .opening-hours {
-	font-size: 13px;
-
 	&-title {
-		font-size: 11px;
 		letter-spacing: .05em;
 		text-transform: uppercase;
 	}

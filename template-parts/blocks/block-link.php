@@ -14,10 +14,10 @@ $target = ! empty( $link['target'] ) ? $link['target'] : '_self';
 			<a class="stretched-link text-reset text-decoration-none" href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $target ); ?>"><?php echo esc_html( $link['title'] ); ?></a>
 		</h3>
 		<?php if ( $text ) : ?>
-			<p class="block-link__text mt-1 mb-0"><?php echo esc_html( $text ); ?></p>
+			<p class="block-link-text small opacity-75 mt-1 mb-0"><?php echo esc_html( $text ); ?></p>
 		<?php endif; ?>
 	</div>
-	<span class="block-link__icon d-flex justify-content-center align-items-center flex-shrink-0 rounded-circle" aria-hidden="true">
+	<span class="block-link-icon d-flex justify-content-center align-items-center flex-shrink-0 rounded-circle" aria-hidden="true">
 		<i class="fa-sharp fa-solid fa-arrow-right-long small"></i>
 	</span>
 </div>

@@ -15,9 +15,11 @@ require_once CREATORS_THEME_DIR . '/inc/setup.php';
 require_once CREATORS_THEME_DIR . '/inc/cleanup.php';
 require_once CREATORS_THEME_DIR . '/inc/scripts.php';
 require_once CREATORS_THEME_DIR . '/inc/menus.php';
+require_once CREATORS_THEME_DIR . '/inc/mega-menu.php';
 require_once CREATORS_THEME_DIR . '/inc/contactform7.php';
 require_once CREATORS_THEME_DIR . '/inc/buttons.php';
 require_once CREATORS_THEME_DIR . '/inc/helpers.php';
+require_once CREATORS_THEME_DIR . '/inc/breadcrumb.php';
 require_once CREATORS_THEME_DIR . '/inc/contact.php';
 require_once CREATORS_THEME_DIR . '/inc/employees.php';
 

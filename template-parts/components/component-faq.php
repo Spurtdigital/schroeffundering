@@ -16,7 +16,7 @@ $aside = $args['aside'] ?? '';
 		<?php if ( $aside ) : ?>
 			<div class="row gy-4 gx-lg-4">
 				<div class="col-lg-7">
-					<span class="faq-label d-block mb-1"><?php echo esc_html( get_field( 'faq_label' ) ); ?></span>
+					<span class="faq-label small fw-semibold d-block text-primary mb-1"><?php echo esc_html( get_field( 'faq_label' ) ); ?></span>
 					<h2 class="display-4 mb-3"><?php echo esc_html( get_field( 'faq_title' ) ); ?></h2>
 					<?php get_template_part( 'template-parts/components/component', 'faq-list' ); ?>
 				</div>
@@ -27,9 +27,9 @@ $aside = $args['aside'] ?? '';
 		<?php else : ?>
 			<div class="row gy-4 gx-lg-10">
 				<div class="col-lg-4">
-					<span class="faq-label d-block mb-1"><?php echo esc_html( get_field( 'faq_label' ) ); ?></span>
+					<span class="faq-label small fw-semibold d-block text-primary mb-1"><?php echo esc_html( get_field( 'faq_label' ) ); ?></span>
 					<h2 class="display-4 mb-2"><?php echo esc_html( get_field( 'faq_title' ) ); ?></h2>
-					<p class="faq-intro mb-0"><?php echo esc_html( get_field( 'faq_text' ) ); ?></p>
+					<p class="faq-intro opacity-75 mb-0"><?php echo esc_html( get_field( 'faq_text' ) ); ?></p>
 				</div>
 				<div class="col-lg-8">
 					<?php get_template_part( 'template-parts/components/component', 'faq-list' ); ?>

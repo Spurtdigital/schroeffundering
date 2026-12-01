@@ -4,7 +4,7 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-7 mx-auto">
-				<?php get_template_part( 'template-parts/components/component', 'breadcrumb', [ 'parent' => get_option( 'page_for_posts' ) ] ); ?>
+				<?php get_template_part( 'template-parts/components/component', 'breadcrumb' ); ?>
 				<h1 class="display-2 mb-0"><?php echo creators_title( get_field( 'alternative_title' ) ); ?></h1>
 			</div>
 		</div>

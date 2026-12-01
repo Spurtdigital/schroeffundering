@@ -55,6 +55,11 @@ $(document).on("click", ".js-toggle-panel", function (e) {
     $(this).toggleClass("is-active");
     $(this).attr("aria-expanded", $(this).hasClass("is-active"));
     $("body").toggleClass("lock");
+
+    // Panel dicht: mega menu terugzetten naar het hoofdmenu
+    if (!$(this).hasClass("is-active")) {
+        $(".menu-item-mega").removeClass("is-open").children("a").attr("aria-expanded", false);
+    }
 });
 
 var replaceMenu = function () {
@@ -62,15 +67,24 @@ var replaceMenu = function () {
         $(".js-panel-menu").append($(".js-main-menu"));
         $(".js-panel-menu").append($(".js-header-top-menu"));
     } else {
-        $(".js-header-top").append($(".js-header-top-menu"));
         $(".js-main-nav").prepend($(".js-main-menu"));
-        $(".js-panel").removeClass("panel-active");
         $(".js-toggle-panel").removeClass("is-active").attr("aria-expanded", false);
+        $(".menu-item-mega").removeClass("is-open").children("a").attr("aria-expanded", false);
         $("body").removeClass("lock");
     }
 };
 
 replaceMenu();
+
+// Panel: mega menu schuift over het menu i.p.v. naar de pagina te gaan
+$(document).on("click", ".js-panel-menu .menu-item-mega > a", function (e) {
+    e.preventDefault();
+    $(this).attr("aria-expanded", true).parent().addClass("is-open");
+});
+
+$(document).on("click", ".js-mega-menu-back", function () {
+    $(this).closest(".menu-item-mega").removeClass("is-open").children("a").attr("aria-expanded", false).trigger("focus");
+});
 
 $(window).on("resize", function () {
     replaceMenu();
@@ -123,4 +137,11 @@ document.querySelectorAll(".js-toc").forEach((list) => {
         item.appendChild(link);
         list.appendChild(item);
     });
+});
+
+// Footer: menu's onder sm uitklappen
+$(document).on("click", ".js-footer-toggle", function () {
+    if ($(window).width() >= mq.sm) return;
+    $(this).toggleClass("is-active").attr("aria-expanded", $(this).hasClass("is-active"));
+    $(this).next(".js-footer-collapse").stop().slideToggle(250);
 });

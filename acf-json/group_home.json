@@ -1,9 +1,9 @@
 {
-    "key": "group_6a45603e3d985",
+    "key": "group_home",
     "title": "Home",
     "fields": [
         {
-            "key": "field_6a45603e7a00a",
+            "key": "field_home_buttons",
             "label": "Buttons",
             "name": "buttons",
             "aria-label": "",
@@ -17,12 +17,12 @@
                 "id": ""
             },
             "clone": [
-                "group_buttons"
+                "field_buttons"
             ],
             "display": "seamless",
             "layout": "block",
             "prefix_label": 0,
-            "prefix_name": 1
+            "prefix_name": 0
         }
     ],
     "location": [
@@ -46,5 +46,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1782931615
+    "modified": 1794860281
 }

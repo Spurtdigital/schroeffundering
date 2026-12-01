@@ -1,0 +1,218 @@
+// Mega menu onder een hoofdmenu-item (component-mega-menu)
+// ≥ xl in de header (.header-nav), < xl schuift het over het menu in het panel (.panel)
+$mega-menu-ease: cubic-bezier(.2, .8, .2, 1);
+
+.mega-menu {
+	&-column {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	&-link {
+		color: $secondary;
+		text-decoration: none;
+
+		&:hover .mega-menu-name {
+			color: $primary;
+		}
+
+		&:hover .mega-menu-image img {
+			transform: scale(1.08);
+		}
+	}
+
+	&-name {
+		transition: color .2s ease;
+	}
+
+	&-text {
+		color: $gray-600;
+	}
+
+	&-image {
+		background-color: $gray-200;
+		height: 56px;
+		width: 56px;
+
+		img {
+			transition: transform .4s $mega-menu-ease;
+		}
+	}
+
+	&-feature {
+		min-height: 240px;
+		width: 300px;
+
+		&::after {
+			background: linear-gradient(to top, rgba($black, .65), rgba($black, 0) 60%);
+			content: '';
+			inset: 0;
+			position: absolute;
+		}
+
+		&-image {
+			inset: 0;
+			transition: transform .6s $mega-menu-ease;
+		}
+
+		&-content {
+			z-index: 1;
+		}
+
+		&-arrow {
+			height: 32px;
+			transition: transform .3s $mega-menu-ease;
+			width: 32px;
+		}
+
+		&:hover &-image {
+			transform: scale(1.05);
+		}
+
+		&:hover &-arrow {
+			transform: translateX(3px);
+		}
+	}
+
+	&-footer {
+		background-color: $gray-200;
+	}
+
+	&-avatar {
+		height: 24px;
+		width: 24px;
+	}
+
+	// Desktop: uitklappen onder de volledige headerbalk
+	.header-nav & {
+		left: 0;
+		opacity: 0;
+		padding-top: 8px; // brug tussen balk en mega menu zodat hover blijft
+		pointer-events: none;
+		position: absolute;
+		right: 0;
+		top: 100%;
+		transform: translateY(12px);
+		// Sluiten met korte vertraging, zodat een schuine muisbeweging het menu niet dichtklapt
+		transition: opacity .2s ease .15s, transform .25s ease .15s, visibility 0s linear .4s;
+		visibility: hidden;
+		z-index: 10;
+
+		&-inner {
+			background-color: $white;
+			box-shadow: $box-shadow;
+		}
+
+		// Kolommen en kaart schuiven na elkaar in
+		&-column,
+		&-feature {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+
+		&-feature-image {
+			transform: scale(1.08);
+		}
+	}
+
+	.header-nav .menu-item-mega:hover > &,
+	.header-nav .menu-item-mega:focus-within > & {
+		opacity: 1;
+		pointer-events: auto;
+		transform: translateY(0);
+		transition: opacity .25s ease, transform .35s $mega-menu-ease, visibility 0s;
+		visibility: visible;
+
+		.mega-menu-column,
+		.mega-menu-feature {
+			opacity: 1;
+			transform: translateY(0);
+			transition: opacity .3s ease, transform .4s $mega-menu-ease;
+		}
+
+		@for $i from 1 through 4 {
+			.mega-menu-column:nth-child(#{$i}) {
+				transition-delay: .05s + $i * .04s;
+			}
+		}
+
+		.mega-menu-feature {
+			transition-delay: .2s;
+		}
+
+		.mega-menu-feature-image {
+			transform: scale(1);
+			transition: transform .8s $mega-menu-ease;
+		}
+
+		.mega-menu-feature:hover .mega-menu-feature-image {
+			transform: scale(1.05);
+		}
+	}
+
+	// Mobiel (panel): schuift van rechts over het menu heen
+	.panel & {
+		background-color: $body-bg;
+		inset: 0;
+		overflow-y: auto;
+		padding-top: 100px; // ruimte voor de header, net als het panel
+		position: absolute;
+		transform: translateX(100%);
+		transition: transform .4s $mega-menu-ease, visibility 0s linear .4s;
+		visibility: hidden;
+		z-index: 1;
+
+		&-inner {
+			@include make-container();
+
+			@each $breakpoint, $width in $container-max-widths {
+				@include media-breakpoint-up($breakpoint) {
+					max-width: $width;
+				}
+			}
+		}
+
+		&-back {
+			background: none;
+			border: 0;
+			color: $secondary;
+			padding-left: 0;
+			padding-right: 0;
+
+			i {
+				transition: transform .2s ease;
+			}
+
+			&:hover i {
+				transform: translateX(-3px);
+			}
+		}
+
+		&-columns {
+			// Geen tekst-animatie in het panel
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		// Gewone menulinks, net als de sub-menu's in het panel
+		&-name {
+			font-size: 16px;
+			padding: 8px 0;
+		}
+	}
+
+	.panel .menu-item-mega.is-open > & {
+		transform: translateX(0);
+		transition: transform .4s $mega-menu-ease, visibility 0s;
+		visibility: visible;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mega-menu,
+	.mega-menu * {
+		transition-duration: 0s !important;
+		transition-delay: 0s !important;
+	}
+}

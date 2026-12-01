@@ -14,7 +14,8 @@ function creators_employee( $choice = '' ) {
 		return [ 'name' => '', 'role' => '', 'image' => 0 ];
 	}
 
-	return $employees[ $choice ] ?? $employees[ array_rand( $employees ) ];
+	// get_field() geeft null bij een leeg veld; null als array-key is deprecated
+	return $employees[ (string) $choice ] ?? $employees[ array_rand( $employees ) ];
 }
 
 /**

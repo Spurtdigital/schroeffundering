@@ -1,6 +1,9 @@
 .footer {
+	// Containerbreedte; onder sm breder tot 8px van de schermrand (net als de header)
 	&-card {
-		@include bleed;
+		@include media-breakpoint-down(sm) {
+			@include bleed;
+		}
 	}
 
 	&-title {
@@ -9,8 +12,61 @@
 		max-width: 620px;
 	}
 
+	// Menunaam: onder sm een uitklapknop met +, vanaf sm een gewone kop
+	&-toggle {
+		background: none;
+		border: 0;
+		color: inherit;
+		padding: 0;
+		text-align: left;
+
+		@include media-breakpoint-up(sm) {
+			cursor: default;
+			pointer-events: none;
+		}
+
+		// Twee streepjes over elkaar: de verticale draait plat, + wordt -
+		&__icon {
+			display: block;
+			height: 12px;
+			width: 12px;
+
+			&::before,
+			&::after {
+				background-color: currentColor;
+				content: "";
+				height: 2px;
+				left: 0;
+				margin-top: -1px;
+				position: absolute;
+				top: 50%;
+				transition: transform .25s ease;
+				width: 100%;
+			}
+
+			&::after {
+				transform: rotate(90deg);
+			}
+		}
+
+		&.is-active &__icon::after {
+			transform: rotate(0deg);
+		}
+	}
+
+	// Onder sm dicht (jQuery slideToggle), vanaf sm altijd open
+	&-collapse {
+		@include media-breakpoint-down(sm) {
+			display: none;
+			padding-top: 8px;
+		}
+
+		@include media-breakpoint-up(sm) {
+			display: block !important;
+		}
+	}
+
 	&-menu {
-		font-size: 13px;
 		line-height: 1.5;
 
 		li + li {
@@ -31,10 +87,8 @@
 
 	&-address {
 		color: $white;
-		font-size: 13px;
 		font-style: normal;
 		line-height: 1.5;
-		opacity: .65;
 	}
 
 	&-contact {
@@ -72,8 +126,6 @@
 
 	&-copyright {
 		color: $white;
-		font-size: 12px;
-		opacity: .65;
 	}
 
 	&-legal {

@@ -1,0 +1,47 @@
+{
+    "key": "group_row_settings",
+    "title": "Rij-instellingen (gedeeld)",
+    "fields": [
+        {
+            "key": "field_row_background",
+            "label": "Achtergrond",
+            "name": "background",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "choices": {
+                "none": "Geen",
+                "white": "Wit"
+            },
+            "default_value": "none",
+            "layout": "horizontal",
+            "return_format": "value",
+            "allow_null": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "default"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "Kloonbron: \"Achtergrond\" voor elke layout in de Contentbuilder.",
+    "show_in_rest": 0,
+    "modified": 1794860281
+}

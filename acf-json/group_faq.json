@@ -3,7 +3,7 @@
     "title": "Veelgestelde vragen (gedeeld)",
     "fields": [
         {
-            "key": "field_customer_service_faq",
+            "key": "field_faq",
             "label": "Veelgestelde vragen",
             "name": "faq",
             "type": "group",
@@ -13,7 +13,7 @@
             "layout": "block",
             "sub_fields": [
                 {
-                    "key": "field_customer_service_faq_label",
+                    "key": "field_faq_label",
                     "label": "Label",
                     "name": "label",
                     "type": "text",
@@ -27,7 +27,7 @@
                     }
                 },
                 {
-                    "key": "field_customer_service_faq_title",
+                    "key": "field_faq_title",
                     "label": "Titel",
                     "name": "title",
                     "type": "text",
@@ -41,7 +41,7 @@
                     }
                 },
                 {
-                    "key": "field_customer_service_faq_text",
+                    "key": "field_faq_text",
                     "label": "Tekst",
                     "name": "text",
                     "type": "textarea",
@@ -51,7 +51,7 @@
                     "rows": 2
                 },
                 {
-                    "key": "field_customer_service_faq_questions",
+                    "key": "field_faq_questions",
                     "label": "Vragen",
                     "name": "questions",
                     "type": "repeater",
@@ -62,10 +62,10 @@
                     "button_label": "Vraag toevoegen",
                     "min": 0,
                     "max": 0,
-                    "collapsed": "field_customer_service_faq_questions_question",
+                    "collapsed": "field_faq_questions_question",
                     "sub_fields": [
                         {
-                            "key": "field_customer_service_faq_questions_question",
+                            "key": "field_faq_questions_question",
                             "label": "Vraag",
                             "name": "question",
                             "type": "text",
@@ -74,7 +74,7 @@
                             "conditional_logic": 0
                         },
                         {
-                            "key": "field_customer_service_faq_questions_answer",
+                            "key": "field_faq_questions_answer",
                             "label": "Antwoord",
                             "name": "answer",
                             "type": "wysiwyg",
@@ -109,5 +109,5 @@
     "active": false,
     "description": "Kloonbron: wordt als tab \"Veelgestelde vragen\" gebruikt in Klantenservice en het Projectenoverzicht.",
     "show_in_rest": 0,
-    "modified": 1794062143
+    "modified": 1794860281
 }

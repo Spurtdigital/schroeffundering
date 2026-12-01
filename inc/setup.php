@@ -8,7 +8,6 @@ add_action( 'after_setup_theme', function() {
 	add_theme_support( 'html5', [ 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption' ] );
 	register_nav_menus([
 		'topmenu'   => __( 'topmenu', 'creators' ),
-		'hoofdmenu'   => __( 'Hoofdmenu', 'creators' ),
 		'privacymenu' => __( 'Privacy menu', 'creators' ),
 	] + creators_footer_menus() );
 } );
@@ -31,7 +30,7 @@ add_action( 'wp_enqueue_scripts', function () {
  */
 add_filter('intermediate_image_sizes', function ($sizes) {
     // lijst met WP-core maten die je WEL wilt houden
-    $keep = ['thumbnail'];
+    $keep = [ 'thumbnail', 'medium', 'medium_large', 'large', '1536x1536', '2048x2048' ];
 
     // filter alle maten die niet in $keep zitten (dus: custom thema/plugin maten)
     return array_values(array_intersect($sizes, $keep));

@@ -15,10 +15,6 @@ function creators_topmenu() {
 	creators_nav_menu('topmenu', 'js-header-top-menu d-flex reset-list gap-2', 2);
 }
 
-function creators_hoofdmenu() {
-	creators_nav_menu('hoofdmenu', 'header-menu js-main-menu reset-list', 2);
-}
-
 /**
  * Footer menu locaties (location => label). De menunaam wordt als kolomtitel getoond.
  */
@@ -32,7 +28,7 @@ function creators_footer_menus() {
 }
 
 function creators_footer_menu($location) {
-	creators_nav_menu($location, 'footer-menu reset-list', 1);
+	creators_nav_menu($location, 'footer-menu small reset-list', 1);
 }
 
 function creators_privacymenu() {

@@ -6,7 +6,7 @@
 			<?php the_post_thumbnail( 'full', [ 'class' => 'project-hero-image js-project-hero-image position-absolute' ] ); ?>
 
 			<div class="project-hero-top position-relative d-flex flex-wrap justify-content-between align-items-start gap-2">
-				<?php get_template_part( 'template-parts/components/component', 'breadcrumb', [ 'parent' => creators_page_by_template( 'page-project.php' ) ] ); ?>
+				<?php get_template_part( 'template-parts/components/component', 'breadcrumb' ); ?>
 
 				<?php if ( get_field( 'hero_gallery' ) ) : ?>
 					<div class="project-hero-thumbs d-none d-md-flex gap-1">
@@ -23,14 +23,14 @@
 				<div class="col-xl-7 col-lg-6">
 					<div class="d-flex flex-wrap gap-1 mb-2">
 						<?php if ( get_field( 'application' ) ) : ?>
-							<span class="project-hero-badge bg-primary rounded-pill"><?php echo esc_html( get_the_title( get_field( 'application' ) ) ); ?></span>
+							<span class="project-hero-badge small fw-semibold bg-primary rounded-pill"><?php echo esc_html( get_the_title( get_field( 'application' ) ) ); ?></span>
 						<?php endif; ?>
 						<?php if ( get_field( 'location' ) ) : ?>
-							<span class="project-hero-badge project-hero-badge--location d-flex align-items-center gap-1 bg-white rounded-pill"><?php echo esc_html( get_field( 'location' ) ); ?></span>
+							<span class="project-hero-badge project-hero-badge--location small fw-semibold d-flex align-items-center gap-1 bg-white rounded-pill"><?php echo esc_html( get_field( 'location' ) ); ?></span>
 						<?php endif; ?>
 					</div>
 					<h1 class="project-hero-title display-1 mb-2"><?php echo creators_title( get_field( 'hero_alternative_title' ) ); ?></h1>
-					<p class="project-hero-intro mb-0"><?php echo esc_html( get_field( 'hero_intro' ) ); ?></p>
+					<p class="project-hero-intro lead opacity-75 mb-0"><?php echo esc_html( get_field( 'hero_intro' ) ); ?></p>
 				</div>
 
 				<div class="col-xl-5 col-lg-6">
@@ -40,7 +40,7 @@
 								<?php while ( have_rows( 'hero_specs' ) ) : the_row(); ?>
 									<div class="col">
 										<div class="project-hero-spec h-100 rounded-3 p-2">
-											<dt class="project-hero-spec-label"><?php echo esc_html( get_sub_field( 'label' ) ); ?></dt>
+											<dt class="project-hero-spec-label small fw-normal opacity-75"><?php echo esc_html( get_sub_field( 'label' ) ); ?></dt>
 											<dd class="project-hero-spec-value mb-0"><?php echo esc_html( get_sub_field( 'value' ) ); ?></dd>
 										</div>
 									</div>
@@ -48,13 +48,10 @@
 							</dl>
 						<?php endif; ?>
 
-						<a class="project-hero-button btn btn-primary w-100" href="<?php echo esc_url( get_field( 'contact_page', 'option' ) . '#contactformulier' ); ?>">
+						<a class="project-hero-button btn btn-primary w-100" href="<?php echo esc_url( creators_quote_url() ); ?>">
 							<?php esc_html_e( 'Ook zo\'n project? Vraag je offerte aan', 'creators' ); ?> <i class="fa-sharp fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
 						</a>
-						<p class="project-hero-note d-flex justify-content-center flex-wrap gap-2 mt-1 mb-1">
-							<span><i class="fa-sharp fa-solid fa-check" aria-hidden="true"></i> <?php esc_html_e( 'Binnen 24 uur een offerte', 'creators' ); ?></span>
-							<span><i class="fa-sharp fa-solid fa-check" aria-hidden="true"></i> <?php esc_html_e( '100% vrijblijvend', 'creators' ); ?></span>
-						</p>
+						<?php get_template_part( 'template-parts/components/component', 'promises', [ 'class' => 'project-hero-note small opacity-75 mt-1 mb-1' ] ); ?>
 					</div>
 				</div>
 			</div>

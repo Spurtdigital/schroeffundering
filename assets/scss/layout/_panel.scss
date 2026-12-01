@@ -31,6 +31,22 @@
 			}
 		}
 
+		// Item met mega menu: doorklikken naar het schuifpaneel, pijltje naar rechts
+		.menu-item-mega > a {
+			align-items: center;
+			display: flex;
+			justify-content: space-between;
+
+			&::after {
+				border-width: 0 2px 2px 0;
+				height: 9px;
+				margin-right: 4px;
+				opacity: 1;
+				transform: rotate(-45deg);
+				width: 9px;
+			}
+		}
+
 		.sub-menu {
 			padding: 0 0 12px 16px;
 

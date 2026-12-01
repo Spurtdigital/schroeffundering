@@ -18,16 +18,16 @@ $reverse = ! empty( $args['reverse'] );
 				</h1>
 
 				<?php if ( get_field( 'hero_intro' ) ) : ?>
-					<p class="hero-media-intro fw-bold mb-2"><?php echo esc_html( get_field( 'hero_intro' ) ); ?></p>
+					<p class="fw-semibold"><?php echo esc_html( get_field( 'hero_intro' ) ); ?></p>
 				<?php endif; ?>
-				<p class="hero-media-text mb-3"><?php echo esc_html( get_field( 'hero_text' ) ); ?></p>
+				<p class="small mb-lg-3 mb-1"><?php echo esc_html( get_field( 'hero_text' ) ); ?></p>
 
 				<?php if ( get_field( 'hero_note_title' ) ) : ?>
 					<div class="hero-media-note d-inline-flex align-items-center gap-1 bg-white rounded-2 p-1 mb-3">
 						<?php echo wp_get_attachment_image( get_field( 'hero_note_image' ), 'thumbnail', false, [ 'class' => 'hero-media-note-image flex-shrink-0 rounded-1' ] ); ?>
 						<div>
-							<strong class="hero-media-note-title d-block"><?php echo esc_html( get_field( 'hero_note_title' ) ); ?></strong>
-							<span class="hero-media-note-text d-block"><?php echo esc_html( get_field( 'hero_note_text' ) ); ?></span>
+							<strong class="small d-block"><?php echo esc_html( get_field( 'hero_note_title' ) ); ?></strong>
+							<span class="small d-block opacity-75"><?php echo esc_html( get_field( 'hero_note_text' ) ); ?></span>
 						</div>
 					</div>
 				<?php endif; ?>
@@ -50,8 +50,8 @@ $reverse = ! empty( $args['reverse'] );
 							<?php $employee = creators_employee( get_field( 'hero_employee' ) ); ?>
 							<?php echo wp_get_attachment_image( $employee['image'], 'medium', false, [ 'class' => 'hero-media-badge-image flex-shrink-0 rounded-circle', 'alt' => $employee['name'] ] ); ?>
 							<div class="pe-2">
-								<strong class="hero-media-badge-title d-block"><?php echo esc_html( get_field( 'hero_badge_title' ) ); ?></strong>
-								<span class="hero-media-badge-text d-block"><?php echo esc_html( get_field( 'hero_badge_text' ) ); ?></span>
+								<strong class="small d-block"><?php echo esc_html( get_field( 'hero_badge_title' ) ); ?></strong>
+								<span class="small d-block opacity-75"><?php echo esc_html( get_field( 'hero_badge_text' ) ); ?></span>
 							</div>
 						</div>
 					<?php endif; ?>
