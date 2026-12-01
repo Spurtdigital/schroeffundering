@@ -3,10 +3,11 @@ import jQuery from "jquery";
 window.$ = window.jQuery = jQuery;
 
 import { Swiper } from "swiper";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "swiper/css/effect-fade";
 import { Fancybox } from "@fancyapps/ui";
 
 window.Swiper = Swiper;
@@ -76,6 +77,11 @@ var replaceMenu = function () {
 
 replaceMenu();
 
+// Header: subtiele schaduw zodra hij vastplakt
+const toggleScrolled = () => $(".header").toggleClass("is-scrolled", window.scrollY > 16);
+toggleScrolled();
+window.addEventListener("scroll", toggleScrolled, { passive: true });
+
 // Panel: mega menu schuift over het menu i.p.v. naar de pagina te gaan
 $(document).on("click", ".js-panel-menu .menu-item-mega > a", function (e) {
     e.preventDefault();
@@ -90,18 +96,109 @@ $(window).on("resize", function () {
     replaceMenu();
 });
 
-// Reviews-slider met eigen pijlen buiten de slider
-document.querySelectorAll(".js-reviews").forEach((el) => {
-    const section = el.closest(".reviews");
+// Slider met eigen pijlen buiten de slider (reviews, toepassingen)
+document.querySelectorAll(".js-slider").forEach((el) => {
+    const section = el.closest(".js-slider-section");
     new Swiper(el, {
         modules: [Navigation],
         // Breedte komt van de Bootstrap-kolommen op de slides
         slidesPerView: "auto",
         navigation: {
-            prevEl: section.querySelector(".js-reviews-prev"),
-            nextEl: section.querySelector(".js-reviews-next")
+            prevEl: section.querySelector(".js-slider-prev"),
+            nextEl: section.querySelector(".js-slider-next")
         }
     });
+});
+
+// Fade-slider met voortgangsbalken (.slider-bar). De CSS-animatie van de actieve balk is de timer: klaar = volgende slide.
+const progressSlider = (el, section, bars, options) => {
+    const slider = new Swiper(el, {
+        modules: [EffectFade, Navigation, Pagination],
+        effect: "fade",
+        fadeEffect: { crossFade: true },
+        speed: 600,
+        rewind: true,
+        navigation: {
+            prevEl: section.querySelector(".js-slider-prev"),
+            nextEl: section.querySelector(".js-slider-next")
+        },
+        ...options
+    });
+
+    // Tijdens het vegen en buiten beeld staat de timer stil
+    slider.on("touchStart", () => bars.classList.add("is-paused"));
+    slider.on("touchEnd", () => bars.classList.remove("is-paused"));
+    new IntersectionObserver(([entry]) => bars.classList.toggle("is-offscreen", !entry.isIntersecting), { threshold: 0.3 }).observe(el);
+
+    bars.addEventListener("animationend", () => slider.slideNext());
+
+    return slider;
+};
+
+// Homehero: teller en streepjes
+document.querySelectorAll(".js-hero").forEach((el) => {
+    const bars = el.querySelector(".js-hero-bars");
+    if (!bars) return;
+
+    progressSlider(el, el, bars, {
+        pagination: {
+            el: bars,
+            clickable: true,
+            bulletClass: "home-hero-bar",
+            bulletActiveClass: "is-active",
+            renderBullet: (index, className) => `<button class="${className} slider-bar" type="button" aria-label="Slide ${index + 1}"></button>`
+        },
+        on: {
+            slideChange: (swiper) => {
+                el.querySelector(".js-hero-current").textContent = String(swiper.realIndex + 1).padStart(2, "0");
+            }
+        }
+    });
+});
+
+// Home, kwaliteit: tabs met balk onder de slides
+document.querySelectorAll(".js-quality").forEach((el) => {
+    const section = el.closest(".js-slider-section");
+    const bars = section.querySelector(".js-quality-tabs");
+    if (!bars) return;
+
+    const tabs = [...bars.children];
+    const slider = progressSlider(el, section, bars, {
+        on: {
+            slideChange: (swiper) => tabs.forEach((tab, index) => tab.classList.toggle("is-active", index === swiper.activeIndex))
+        }
+    });
+
+    tabs.forEach((tab, index) => tab.addEventListener("click", () => slider.slideTo(index)));
+});
+
+// Home, stappen: klik op een stap toont het bijbehorende beeld
+document.querySelectorAll(".js-steps").forEach((section) => {
+    const steps = section.querySelectorAll(".js-step");
+    const panels = section.querySelectorAll(".js-step-panel");
+
+    steps.forEach((step, active) => {
+        step.addEventListener("click", () => {
+            steps.forEach((el, index) => {
+                el.classList.toggle("is-active", index === active);
+                el.setAttribute("aria-pressed", index === active);
+                panels[index].classList.toggle("is-active", index === active);
+            });
+        });
+    });
+});
+
+// Contactformulier: vooringevuld met de offertebalk van de homepage (?toepassing=&postcode=&omvang=)
+document.querySelectorAll(".contact-form form").forEach((form) => {
+    const params = new URLSearchParams(window.location.search);
+    const postcode = form.querySelector("[name='postcode']");
+    const message = form.querySelector("[name='message']");
+    const lines = [["Toepassing", params.get("toepassing")], ["Omvang", params.get("omvang")]]
+        .filter(([, value]) => value)
+        .map(([label, value]) => `${label}: ${value}`);
+
+    if (postcode && params.get("postcode")) postcode.value = params.get("postcode");
+    if (message && lines.length) message.value = `${lines.join("\n")}\n`;
 });
 
 // Projecthero: klik op een thumbnail om de achtergrond te wisselen

@@ -59,6 +59,7 @@
 	}
 }
 
-.lock {
+// Scroll vergrendelen op html: op body zou de sticky header wegspringen
+html:has(> .lock) {
 	overflow: hidden;
 }

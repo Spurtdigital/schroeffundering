@@ -7,7 +7,7 @@ if ( ! have_rows( 'reviews_items', 'option' ) ) {
 	return;
 }
 ?>
-<section class="reviews py-lg-8 py-6 overflow-hidden">
+<section class="reviews js-slider-section py-lg-8 py-6 overflow-hidden">
 	<div class="container">
 		<div class="d-flex justify-content-between align-items-end gap-2 mb-lg-3 mb-2">
 			<div class="d-flex align-items-end gap-2">
@@ -17,13 +17,10 @@ if ( ! have_rows( 'reviews_items', 'option' ) ) {
 					<h2 class="display-5 mb-0"><?php echo esc_html( get_field( 'reviews_title', 'option' ) ); ?></h2>
 				</div>
 			</div>
-			<div class="d-flex gap-1 flex-shrink-0">
-				<button class="reviews-arrow js-reviews-prev d-flex justify-content-center align-items-center rounded-circle" type="button" aria-label="<?php esc_attr_e( 'Vorige review', 'creators' ); ?>"><i class="fa-sharp fa-solid fa-arrow-left small"></i></button>
-				<button class="reviews-arrow reviews-arrow--next js-reviews-next d-flex justify-content-center align-items-center rounded-circle" type="button" aria-label="<?php esc_attr_e( 'Volgende review', 'creators' ); ?>"><i class="fa-sharp fa-solid fa-arrow-right small"></i></button>
-			</div>
+			<?php get_template_part( 'template-parts/components/component', 'slider-arrows' ); ?>
 		</div>
 
-		<div class="reviews-slider js-reviews swiper overflow-visible">
+		<div class="slider js-slider swiper overflow-visible">
 			<div class="swiper-wrapper row gx-2 flex-nowrap">
 				<?php while ( have_rows( 'reviews_items', 'option' ) ) : the_row(); ?>
 					<div class="swiper-slide col-10 col-md-6 col-xl-3 h-auto">

@@ -1,12 +1,13 @@
+// clip i.p.v. hidden: hidden maakt van body een scrollcontainer, waardoor sticky (header) niet werkt
 html {
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     // max-width: 100dvh;
-    overflow-x: hidden;
+    overflow-x: clip;
     &.logged-in {
         &:before {
             @include font-size(11px);

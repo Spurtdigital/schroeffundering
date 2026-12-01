@@ -26,9 +26,19 @@ if ($size === 'sm') {
     $classes .= ' btn-lg';
 }
 
+// Rond pijltje achter de tekst
+$arrow = !empty($args['arrow']);
+
+if ($arrow) {
+    $classes .= ' btn-arrow';
+}
+
 // Check voor video link (fancybox)
 $fancybox = preg_match('/youtu\.be/i', $linkurl) || preg_match('/youtube\.com\/watch/i', $linkurl) || preg_match('/vimeo\.com/i', $linkurl);
 ?>
 <a href="<?php echo esc_url($linkurl); ?>" class="<?php echo $classes; ?>"<?php echo $fancybox ? ' data-fancybox' : ''; ?> target="<?php echo esc_attr($target); ?>">
     <?php echo esc_html($text); ?>
+    <?php if ($arrow) : ?>
+        <span class="btn-arrow-icon rounded-circle" aria-hidden="true"><i class="fa-sharp fa-solid fa-arrow-right"></i></span>
+    <?php endif; ?>
 </a>

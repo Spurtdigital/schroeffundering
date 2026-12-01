@@ -1,0 +1,254 @@
+// Homepage (page-home.php)
+.home {
+	// Header (body.home) ligt over de hero: zonder hoogte blijft alleen zijn padding over (16px, vanaf lg 64px)
+	.header {
+		height: 0;
+	}
+
+	&-hero {
+		// Bovenmarge gelijk aan de zijmarge: 8px (px-1)
+		margin-top: -8px;
+
+		@include media-breakpoint-up(lg) {
+			margin-top: -56px;
+		}
+
+		&-slide {
+			min-height: 560px;
+
+			@include media-breakpoint-up(lg) {
+				min-height: 720px;
+			}
+
+			// Verloop onderin voor leesbare tekst
+			&::after {
+				background: linear-gradient(to top, rgba($black, .9), rgba($black, .2) 70%);
+				content: "";
+				inset: 0;
+				pointer-events: none;
+				position: absolute;
+			}
+		}
+
+		&-content {
+			padding-bottom: 148px;
+			padding-top: 140px;
+			z-index: 1;
+
+			@include media-breakpoint-up(lg) {
+				padding-bottom: 80px;
+			}
+		}
+
+		&-badge {
+			background-color: rgba($white, .2);
+			padding: 4px 12px;
+
+			&::before {
+				background-color: $primary;
+				border-radius: 50%;
+				content: "";
+				height: 8px;
+				width: 8px;
+			}
+		}
+
+		&-title {
+			line-height: 1.1;
+		}
+
+		&-text {
+			line-height: 1.7;
+			max-width: 420px;
+		}
+
+		&-controls {
+			bottom: 56px;
+			pointer-events: none;
+			z-index: 2;
+
+			@include media-breakpoint-up(lg) {
+				bottom: 72px;
+			}
+		}
+
+		&-nav {
+			pointer-events: auto;
+			width: 200px;
+		}
+
+		// Streepjes: Swiper-paginering
+		&-bar {
+			background: none;
+			border: 0;
+			flex: 1 1 0;
+			height: 19px;
+		}
+
+		// Pauze bij toetsenbordfocus
+		&-nav:has(:focus-visible) .slider-bar::after {
+			animation-play-state: paused !important;
+		}
+	}
+
+	// Offertebalk half over de hero
+	&-quote {
+		margin-top: -36px;
+		z-index: 2;
+
+		&-form {
+			box-shadow: 0 4px 16px rgba($black, .06);
+			padding: 4px;
+
+			.row {
+				--#{$prefix}gutter-x: 4px;
+				--#{$prefix}gutter-y: 4px;
+			}
+		}
+
+		&-field {
+			min-height: 64px; // + 2 × 4px = balk van 72px
+
+			.form-control,
+			.form-select {
+				min-height: 0;
+			}
+		}
+
+		&-select {
+			--#{$prefix}form-select-bg-img: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$primary}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>"))};
+			background-position: right center;
+		}
+
+		&-button {
+			min-height: 64px;
+			padding: 0 14px 0 24px;
+
+			.btn-arrow-icon {
+				height: 36px;
+				width: 36px;
+			}
+		}
+	}
+
+	// Stappen: lijst links, beeld met toelichting rechts
+	&-steps {
+		&-intro {
+			max-width: 380px;
+		}
+
+		&-item {
+			background: none;
+			border: 0;
+			color: inherit;
+			min-height: 64px;
+			text-align: left;
+			transition: background-color .35s ease;
+
+			&:hover {
+				background-color: rgba($white, .06);
+			}
+
+			&.is-active {
+				background-color: rgba($white, .12);
+			}
+		}
+
+		&-number {
+			opacity: .5;
+			transition: color .35s ease, opacity .35s ease;
+			width: 24px;
+		}
+
+		&-arrow {
+			opacity: 0;
+			transform: translateX(-8px);
+			transition: opacity .35s ease, transform .35s ease;
+		}
+
+		&-item.is-active &-number {
+			color: $primary;
+			opacity: 1;
+		}
+
+		&-item.is-active &-arrow {
+			opacity: 1;
+			transform: none;
+		}
+
+		&-media {
+			height: 360px;
+
+			@include media-breakpoint-up(lg) {
+				height: 440px;
+			}
+		}
+
+		&-panel {
+			opacity: 0;
+			transition: opacity .5s ease, visibility 0s linear .5s;
+			visibility: hidden;
+
+			&.is-active {
+				opacity: 1;
+				transition: opacity .5s ease, visibility 0s;
+				visibility: visible;
+			}
+		}
+
+		&-content {
+			bottom: 12px;
+			color: $secondary;
+			left: 12px;
+			right: 12px;
+		}
+	}
+
+	// Kwaliteit: beeld + tekst per slide, tabs eronder
+	&-quality {
+		// Onder lg: beeld vaste hoogte, tekstkaart vult de rest van de slide
+		&-row {
+			@include media-breakpoint-down(lg) {
+				grid-template-rows: auto 1fr;
+				display: grid;
+			}
+		}
+
+		&-media {
+			height: 280px;
+
+			@include media-breakpoint-up(lg) {
+				height: 480px;
+			}
+		}
+
+		&-title,
+		&-text {
+			max-width: 420px;
+		}
+
+		&-tab {
+			--slider-bar-color: #{$primary};
+			--slider-bar-height: 3px;
+			--slider-bar-opacity: 1;
+			--slider-bar-top: 0;
+			background: none;
+			border: 0;
+			color: rgba(var(--#{$prefix}body-color-rgb), .6);
+			flex: 1 1 0;
+			padding: 11px 0 8px;
+			text-align: left;
+			transition: color .35s ease;
+
+			&:hover,
+			&.is-active {
+				color: inherit;
+			}
+		}
+
+		// Pauze bij toetsenbordfocus en als je op een knop in de slide gaat klikken
+		&:has(:focus-visible, .btn:hover) .slider-bar::after {
+			animation-play-state: paused !important;
+		}
+	}
+}

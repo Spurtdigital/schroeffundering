@@ -23,6 +23,11 @@
 		}
 	}
 
+	// Anker #contactformulier niet achter de vaste header
+	&-form-section {
+		scroll-margin-top: 80px;
+	}
+
 	&-form {
 		// CF7-velden krijgen standaard de Bootstrap form-control styling
 		.wpcf7-text,

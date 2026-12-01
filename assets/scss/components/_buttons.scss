@@ -231,6 +231,44 @@
 
 
 //
+// Knop met rond pijltje: het icoon schuift bij hover één keer door (keyframes in _slider.scss)
+//
+
+.btn-arrow {
+  align-items: center;
+  display: inline-flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 7px 7px 7px 20px;
+
+  &-icon {
+    --slider-arrow-shift: 14px;
+    align-items: center;
+    background-color: $white;
+    color: $primary;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 12px;
+    height: 30px;
+    justify-content: center;
+    overflow: hidden;
+    width: 30px;
+  }
+
+  // Donkere knop: oranje pijltje
+  &.btn-secondary &-icon {
+    background-color: $primary;
+    color: $white;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover i {
+      animation: slider-arrow .45s cubic-bezier(.4, 0, .2, 1);
+    }
+  }
+}
+
+//
 // Buttons container voor spurt_add_btns()
 //
 

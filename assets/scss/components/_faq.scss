@@ -1,4 +1,8 @@
 .faq {
+	&-intro {
+		max-width: 420px;
+	}
+
 	&-question {
 		cursor: pointer;
 		min-height: 56px;

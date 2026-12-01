@@ -12,7 +12,7 @@ $company = get_field( 'algemeen_bedrijfsnaam', 'option' ) ?: get_bloginfo( 'name
 				<?php creators_hoofdmenu(); ?>
 			</nav>
 			<div class="header-actions d-flex align-items-center gap-1">
-				<?php spurt_add_btns( $header['buttons'] ?? [], 'header-buttons d-none d-md-flex' ); ?>
+				<?php spurt_add_btns( array_map( fn( $button ) => $button + [ 'arrow' => true ], $header['buttons'] ?? [] ?: [] ), 'header-buttons d-none d-md-flex' ); ?>
 				<?php if ( creators_quote_url() ) : ?>
 					<a class="header-offer btn btn-secondary btn-sm d-md-none" href="<?php echo esc_url( creators_quote_url() ); ?>">
 						<?php esc_html_e( 'Offerte', 'creators' ); ?><span class="header-offer__more"> <?php esc_html_e( 'aanvragen', 'creators' ); ?></span>

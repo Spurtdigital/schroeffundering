@@ -1,11 +1,25 @@
 .header {
 	// Boven het panel, zodat de toggle zichtbaar blijft en het panel sluit
+	pointer-events: none; // ruimte naast en onder de balk blijft klikbaar
 	position: sticky;
 	top: 0;
 	z-index: 1010;
 
+	// Vastgeplakt 16px van de bovenrand i.p.v. de 32px padding
+	@include media-breakpoint-up(lg) {
+		top: -16px;
+	}
+
 	// Containerbreedte; onder sm breder tot 8px van de schermrand (net als de footer)
 	&-bar {
+		pointer-events: auto;
+		transition: box-shadow .3s ease;
+
+		// Los van de pagina zodra er gescrold is (app.js)
+		.header.is-scrolled & {
+			box-shadow: 0 4px 24px rgba($black, .08);
+		}
+
 		@include media-breakpoint-down(sm) {
 			@include bleed;
 		}

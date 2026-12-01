@@ -24,6 +24,7 @@
 @import "components/reviews";
 @import "components/cta-card";
 @import "components/filter";
+@import "components/slider";
 
 // --- LAYOUT
 @import "layout/header";
@@ -33,6 +34,7 @@
 
 // --- PAGES
 // (voeg hier page-specifieke imports toe)
+@import "pages/home";
 @import "pages/not-found";
 @import "pages/customer-service";
 @import "pages/contact";

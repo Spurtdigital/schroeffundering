@@ -1,0 +1,139 @@
+// Slider met Bootstrap-kolommen als slides (reviews, toepassingen op home)
+.slider {
+	// Swiper zet width: 100% op de wrapper; met auto rekent .row met zijn negatieve marges,
+	// zodat de slides exact de Bootstrap-kolombreedte krijgen.
+	.swiper-wrapper {
+		width: auto;
+	}
+
+	// Voortgangsbalk (progressSlider in app.js): vult zich, daarna volgt de volgende slide
+	&-bar {
+		position: relative;
+
+		&::before,
+		&::after {
+			background-color: $white;
+			content: "";
+			height: var(--slider-bar-height, 2px);
+			left: 0;
+			position: absolute;
+			top: var(--slider-bar-top, 8px);
+			width: 100%;
+		}
+
+		&::before {
+			opacity: var(--slider-bar-opacity, .4);
+		}
+
+		&::after {
+			background-color: var(--slider-bar-color, #{$white});
+			transform: scaleX(0);
+			transform-origin: left;
+		}
+
+		// Geweest: vol
+		&:has(~ .is-active)::after {
+			transform: scaleX(1);
+		}
+
+		&.is-active::after {
+			animation: slider-bar 6s linear forwards;
+
+			@media (prefers-reduced-motion: reduce) {
+				animation: none;
+				transform: scaleX(1);
+			}
+		}
+
+		.is-paused > &::after,
+		.is-offscreen > &::after {
+			animation-play-state: paused !important;
+		}
+	}
+
+	// Pijlen (component-slider-arrows): kleur vloeit over, het icoon schuift één keer door
+	&-arrow {
+		--slider-arrow-shift: -14px;
+		background-color: transparent;
+		border: 1px solid rgba($secondary, .2);
+		color: $secondary;
+		height: 40px;
+		overflow: hidden;
+		transition: background-color .35s ease, border-color .35s ease, color .35s ease, opacity .35s ease;
+		width: 40px;
+
+		&--next {
+			--slider-arrow-shift: 14px;
+			background-color: $secondary;
+			border-color: $secondary;
+			color: $white;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				background-color: $primary;
+				border-color: $primary;
+				color: $white;
+
+				i {
+					animation: slider-arrow .45s cubic-bezier(.4, 0, .2, 1);
+				}
+			}
+		}
+
+		&.swiper-button-disabled {
+			opacity: .4;
+			pointer-events: none;
+		}
+
+		// Alles past in beeld: geen pijlen nodig
+		&.swiper-button-lock {
+			display: none !important;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			i {
+				animation: none !important;
+			}
+		}
+	}
+
+	// Op een donkere achtergrond
+	&-arrows--light &-arrow {
+		background-color: rgba($white, .15);
+		border-color: rgba($white, .4);
+		color: $white;
+	}
+
+	&-arrows--light &-arrow--next {
+		background-color: $white;
+		border-color: $white;
+		color: $secondary;
+	}
+
+	@media (hover: hover) {
+		&-arrows--light &-arrow:hover {
+			background-color: $primary;
+			border-color: $primary;
+			color: $white;
+		}
+	}
+}
+
+@keyframes slider-arrow {
+	45% {
+		opacity: 0;
+		transform: translateX(var(--slider-arrow-shift));
+	}
+
+	46% {
+		opacity: 0;
+		transform: translateX(calc(var(--slider-arrow-shift) * -1));
+	}
+}
+
+@keyframes slider-bar {
+	to {
+		transform: scaleX(1);
+	}
+}

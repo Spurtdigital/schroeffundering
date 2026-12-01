@@ -9,12 +9,6 @@
 
 // Reviews-slider (component-reviews)
 .reviews {
-	// Swiper zet width: 100% op de wrapper; met auto rekent .row met zijn negatieve marges,
-	// zodat de slides exact de Bootstrap-kolombreedte krijgen.
-	&-slider .swiper-wrapper {
-		width: auto;
-	}
-
 	&-score {
 		font-family: $display-font-family;
 		font-size: 64px;
@@ -23,27 +17,6 @@
 
 		@include media-breakpoint-down(md) {
 			font-size: 44px;
-		}
-	}
-
-	&-arrow {
-		background-color: transparent;
-		border: 1px solid rgba($secondary, .2);
-		color: $secondary;
-		height: 40px;
-		transition: background-color .2s ease, color .2s ease, opacity .2s ease;
-		width: 40px;
-
-		&--next,
-		&:hover {
-			background-color: $secondary;
-			border-color: $secondary;
-			color: $white;
-		}
-
-		&.swiper-button-disabled {
-			opacity: .4;
-			pointer-events: none;
 		}
 	}
 

@@ -34,3 +34,20 @@ function creators_customer_service_trail( $post_id = 0 ) {
 
 	return array_merge( array_reverse( get_ancestors( $terms[0]->term_id, 'categorie' ) ), [ $terms[0]->term_id ] );
 }
+
+/**
+ * Leestijd in minuten (200 woorden per minuut) van de inhoud en de tekstvelden uit de contentbuilder.
+ */
+function creators_reading_time( $post_id = 0 ) {
+	$post_id = $post_id ?: get_the_ID();
+	$text    = get_post_field( 'post_content', $post_id );
+	$builder = get_field( 'builder', $post_id ) ?: [];
+
+	array_walk_recursive( $builder, function( $value, $key ) use ( &$text ) {
+		if ( in_array( $key, [ 'title', 'text', 'question', 'answer', 'quote' ], true ) && is_string( $value ) ) {
+			$text .= ' ' . $value;
+		}
+	} );
+
+	return max( 1, (int) ceil( count( preg_split( '/\s+/u', wp_strip_all_tags( $text ), -1, PREG_SPLIT_NO_EMPTY ) ) / 200 ) );
+}
