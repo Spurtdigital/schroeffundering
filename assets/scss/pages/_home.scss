@@ -14,10 +14,10 @@
 		}
 
 		&-slide {
-			min-height: 560px;
+			min-height: 504px;
 
 			@include media-breakpoint-up(lg) {
-				min-height: 720px;
+				min-height: 648px;
 			}
 
 			// Verloop onderin voor leesbare tekst
@@ -36,20 +36,21 @@
 			z-index: 1;
 
 			@include media-breakpoint-up(lg) {
-				padding-bottom: 80px;
+				padding-bottom: 72px;
 			}
 		}
 
 		&-badge {
 			background-color: rgba($white, .2);
-			padding: 4px 12px;
+			font-size: 12px; // kleiner dan .xs, geen utility voor
+			padding: 4px 8px;
 
 			&::before {
 				background-color: $primary;
 				border-radius: 50%;
 				content: "";
-				height: 8px;
-				width: 8px;
+				height: 6px;
+				width: 6px;
 			}
 		}
 
@@ -59,7 +60,7 @@
 
 		&-text {
 			line-height: 1.7;
-			max-width: 420px;
+			max-width: 376px;
 		}
 
 		&-controls {
@@ -74,7 +75,7 @@
 
 		&-nav {
 			pointer-events: auto;
-			width: 200px;
+			width: 180px;
 		}
 
 		// Streepjes: Swiper-paginering
@@ -107,7 +108,7 @@
 		}
 
 		&-field {
-			min-height: 64px; // + 2 × 4px = balk van 72px
+			min-height: 56px; // + 2 × 4px = balk van 72px
 
 			.form-control,
 			.form-select {
@@ -121,12 +122,12 @@
 		}
 
 		&-button {
-			min-height: 64px;
+			min-height: 56px;
 			padding: 0 14px 0 24px;
 
 			.btn-arrow-icon {
-				height: 36px;
-				width: 36px;
+				height: 32px;
+				width: 32px;
 			}
 		}
 	}
@@ -134,14 +135,14 @@
 	// Stappen: lijst links, beeld met toelichting rechts
 	&-steps {
 		&-intro {
-			max-width: 380px;
+			max-width: 344px;
 		}
 
 		&-item {
 			background: none;
 			border: 0;
 			color: inherit;
-			min-height: 64px;
+			min-height: 56px;
 			text-align: left;
 			transition: background-color .35s ease;
 
@@ -157,7 +158,7 @@
 		&-number {
 			opacity: .5;
 			transition: color .35s ease, opacity .35s ease;
-			width: 24px;
+			width: 20px;
 		}
 
 		&-arrow {
@@ -177,22 +178,10 @@
 		}
 
 		&-media {
-			height: 360px;
+			height: 324px;
 
 			@include media-breakpoint-up(lg) {
-				height: 440px;
-			}
-		}
-
-		&-panel {
-			opacity: 0;
-			transition: opacity .5s ease, visibility 0s linear .5s;
-			visibility: hidden;
-
-			&.is-active {
-				opacity: 1;
-				transition: opacity .5s ease, visibility 0s;
-				visibility: visible;
+				height: 396px;
 			}
 		}
 
@@ -215,16 +204,16 @@
 		}
 
 		&-media {
-			height: 280px;
+			height: 252px;
 
 			@include media-breakpoint-up(lg) {
-				height: 480px;
+				height: 432px;
 			}
 		}
 
 		&-title,
 		&-text {
-			max-width: 420px;
+			max-width: 376px;
 		}
 
 		&-tab {

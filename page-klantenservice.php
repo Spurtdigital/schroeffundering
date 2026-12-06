@@ -4,7 +4,7 @@
 	<div class="container">
 		<div class="customer-service-hero-card position-relative d-flex bg-secondary text-white rounded-5 overflow-hidden">
 			<div class="row flex-grow-1 g-0">
-				<div class="col-lg-7 px-lg-10 px-3 py-lg-6 py-5">
+				<div class="col-lg-7 px-lg-9 px-3 py-lg-5 py-5">
 					<?php get_template_part( 'template-parts/components/component', 'breadcrumb' ); ?>
 
 					<h1 class="display-1 mb-2"><?php echo creators_title( get_field( 'hero_alternative_title' ) ); ?></h1>
@@ -44,12 +44,12 @@
 	</div>
 </section>
 
-<section class="customer-service-knowledge pt-4 pb-lg-10 pb-6">
+<section class="customer-service-knowledge pt-4 pb-lg-9 pb-6">
 	<div class="container">
 		<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-lg-3 mb-2">
 			<div>
 				<span class="customer-service-label small fw-semibold d-block text-primary mb-1"><?php echo esc_html( get_field( 'knowledge_label' ) ); ?></span>
-				<h2 class="display-2 mb-0"><?php echo esc_html( get_field( 'knowledge_title' ) ); ?></h2>
+				<h2 class="display-2 mb-0"><?php echo creators_heading( get_field( 'knowledge_title' ) ); ?></h2>
 			</div>
 			<span class="customer-service-count small fw-semibold opacity-75"><?php echo esc_html( wp_count_posts( 'customerservice' )->publish . ' ' . __( 'artikelen', 'creators' ) ); ?></span>
 		</div>
@@ -71,7 +71,7 @@
 								<li>
 									<a class="customer-service-article small fw-medium d-flex justify-content-between align-items-center gap-2 text-reset text-decoration-none py-1" href="<?php echo esc_url( get_permalink( $article ) ); ?>">
 										<?php echo esc_html( get_the_title( $article ) ); ?>
-										<i class="customer-service-arrow fa-sharp fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+										<i class="customer-service-arrow small fa-sharp fa-solid fa-arrow-right-long" aria-hidden="true"></i>
 									</a>
 								</li>
 							<?php endforeach; ?>

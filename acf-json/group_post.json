@@ -1,0 +1,57 @@
+{
+    "key": "group_post",
+    "title": "Bericht",
+    "fields": [
+        {
+            "key": "field_post_related",
+            "label": "Verder lezen",
+            "name": "related",
+            "type": "relationship",
+            "instructions": "Kies maximaal 3 artikelen voor \"Meer uit de blog\" onderaan. Leeg = automatisch de 3 nieuwste.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "post"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "filters": [
+                "search",
+                "taxonomy"
+            ],
+            "return_format": "id",
+            "min": "",
+            "max": 3,
+            "elements": [
+                "featured_image"
+            ],
+            "bidirectional": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 20,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796565863
+}

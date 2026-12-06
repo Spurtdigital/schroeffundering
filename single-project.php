@@ -1,8 +1,8 @@
 <?php get_header(); ?>
 
-<section class="project-hero pb-lg-6 pb-4">
+<section class="project-hero pb-lg-5 pb-4">
 	<div class="container">
-		<div class="project-hero-card position-relative d-flex flex-column justify-content-between text-white rounded-5 overflow-hidden px-lg-10 px-3 py-lg-5 py-3">
+		<div class="project-hero-card position-relative d-flex flex-column justify-content-between text-white rounded-5 overflow-hidden px-lg-9 px-3 py-lg-5 py-3">
 			<?php the_post_thumbnail( 'full', [ 'class' => 'project-hero-image js-project-hero-image position-absolute' ] ); ?>
 
 			<div class="project-hero-top position-relative d-flex flex-wrap justify-content-between align-items-start gap-2">
@@ -41,7 +41,7 @@
 									<div class="col">
 										<div class="project-hero-spec h-100 rounded-3 p-2">
 											<dt class="project-hero-spec-label small fw-normal opacity-75"><?php echo esc_html( get_sub_field( 'label' ) ); ?></dt>
-											<dd class="project-hero-spec-value mb-0"><?php echo esc_html( get_sub_field( 'value' ) ); ?></dd>
+											<dd class="project-hero-spec-value fw-bold mb-0"><?php echo esc_html( get_sub_field( 'value' ) ); ?></dd>
 										</div>
 									</div>
 								<?php endwhile; ?>

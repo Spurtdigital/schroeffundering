@@ -16,7 +16,7 @@ $employee = creators_employee( get_field( 'cta_employee', 'option' ) );
 		<?php if ( ! $plain ) : ?>
 			<span class="cta-card-label small opacity-75 d-block mb-1"><?php echo esc_html( get_field( 'cta_label', 'option' ) ); ?></span>
 		<?php endif; ?>
-		<h2 class="cta-card-title display-5<?php echo $plain ? ' mb-2' : ' mb-3'; ?>"><?php echo esc_html( get_field( 'cta_title', 'option' ) ); ?></h2>
+		<h2 class="cta-card-title display-4<?php echo $plain ? ' mb-2' : ' mb-3'; ?>"><?php echo creators_heading( get_field( 'cta_title', 'option' ) ); ?></h2>
 	</div>
 
 	<?php spurt_add_btns( get_field( 'cta', 'option' )['buttons'] ?? [], 'cta-card-buttons position-relative' ); ?>

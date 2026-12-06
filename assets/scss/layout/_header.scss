@@ -31,12 +31,12 @@
 
 		img {
 			display: block;
-			height: 32px;
+			height: 28px;
 			width: auto;
 
 			// Heel smalle schermen: ruimte voor offerteknop + toggle
 			@media (max-width: 334.98px) {
-				height: 26px;
+				height: 24px;
 			}
 		}
 	}
@@ -59,7 +59,7 @@
 	}
 
 	// Offerteknop naast de toggle (< md); onder 424px kort: "Offerte"
-	&-offer__more {
+	&-offer-more {
 		@media (max-width: 423.98px) {
 			display: none;
 		}
@@ -76,7 +76,7 @@
 		justify-content: center;
 		padding: 0;
 		position: relative;
-		width: 36px;
+		width: 32px;
 		// Hele pixels, geen translate: zo worden alle drie de lijnen gelijk gerenderd
 		span {
 			background-color: $white;
@@ -128,7 +128,7 @@
 		// Buttons in het mega menu houden hun eigen kleuren
 		a:not(.btn) {
 			color: $secondary;
-			font-size: 14px;
+			font-size: 13px;
 			font-weight: 500;
 			text-decoration: none;
 			transition: color .2s ease;
@@ -199,7 +199,7 @@
 				border-radius: $border-radius;
 				box-shadow: $box-shadow;
 				left: -12px;
-				min-width: 220px;
+				min-width: 200px;
 				opacity: 0;
 				padding: 8px;
 				position: absolute;

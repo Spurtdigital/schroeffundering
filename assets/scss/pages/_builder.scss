@@ -6,7 +6,7 @@
 		margin-top: 64px;
 
 		@include media-breakpoint-up(lg) {
-			margin-top: 96px;
+			margin-top: 88px;
 		}
 	}
 
@@ -19,7 +19,7 @@
 		margin-bottom: 64px;
 
 		@include media-breakpoint-up(lg) {
-			margin-bottom: 96px;
+			margin-bottom: 88px;
 		}
 	}
 
@@ -31,8 +31,8 @@
 		padding-top: 48px;
 
 		@include media-breakpoint-up(lg) {
-			padding-bottom: 80px;
-			padding-top: 80px;
+			padding-bottom: 72px;
+			padding-top: 72px;
 		}
 
 		// Twee witte rijen achter elkaar vloeien in elkaar over: geen tussenruimte en geen hoeken op de naad
@@ -64,12 +64,12 @@
 		}
 
 		h2 {
-			font-size: 26px;
+			font-size: 23px;
 			scroll-margin-top: 120px;
 		}
 
 		h3 {
-			font-size: 20px;
+			font-size: 18px;
 		}
 
 		> :first-child {
@@ -117,13 +117,13 @@
 	&-gallery {
 		&-image {
 			display: block;
-			height: 320px;
+			height: 288px;
 			object-fit: cover;
 			width: 100%;
 
 			&--large {
 				@include media-breakpoint-up(lg) {
-					height: 560px;
+					height: 504px;
 				}
 			}
 		}
@@ -133,12 +133,11 @@
 	&-quote {
 		&-text {
 			font-family: $display-font-family;
-			font-size: 22px;
-			font-weight: 700;
+			font-size: 20px;
 			line-height: 1.3;
 
 			@include media-breakpoint-up(lg) {
-				font-size: 28px;
+				font-size: 25px;
 			}
 		}
 	}

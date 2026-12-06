@@ -3,10 +3,10 @@
 	&-project,
 	&-application {
 		background-color: $gray-200;
-		height: 480px;
+		height: 432px;
 
 		@include media-breakpoint-down(lg) {
-			height: 380px;
+			height: 344px;
 		}
 
 		&-image {
@@ -50,10 +50,10 @@
 		&-arrow {
 			background-color: $primary;
 			color: $white;
-			height: 40px;
+			height: 36px;
 			opacity: 0;
 			transition: opacity .3s ease;
-			width: 40px;
+			width: 36px;
 
 			@media (hover: none) {
 				opacity: 1;
@@ -64,13 +64,13 @@
 	&-project {
 		&--large {
 			@include media-breakpoint-up(lg) {
-				height: 620px;
+				height: 560px;
 			}
 		}
 
 		&--small {
 			@include media-breakpoint-up(lg) {
-				height: 420px;
+				height: 376px;
 			}
 		}
 
@@ -93,10 +93,10 @@
 		}
 
 		&--pills {
-			height: 540px;
+			height: 488px;
 
 			@include media-breakpoint-down(lg) {
-				height: 460px;
+				height: 416px;
 			}
 		}
 
@@ -113,14 +113,13 @@
 		}
 
 		&-title {
-			font-size: 22px;
-			font-weight: 700;
+			font-size: 20px;
 			line-height: 1.15;
 		}
 
 		&--large &-title {
 			@include media-breakpoint-up(lg) {
-				font-size: 36px;
+				font-size: 32px;
 			}
 		}
 	}
@@ -128,7 +127,7 @@
 	// Toepassingen: alle kaarten even hoog, doelgroep en pijl verschijnen bij hover
 	&-application {
 		@include media-breakpoint-up(lg) {
-			height: 420px;
+			height: 376px;
 		}
 
 		&-badge {
@@ -223,9 +222,9 @@
 		&-icon {
 			background-color: $light;
 			color: $secondary;
-			height: 36px;
+			height: 32px;
 			transition: background-color .2s ease, color .2s ease;
-			width: 36px;
+			width: 32px;
 		}
 
 		&:hover &-icon {
@@ -279,13 +278,13 @@
 		border-radius: 50%;
 		color: $secondary;
 		display: flex;
-		font-size: 14px;
+		font-size: 13px;
 		font-weight: 600;
-		height: 44px;
+		height: 40px;
 		justify-content: center;
 		text-decoration: none;
 		transition: background-color .2s ease, color .2s ease;
-		width: 44px;
+		width: 40px;
 
 		&:hover {
 			background-color: $gray-200;
@@ -308,6 +307,17 @@
 			&:hover {
 				background-color: shade-color($primary, 10%);
 			}
+		}
+	}
+}
+
+// Link rechts in de sectiekop (component-section-header)
+.section-header {
+	&-link {
+		transition: color .2s ease;
+
+		&:hover {
+			color: $primary !important;
 		}
 	}
 }

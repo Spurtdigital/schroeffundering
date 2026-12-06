@@ -14,7 +14,7 @@
 			<div class="row gy-3">
 				<div class="col-lg-5 d-flex flex-column px-lg-2 pt-lg-3">
 					<span class="contact-label small fw-semibold d-block text-primary mb-1"><?php echo esc_html( get_field( 'form_label' ) ); ?></span>
-					<h2 class="display-3 mb-1"><?php echo esc_html( get_field( 'form_title' ) ); ?></h2>
+					<h2 class="display-3 mb-1"><?php echo creators_heading( get_field( 'form_title' ) ); ?></h2>
 					<p class="contact-text small opacity-75 mb-2"><?php echo esc_html( get_field( 'form_text' ) ); ?></p>
 
 					<div class="mb-lg-3">
@@ -45,7 +45,7 @@
 	</div>
 </section>
 
-<section class="contact-visit pt-lg-3 pt-2 pb-lg-10 pb-6">
+<section class="contact-visit pt-lg-3 pt-2 pb-lg-9 pb-6">
 	<div class="container">
 		<div class="row g-2">
 			<div class="col-lg-7">
@@ -54,7 +54,7 @@
 					<?php if ( get_field( 'visit_show_pins' ) ) : while ( have_rows( 'visit_pins' ) ) : the_row(); ?>
 						<span class="contact-pin<?php echo get_sub_field( 'highlight' ) ? ' contact-pin--highlight' : ''; ?> position-absolute d-flex align-items-center gap-1" style="left: <?php echo esc_attr( (float) get_sub_field( 'x' ) ); ?>%; top: <?php echo esc_attr( (float) get_sub_field( 'y' ) ); ?>%;">
 							<span class="contact-pin-dot rounded-circle"></span>
-							<span class="contact-pin-label rounded-pill"><?php echo esc_html( get_sub_field( 'name' ) ); ?></span>
+							<span class="contact-pin-label fw-semibold rounded-pill"><?php echo esc_html( get_sub_field( 'name' ) ); ?></span>
 						</span>
 					<?php endwhile; endif; ?>
 				</div>

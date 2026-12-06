@@ -1,0 +1,150 @@
+// Andere toepassingen (component-other-applications)
+.other-applications {
+	&-link {
+		color: $secondary;
+		padding: 7px 18px 7px 7px;
+		transition: color .3s ease;
+
+		&:hover {
+			color: $primary;
+		}
+	}
+
+	&-media {
+		background-color: $gray-200;
+		height: 48px;
+		width: 48px;
+	}
+
+	&-arrow {
+		transition: transform .3s ease;
+	}
+
+	&-link:hover &-arrow {
+		transform: translateX(4px);
+	}
+}
+
+// Ruimere hoeken op de toepassingspagina (28px kaarten); header en footer blijven gelijk
+.single-application section:not(.panel) {
+	--#{$prefix}border-radius-xxl: 28px;
+}
+
+// Toepassing (single-application.php)
+.application {
+	&-gallery {
+		aspect-ratio: 29 / 22;
+		background-color: $gray-200;
+
+		.swiper-wrapper {
+			height: 100%;
+		}
+	}
+
+	&-badge {
+		font-size: 12px; // kleiner dan .xs, geen utility voor
+		left: 16px;
+		padding: 4px 12px;
+		top: 16px;
+		z-index: 2;
+
+		@include media-breakpoint-down(md) {
+			left: 12px;
+			padding: 4px 8px;
+			top: 12px;
+		}
+	}
+
+	// Smalle schermen: één horizontaal scrollbare rij
+	&-thumbs {
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	&-thumb {
+		background: none;
+		border: 2px solid transparent;
+		height: 72px;
+		opacity: .75;
+		transition: border-color .3s ease, opacity .3s ease;
+		width: 72px;
+
+		@include media-breakpoint-up(lg) {
+			height: 92px;
+			width: 92px;
+		}
+
+		&:hover,
+		&.is-active {
+			opacity: 1;
+		}
+
+		&.is-active {
+			border-color: $primary;
+		}
+	}
+
+	&-card {
+		.rating {
+			gap: 16px !important;
+		}
+
+		.rating-stars {
+			font-size: 13px;
+		}
+
+		@include media-breakpoint-up(lg) {
+			position: sticky;
+			top: 96px; // onder de vaste header
+		}
+	}
+
+	&-intro {
+		line-height: 1.8;
+	}
+
+	&-button {
+		@include media-breakpoint-up(lg) {
+			padding-left: 36px;
+			padding-right: 36px;
+		}
+	}
+
+	&-usp {
+		min-height: 68px;
+
+		&-badge {
+			height: 36px;
+			width: 36px;
+		}
+	}
+
+	&-advantages li {
+		border-top: 1px solid $border-color;
+		min-height: 36px;
+	}
+
+	&-practice {
+		.photo-grid {
+			--photo-grid-height: 476px;
+		}
+
+		&-intro {
+			max-width: 344px;
+		}
+	}
+
+	&-text {
+		line-height: 1.8;
+	}
+
+	&-check {
+		font-size: 10px;
+		height: 20px;
+		width: 20px;
+	}
+}

@@ -1,0 +1,22 @@
+// Drie foto's (component-photo-grid); --photo-grid-height = hoogte van de grote foto
+.photo-grid {
+	--photo-grid-height: 612px;
+
+	&-image {
+		display: block;
+		height: calc((var(--photo-grid-height) - 16px) / 2);
+		object-fit: cover;
+		width: 100%;
+
+		&--large {
+			height: var(--photo-grid-height);
+		}
+
+		@include media-breakpoint-down(lg) {
+			&,
+			&--large {
+				height: 288px;
+			}
+		}
+	}
+}

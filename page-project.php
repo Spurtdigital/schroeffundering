@@ -1,7 +1,6 @@
-<?php
-/* Template Name: Page - Projecten (overzicht) */
-get_header();
+<?php /* Template Name: Page - Projecten (overzicht) */ get_header(); ?>
 
+<?php
 // Bento-patroon: kolombreedte + kaartformaat per positie (herhaalt elke 7 projecten).
 // Na de 4e kaart van elk blok komt de CTA-kaart (col-lg-4). 10 per pagina = het ontwerp.
 $pattern = [
@@ -22,7 +21,7 @@ $projects = new WP_Query( [
 ] );
 ?>
 
-<section class="projects pb-lg-10 pb-6">
+<section class="projects pb-lg-9 pb-6">
 	<div class="container">
 		<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
 			<div>

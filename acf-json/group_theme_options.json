@@ -1171,6 +1171,553 @@
                     "ajax": 0
                 }
             ]
+        },
+        {
+            "key": "field_options_applications_tab",
+            "label": "Toepassingen",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_options_applications_group",
+            "label": "Toepassingen",
+            "name": "applications",
+            "type": "group",
+            "instructions": "Gedeelde inhoud op elke toepassingspagina.",
+            "required": 0,
+            "conditional_logic": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_options_applications_badge",
+                    "label": "Badge op foto",
+                    "name": "badge",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_label",
+                    "label": "Label boven titel",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_usps",
+                    "label": "USP-strook",
+                    "name": "usps",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "USP toevoegen",
+                    "collapsed": "",
+                    "min": 0,
+                    "max": 0,
+                    "sub_fields": [
+                        {
+                            "key": "field_options_applications_usp_badge",
+                            "label": "Badge",
+                            "name": "badge",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_usps"
+                        },
+                        {
+                            "key": "field_options_applications_usp_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_usps"
+                        },
+                        {
+                            "key": "field_options_applications_usp_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_usps"
+                        },
+                        {
+                            "key": "field_options_applications_usp_featured",
+                            "label": "Uitgelicht",
+                            "name": "featured",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "ui": 1,
+                            "default_value": 0,
+                            "parent_repeater": "field_options_applications_usps"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_options_applications_advantages_title",
+                    "label": "Titel voordelen",
+                    "name": "advantages_title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0
+                },
+                {
+                    "key": "field_options_applications_advantages",
+                    "label": "Voordelen",
+                    "name": "advantages",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Voordeel toevoegen",
+                    "collapsed": "",
+                    "min": 0,
+                    "max": 0,
+                    "sub_fields": [
+                        {
+                            "key": "field_options_applications_advantage_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_advantages"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_options_applications_employee",
+                    "label": "Medewerker",
+                    "name": "employee",
+                    "type": "select",
+                    "instructions": "Kies uit Thema opties → Medewerkers.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "choices": {},
+                    "default_value": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0
+                },
+                {
+                    "key": "field_options_applications_question_title",
+                    "label": "Vraag: titel",
+                    "name": "question_title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_question_text",
+                    "label": "Vraag: tekst",
+                    "name": "question_text",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_help_label",
+                    "label": "Hulpblok: label",
+                    "name": "help_label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_help_title",
+                    "label": "Hulpblok: titel",
+                    "name": "help_title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_help_text",
+                    "label": "Hulpblok: tekst",
+                    "name": "help_text",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_timeline_label",
+                    "label": "Dagplanning: label",
+                    "name": "timeline_label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_timeline_title",
+                    "label": "Dagplanning: titel",
+                    "name": "timeline_title",
+                    "type": "textarea",
+                    "instructions": "Enter = nieuwe regel, **dubbele sterretjes** = oranje accent.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 2,
+                    "new_lines": "",
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_timeline_text",
+                    "label": "Dagplanning: tekst",
+                    "name": "timeline_text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 2,
+                    "new_lines": "",
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_timeline",
+                    "label": "Dagplanning",
+                    "name": "timeline",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Moment toevoegen",
+                    "collapsed": "",
+                    "min": 0,
+                    "max": 0,
+                    "sub_fields": [
+                        {
+                            "key": "field_options_applications_timeline_image",
+                            "label": "Afbeelding",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "return_format": "id",
+                            "preview_size": "thumbnail",
+                            "library": "all",
+                            "parent_repeater": "field_options_applications_timeline"
+                        },
+                        {
+                            "key": "field_options_applications_timeline_time",
+                            "label": "Tijd",
+                            "name": "time",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_timeline"
+                        },
+                        {
+                            "key": "field_options_applications_timeline_item_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_timeline"
+                        },
+                        {
+                            "key": "field_options_applications_timeline_item_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_repeater": "field_options_applications_timeline"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_options_applications_process_title",
+                    "label": "Zes stappen: titel",
+                    "name": "process_title",
+                    "type": "text",
+                    "instructions": "De stappen zelf komen van de homepage (tab Stappen). Enter = nieuwe regel, **dubbele sterretjes** = oranje accent.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_process_text",
+                    "label": "Zes stappen: tekst",
+                    "name": "process_text",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_quote_title",
+                    "label": "Offerte: titel",
+                    "name": "quote_title",
+                    "type": "textarea",
+                    "instructions": "Enter = nieuwe regel, **dubbele sterretjes** = oranje accent.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 2,
+                    "new_lines": "",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_quote_text",
+                    "label": "Offerte: tekst",
+                    "name": "quote_text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "rows": 2,
+                    "new_lines": "",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_applications_quote_steps",
+                    "label": "Offerte: stappen",
+                    "name": "quote_steps",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "table",
+                    "button_label": "Stap toevoegen",
+                    "collapsed": "",
+                    "min": 0,
+                    "max": 0,
+                    "sub_fields": [
+                        {
+                            "key": "field_options_applications_quote_step_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_quote_steps"
+                        },
+                        {
+                            "key": "field_options_applications_quote_step_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_quote_steps"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_options_applications_quote_questions",
+                    "label": "Offerte: vragen",
+                    "name": "quote_questions",
+                    "type": "repeater",
+                    "instructions": "De antwoorden van vraag 1 komen van de toepassing zelf (tab Offerte). De laatste stap is altijd het contactformulier.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "layout": "block",
+                    "button_label": "Vraag toevoegen",
+                    "collapsed": "",
+                    "min": 0,
+                    "max": 0,
+                    "sub_fields": [
+                        {
+                            "key": "field_options_applications_quote_question",
+                            "label": "Vraag",
+                            "name": "question",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "parent_repeater": "field_options_applications_quote_questions"
+                        },
+                        {
+                            "key": "field_options_applications_quote_answers",
+                            "label": "Antwoorden",
+                            "name": "answers",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "layout": "table",
+                            "button_label": "Antwoord toevoegen",
+                            "collapsed": "",
+                            "min": 0,
+                            "max": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_options_applications_quote_answer_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "parent_repeater": "field_options_applications_quote_answers"
+                                },
+                                {
+                                    "key": "field_options_applications_quote_answer_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "parent_repeater": "field_options_applications_quote_answers"
+                                }
+                            ],
+                            "parent_repeater": "field_options_applications_quote_questions"
+                        }
+                    ]
+                },
+                {
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "key": "field_options_applications_practice_text",
+                    "label": "Praktijk: tekst",
+                    "name": "practice_text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": ""
+                },
+                {
+                    "instructions": "Voor toepassingen zonder eigen praktijkfoto's. De eerste 3 worden getoond.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "key": "field_options_applications_practice_gallery",
+                    "label": "Praktijk: foto's",
+                    "name": "practice_gallery",
+                    "type": "gallery",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "insert": "append"
+                }
+            ]
+        },
+        {
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "key": "field_options_tab_faq",
+            "label": "Veelgestelde vragen",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "key": "field_options_faq",
+            "label": "Veelgestelde vragen",
+            "name": "faq",
+            "type": "clone",
+            "clone": [
+                "field_faq"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
         }
     ],
     "location": [
@@ -1191,5 +1738,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794860941
+    "modified": 1796156632
 }

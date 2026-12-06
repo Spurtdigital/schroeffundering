@@ -28,9 +28,7 @@ if ( ! $terms || is_wp_error( $terms ) ) {
 		<li class="<?php echo $parent ? '' : 'customer-service-nav-item py-1'; ?>">
 			<a class="customer-service-nav-topic<?php echo $parent ? ' small' : ''; ?> fw-medium d-flex justify-content-between align-items-center gap-1 text-decoration-none py-1" href="<?php echo esc_url( get_permalink( $first[0] ) ); ?>">
 				<?php echo esc_html( $term->name ); ?>
-				<?php if ( ! $open ) : ?>
-					<i class="fa-sharp fa-solid fa-chevron-right small" aria-hidden="true"></i>
-				<?php endif; ?>
+				<i class="fa-sharp fa-solid <?php echo $open ? 'fa-chevron-down text-primary' : 'fa-chevron-right'; ?> small" aria-hidden="true"></i>
 			</a>
 
 			<?php if ( $open ) : ?>

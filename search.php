@@ -1,13 +1,13 @@
+<?php get_header(); ?>
+
 <?php
 /**
  * Zoekresultaten (?s=): elk resultaat met de kaart van zijn eigen type (project, toepassing, anders bericht/pagina).
  */
-get_header();
-
 global $wp_query;
 ?>
 
-<section class="search pb-lg-10 pb-6">
+<section class="search pb-lg-9 pb-6">
 	<div class="container">
 		<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-lg-4 mb-3">
 			<div>

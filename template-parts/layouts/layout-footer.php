@@ -11,7 +11,7 @@ $email    = get_field( 'algemeen_mailadres', 'option' );
 	<div class="container">
 		<div class="footer-card bg-secondary text-white rounded-4">
 			<?php if ( ! empty( $footer['title'] ) || ! empty( $footer['buttons'] ) ) : ?>
-				<div class="footer-cta border-bottom border-white border-opacity-10 d-lg-flex justify-content-between align-items-end gap-4 px-lg-6 px-3 py-lg-8 py-5">
+				<div class="footer-cta border-bottom border-white border-opacity-10 d-lg-flex justify-content-between align-items-end gap-4 px-lg-5 px-3 py-lg-7 py-5">
 					<?php if ( ! empty( $footer['title'] ) || ! empty( $footer['highlight'] ) ) : ?>
 						<h2 class="footer-title display-1 mb-lg-0 mb-4">
 							<?php echo esc_html( $footer['title'] ?? '' ); ?>
@@ -24,7 +24,7 @@ $email    = get_field( 'algemeen_mailadres', 'option' );
 				</div>
 			<?php endif; ?>
 
-			<div class="footer-main px-lg-6 px-3 py-lg-5 py-4">
+			<div class="footer-main px-lg-5 px-3 py-lg-5 py-4">
 				<div class="row gy-4">
 					<div class="footer-column footer-contact col-lg col-md-4 col-12">
 						<strong class="small fw-semibold d-block mb-2"><?php echo esc_html( $company ); ?></strong>
@@ -54,7 +54,7 @@ $email    = get_field( 'algemeen_mailadres', 'option' );
 							<nav class="footer-column col-lg col-md-4 col-sm-6 col-12" aria-label="<?php echo esc_attr( wp_get_nav_menu_name( $location ) ); ?>">
 								<button class="footer-toggle js-footer-toggle small fw-semibold d-flex justify-content-between align-items-center w-100 mb-sm-2" type="button" aria-expanded="false">
 									<?php echo esc_html( wp_get_nav_menu_name( $location ) ); ?>
-									<span class="footer-toggle__icon position-relative flex-shrink-0 d-sm-none" aria-hidden="true"></span>
+									<span class="footer-toggle-icon position-relative flex-shrink-0 d-sm-none" aria-hidden="true"></span>
 								</button>
 								<div class="footer-collapse js-footer-collapse">
 									<?php creators_footer_menu( $location ); ?>
@@ -65,7 +65,7 @@ $email    = get_field( 'algemeen_mailadres', 'option' );
 				</div>
 			</div>
 
-			<div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 px-lg-6 px-3 pb-lg-4 pb-3">
+			<div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 px-lg-5 px-3 pb-lg-4 pb-3">
 				<a class="footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( $company ); ?> - home">
 					<img src="<?php echo esc_url( CREATORS_THEME_URI . '/assets/images/schroeffunderingholland-logo.svg' ); ?>" alt="<?php echo esc_attr( $company ); ?>" width="179" height="41" loading="lazy">
 				</a>

@@ -27,7 +27,7 @@ $pills = ! empty( $args['pills'] );
 			<?php elseif ( get_field( 'location' ) ) : ?>
 				<span class="block-project-location small d-flex align-items-center gap-1"><?php echo esc_html( get_field( 'location' ) ); ?></span>
 			<?php endif; ?>
-			<h3 class="block-project-title text-white mb-0"><?php the_title(); ?></h3>
+			<h3 class="block-project-title fw-bold text-white mb-0"><?php the_title(); ?></h3>
 		</div>
 		<span class="block-project-arrow d-flex justify-content-center align-items-center flex-shrink-0 rounded-circle" aria-hidden="true"><i class="fa-sharp fa-solid fa-arrow-right"></i></span>
 	</div>

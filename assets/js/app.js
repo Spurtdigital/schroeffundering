@@ -66,7 +66,6 @@ $(document).on("click", ".js-toggle-panel", function (e) {
 var replaceMenu = function () {
     if ($(window).width() < mq.xl) {
         $(".js-panel-menu").append($(".js-main-menu"));
-        $(".js-panel-menu").append($(".js-header-top-menu"));
     } else {
         $(".js-main-nav").prepend($(".js-main-menu"));
         $(".js-toggle-panel").removeClass("is-active").attr("aria-expanded", false);
@@ -172,6 +171,29 @@ document.querySelectorAll(".js-quality").forEach((el) => {
     tabs.forEach((tab, index) => tab.addEventListener("click", () => slider.slideTo(index)));
 });
 
+// Toepassing: fotogalerij met thumbnails
+document.querySelectorAll(".js-gallery").forEach((el) => {
+    const section = el.closest(".js-slider-section");
+    const thumbs = section.querySelectorAll(".js-gallery-thumbs > *");
+    if (!thumbs.length) return;
+
+    const gallery = new Swiper(el, {
+        modules: [EffectFade, Navigation],
+        effect: "fade",
+        fadeEffect: { crossFade: true },
+        rewind: true,
+        navigation: {
+            prevEl: section.querySelector(".js-slider-prev"),
+            nextEl: section.querySelector(".js-slider-next")
+        },
+        on: {
+            slideChange: (swiper) => thumbs.forEach((thumb, index) => thumb.classList.toggle("is-active", index === swiper.activeIndex))
+        }
+    });
+
+    thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => gallery.slideTo(index)));
+});
+
 // Home, stappen: klik op een stap toont het bijbehorende beeld
 document.querySelectorAll(".js-steps").forEach((section) => {
     const steps = section.querySelectorAll(".js-step");
@@ -186,6 +208,40 @@ document.querySelectorAll(".js-steps").forEach((section) => {
             });
         });
     });
+});
+
+// Offertewizard: antwoord kiezen = volgende vraag; de antwoorden komen in het berichtveld van het formulier
+document.querySelectorAll(".js-wizard").forEach((wizard) => {
+    const steps = [...wizard.querySelectorAll(".js-wizard-step")];
+    const bars = wizard.querySelectorAll(".js-wizard-bar");
+    const back = wizard.querySelector(".js-wizard-back");
+    const answers = [];
+    let current = 0;
+
+    const show = (index) => {
+        current = index;
+        steps.forEach((step, i) => { step.hidden = i !== index; });
+        bars.forEach((bar, i) => bar.classList.toggle("is-active", i <= index));
+        wizard.querySelector(".js-wizard-current").textContent = index + 1;
+        back.hidden = index === 0;
+        steps[index].querySelector(".js-wizard-title").focus({ preventScroll: true });
+
+        const message = wizard.querySelector("[name='message']");
+        if (message && index === steps.length - 1) message.value = `${answers.join("\n")}\n`;
+    };
+
+    steps.forEach((step, index) => {
+        const options = step.querySelectorAll(".js-wizard-answer");
+        options.forEach((option) => {
+            option.addEventListener("click", () => {
+                options.forEach((el) => el.classList.toggle("is-active", el === option));
+                answers[index] = `${step.dataset.question} ${option.dataset.answer}`;
+                show(index + 1);
+            });
+        });
+    });
+
+    back.addEventListener("click", () => show(current - 1));
 });
 
 // Contactformulier: vooringevuld met de offertebalk van de homepage (?toepassing=&postcode=&omvang=)

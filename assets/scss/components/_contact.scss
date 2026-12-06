@@ -15,9 +15,9 @@
 	&-icon {
 		border: 1px solid $primary;
 		color: $primary;
-		height: 32px;
+		height: 28px;
 		transition: background-color .2s ease, color .2s ease;
-		width: 32px;
+		width: 28px;
 	}
 
 	&:hover &-icon {
@@ -30,14 +30,13 @@
 .contact-card {
 	&-icon {
 		color: $white;
-		height: 40px;
-		width: 40px;
+		height: 36px;
+		width: 36px;
 	}
 
 	&-arrow {
 		color: $primary;
 		flex-shrink: 0;
-		font-size: 14px;
 		transition: transform .2s ease;
 	}
 
@@ -58,7 +57,6 @@
 
 		&--today {
 			background-color: $orange-100;
-			font-weight: 700;
 			margin: 0 -8px;
 			padding: 6px 8px;
 		}

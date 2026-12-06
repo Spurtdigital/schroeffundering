@@ -9,7 +9,7 @@
 	&-title {
 		letter-spacing: -.02em;
 		line-height: 1.05;
-		max-width: 620px;
+		max-width: 560px;
 	}
 
 	// Menunaam: onder sm een uitklapknop met +, vanaf sm een gewone kop
@@ -26,7 +26,7 @@
 		}
 
 		// Twee streepjes over elkaar: de verticale draait plat, + wordt -
-		&__icon {
+		&-icon {
 			display: block;
 			height: 12px;
 			width: 12px;
@@ -49,7 +49,7 @@
 			}
 		}
 
-		&.is-active &__icon::after {
+		&.is-active &-icon::after {
 			transform: rotate(0deg);
 		}
 	}
@@ -104,12 +104,12 @@
 				border-radius: 50%;
 				color: $white;
 				display: flex;
-				font-size: 14px;
-				height: 36px;
+				font-size: 13px;
+				height: 32px;
 				justify-content: center;
 				text-decoration: none;
 				transition: background-color .2s ease, color .2s ease;
-				width: 36px;
+				width: 32px;
 
 				&:hover {
 					background-color: $primary;
@@ -120,7 +120,7 @@
 
 	&-logo img {
 		display: block;
-		height: 32px;
+		height: 28px;
 		width: auto;
 	}
 

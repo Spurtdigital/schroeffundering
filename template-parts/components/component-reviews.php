@@ -2,19 +2,22 @@
 /**
  * Reviews-slider (Thema opties → Reviews).
  * Gebruik: get_template_part( 'template-parts/components/component', 'reviews' );
+ * Andere witruimte: [ 'class' => 'pb-lg-9 pb-6' ], grotere kaarten en score: [ 'large' => true ]
  */
 if ( ! have_rows( 'reviews_items', 'option' ) ) {
 	return;
 }
+
+$large = ! empty( $args['large'] );
 ?>
-<section class="reviews js-slider-section py-lg-8 py-6 overflow-hidden">
+<section class="reviews<?php echo $large ? ' reviews--large' : ''; ?> js-slider-section <?php echo esc_attr( $args['class'] ?? 'py-lg-7 py-6' ); ?> overflow-hidden">
 	<div class="container">
 		<div class="d-flex justify-content-between align-items-end gap-2 mb-lg-3 mb-2">
 			<div class="d-flex align-items-end gap-2">
 				<span class="reviews-score lh-1"><?php echo esc_html( get_field( 'reviews_score', 'option' ) ); ?></span>
 				<div>
 					<?php get_template_part( 'template-parts/components/component', 'stars', [ 'class' => 'd-block' ] ); ?>
-					<h2 class="display-5 mb-0"><?php echo esc_html( get_field( 'reviews_title', 'option' ) ); ?></h2>
+					<h2 class="display-5 mb-0"><?php echo creators_heading( get_field( 'reviews_title', 'option' ) ); ?></h2>
 				</div>
 			</div>
 			<?php get_template_part( 'template-parts/components/component', 'slider-arrows' ); ?>
@@ -23,7 +26,7 @@ if ( ! have_rows( 'reviews_items', 'option' ) ) {
 		<div class="slider js-slider swiper overflow-visible">
 			<div class="swiper-wrapper row gx-2 flex-nowrap">
 				<?php while ( have_rows( 'reviews_items', 'option' ) ) : the_row(); ?>
-					<div class="swiper-slide col-10 col-md-6 col-xl-3 h-auto">
+					<div class="swiper-slide <?php echo $large ? 'reviews-slide col-10 col-md-6' : 'col-10 col-md-6 col-xl-3'; ?> h-auto">
 						<div class="reviews-item d-flex flex-column h-100 bg-white rounded-4 p-lg-4 p-3">
 							<div class="d-flex justify-content-between align-items-center mb-2">
 								<?php get_template_part( 'template-parts/components/component', 'stars' ); ?>

@@ -2,7 +2,7 @@
 	// Formulier
 	// Foto vult de resterende hoogte, zodat de kolom gelijk eindigt met het formulier
 	&-quote {
-		min-height: 240px;
+		min-height: 216px;
 
 		&-image {
 			height: 100%;
@@ -46,7 +46,7 @@
 		}
 
 		legend {
-			font-size: 14px;
+			font-size: 13px;
 			font-weight: 700;
 			margin-bottom: 8px;
 		}
@@ -93,7 +93,7 @@
 		// Bootstrap form-floating, maar label altijd klein bovenin en placeholder zichtbaar
 		.form-floating {
 			> .form-control {
-				font-size: 14px;
+				font-size: 13px;
 				padding-bottom: .625rem;
 				padding-top: 1.625rem;
 
@@ -103,7 +103,7 @@
 			}
 
 			> textarea.form-control {
-				height: 100px;
+				height: 88px;
 			}
 
 			> label {
@@ -136,7 +136,7 @@
 	// Kaart en openingstijden
 	&-map {
 		background-color: $gray-200;
-		min-height: 360px;
+		min-height: 324px;
 
 		&-image {
 			height: 100%;
@@ -162,7 +162,6 @@
 			background-color: $secondary;
 			color: $white;
 			font-size: 12px;
-			font-weight: 600;
 			padding: 4px 10px;
 			white-space: nowrap;
 

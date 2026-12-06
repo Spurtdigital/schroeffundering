@@ -1,11 +1,11 @@
 .faq {
 	&-intro {
-		max-width: 420px;
+		max-width: 376px;
 	}
 
 	&-question {
 		cursor: pointer;
-		min-height: 56px;
+		min-height: 60px;
 		list-style: none;
 		transition: color .2s ease;
 
@@ -20,9 +20,9 @@
 
 	// Plus/min-icoon met twee lijntjes
 	&-toggle {
-		border: 1px solid rgba($secondary, .15);
+		background-color: var(--#{$prefix}body-bg);
 		height: 28px;
-		transition: background-color .2s ease, border-color .2s ease;
+		transition: background-color .2s ease;
 		width: 28px;
 
 		&::before,
@@ -45,7 +45,6 @@
 
 	&-item[open] &-toggle {
 		background-color: $primary;
-		border-color: $primary;
 		color: $white;
 
 		&::after {
@@ -54,8 +53,6 @@
 	}
 
 	&-answer {
-		max-width: 680px;
-
 		> :last-child {
 			margin-bottom: 0;
 		}

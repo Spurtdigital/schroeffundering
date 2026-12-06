@@ -1,7 +1,6 @@
-<?php
-/* Template Name: Page - Home */
-get_header();
+<?php /* Template Name: Page - Home */ get_header(); ?>
 
+<?php
 $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ] );
 ?>
 
@@ -14,7 +13,7 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 						<?php echo wp_get_attachment_image( get_sub_field( 'image' ), 'full', false, [ 'class' => 'home-hero-image position-absolute top-0 start-0 w-100 h-100 object-fit-cover', 'sizes' => '100vw', 'loading' => 1 === get_row_index() ? 'eager' : 'lazy', 'fetchpriority' => 1 === get_row_index() ? 'high' : 'auto' ] ); ?>
 						<div class="home-hero-content container position-relative">
 							<?php if ( get_sub_field( 'label' ) ) : ?>
-								<span class="home-hero-badge xs d-inline-flex align-items-center gap-1 rounded-pill mb-2"><?php echo esc_html( get_sub_field( 'label' ) ); ?></span>
+								<span class="home-hero-badge d-inline-flex align-items-center gap-1 rounded-pill mb-2"><?php echo esc_html( get_sub_field( 'label' ) ); ?></span>
 							<?php endif; ?>
 							<<?php echo $tag; ?> class="home-hero-title display-1 mb-1"><?php echo creators_title( get_sub_field( 'title' ) ); ?></<?php echo $tag; ?>>
 							<?php if ( get_sub_field( 'text' ) ) : ?>
@@ -88,7 +87,7 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 </section>
 
 <?php if ( $applications->have_posts() ) : ?>
-	<section class="home-applications js-slider-section pt-lg-6 pt-4 pb-lg-10 pb-6 overflow-hidden">
+	<section class="home-applications js-slider-section pt-lg-5 pt-4 pb-lg-9 pb-6 overflow-hidden">
 		<div class="container">
 			<?php get_template_part( 'template-parts/components/component', 'section-header', [ 'label' => get_field( 'applications_label' ), 'title' => get_field( 'applications_title' ) ?: __( 'Wat ga je bouwen?', 'creators' ), 'arrows' => true ] ); ?>
 
@@ -106,15 +105,15 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 <?php endif; ?>
 
 <?php if ( have_rows( 'steps_items' ) ) : ?>
-	<section class="home-steps js-steps pb-lg-10 pb-6">
+	<section class="home-steps js-steps pb-lg-9 pb-6">
 		<div class="container">
-			<div class="home-steps-card bg-secondary text-white rounded-5 p-lg-6 p-3">
+			<div class="home-steps-card bg-secondary text-white rounded-5 p-lg-5 p-3">
 				<div class="d-lg-flex justify-content-between align-items-end gap-4 mb-lg-4 mb-3">
 					<div>
 						<?php if ( get_field( 'steps_label' ) ) : ?>
 							<span class="small fw-semibold d-block text-primary mb-1"><?php echo esc_html( get_field( 'steps_label' ) ); ?></span>
 						<?php endif; ?>
-						<h2 class="display-4 mb-lg-0 mb-1"><?php echo esc_html( get_field( 'steps_title' ) ); ?></h2>
+						<h2 class="display-4 mb-lg-0 mb-1"><?php echo creators_heading( get_field( 'steps_title' ) ); ?></h2>
 					</div>
 					<p class="home-steps-intro small opacity-75 mb-0"><?php echo esc_html( get_field( 'steps_text' ) ); ?></p>
 				</div>
@@ -138,11 +137,11 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 					<div class="col-lg-6">
 						<div class="home-steps-media position-relative overflow-hidden rounded-4" aria-live="polite">
 							<?php while ( have_rows( 'steps_items' ) ) : the_row(); ?>
-								<div class="home-steps-panel js-step-panel<?php echo 1 === get_row_index() ? ' is-active' : ''; ?> position-absolute top-0 start-0 w-100 h-100">
+								<div class="step-panel js-step-panel<?php echo 1 === get_row_index() ? ' is-active' : ''; ?> position-absolute top-0 start-0 w-100 h-100">
 									<?php echo wp_get_attachment_image( get_sub_field( 'image' ), 'large', false, [ 'class' => 'w-100 h-100 object-fit-cover' ] ); ?>
 									<div class="home-steps-content position-absolute bg-white rounded-3 p-2">
 										<span class="xs fw-semibold d-block text-primary"><?php echo esc_html( sprintf( __( 'Stap %02d', 'creators' ), get_row_index() ) ); ?></span>
-										<h3 class="display-6 mb-1"><?php echo esc_html( get_sub_field( 'title' ) ); ?></h3>
+										<h3 class="display-6 mb-1"><?php echo creators_heading( get_sub_field( 'title' ) ); ?></h3>
 										<p class="xs opacity-75 mb-0"><?php echo esc_html( get_sub_field( 'text' ) ); ?></p>
 									</div>
 								</div>
@@ -156,7 +155,7 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 <?php endif; ?>
 
 <?php if ( have_rows( 'quality_items' ) ) : ?>
-	<section class="home-quality js-slider-section pb-lg-10 pb-6">
+	<section class="home-quality js-slider-section pb-lg-9 pb-6">
 		<div class="container">
 			<?php get_template_part( 'template-parts/components/component', 'section-header', [ 'label' => get_field( 'quality_label' ), 'title' => get_field( 'quality_title' ), 'arrows' => count( get_field( 'quality_items' ) ) > 1 ] ); ?>
 
@@ -171,9 +170,9 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 									</div>
 								</div>
 								<div class="col-lg-6">
-									<div class="home-quality-content d-flex flex-column justify-content-center align-items-start h-100 bg-white rounded-5 px-lg-7 px-3 py-lg-6 py-4">
+									<div class="home-quality-content d-flex flex-column justify-content-center align-items-start h-100 bg-white rounded-5 px-lg-6 px-3 py-lg-5 py-4">
 										<span class="xs mb-2" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', get_row_index() ) ); ?><strong>/<?php echo esc_html( sprintf( '%02d', count( get_field( 'quality_items' ) ) ) ); ?></strong></span>
-										<h3 class="home-quality-title display-4 mb-2"><?php echo esc_html( get_sub_field( 'title' ) ); ?></h3>
+										<h3 class="home-quality-title display-4 mb-2"><?php echo creators_heading( get_sub_field( 'title' ) ); ?></h3>
 										<p class="home-quality-text small mb-0"><?php echo esc_html( get_sub_field( 'text' ) ); ?></p>
 										<?php spurt_add_btns( get_sub_field( 'buttons' ) ?: [], 'mt-2' ); ?>
 									</div>
@@ -197,8 +196,8 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 
 <?php $projects = new WP_Query( [ 'post_type' => 'project', 'posts_per_page' => 6, 'no_found_rows' => true ] ); ?>
 <?php if ( $projects->have_posts() ) : ?>
-	<section class="home-projects js-slider-section px-1 pb-lg-10 pb-6">
-		<div class="home-projects-card bg-white rounded-5 overflow-hidden py-lg-8 py-5">
+	<section class="home-projects js-slider-section px-1 pb-lg-9 pb-6">
+		<div class="home-projects-card bg-white rounded-5 overflow-hidden py-lg-7 py-5">
 			<div class="container">
 				<?php get_template_part( 'template-parts/components/component', 'section-header', [ 'label' => get_field( 'projects_label' ), 'title' => get_field( 'projects_title' ) ?: __( 'Recent gefundeerd', 'creators' ), 'arrows' => true ] ); ?>
 
@@ -218,7 +217,7 @@ $applications = new WP_Query( [ 'post_type' => 'application', 'posts_per_page' =
 
 <?php $articles = new WP_Query( [ 'post_type' => 'post', 'posts_per_page' => 6, 'no_found_rows' => true, 'ignore_sticky_posts' => true ] ); ?>
 <?php if ( $articles->have_posts() ) : ?>
-	<section class="home-news js-slider-section pb-lg-10 pb-6 overflow-hidden">
+	<section class="home-news js-slider-section pb-lg-9 pb-6 overflow-hidden">
 		<div class="container">
 			<?php get_template_part( 'template-parts/components/component', 'section-header', [ 'label' => get_field( 'news_label' ), 'title' => get_field( 'news_title' ) ?: __( 'Lees je in voordat je bouwt', 'creators' ), 'arrows' => true ] ); ?>
 

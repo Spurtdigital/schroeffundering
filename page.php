@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<section class="page-header pb-lg-6 pb-4">
+<section class="page-header pt-lg-4 pt-2 pb-lg-5 pb-4">
 	<div class="container">
 		<?php get_template_part( 'template-parts/components/component', 'breadcrumb' ); ?>
 		<h1 class="display-1 mb-0"><?php echo creators_title( get_field( 'alternative_title' ) ); ?></h1>

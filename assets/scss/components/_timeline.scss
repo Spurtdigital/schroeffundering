@@ -1,0 +1,94 @@
+// Beeld dat meewisselt met een stap (.js-steps: home en dagplanning)
+.step-panel {
+	opacity: 0;
+	transition: opacity .5s ease, visibility 0s linear .5s;
+	visibility: hidden;
+
+	&.is-active {
+		opacity: 1;
+		transition: opacity .5s ease, visibility 0s;
+		visibility: visible;
+	}
+}
+
+// Dagplanning (component-timeline)
+.timeline {
+	&-intro {
+		max-width: 344px;
+	}
+
+	&-media {
+		background-color: $gray-200;
+		min-height: 288px;
+
+		@include media-breakpoint-up(lg) {
+			min-height: 416px;
+		}
+	}
+
+	&-badge {
+		left: 16px;
+		padding: 10px 16px;
+		top: 16px;
+	}
+
+	&-item {
+		background-color: var(--#{$prefix}body-bg);
+		border: 0;
+		color: inherit;
+		text-align: left;
+		transition: background-color .35s ease, color .35s ease;
+
+		&:hover {
+			background-color: $gray-200;
+		}
+
+		&.is-active {
+			background-color: $secondary;
+			color: $white;
+		}
+	}
+
+	&-time {
+		opacity: .6;
+		transition: color .35s ease, opacity .35s ease;
+		width: 56px;
+	}
+
+	&-item.is-active &-time {
+		color: $primary;
+		opacity: 1;
+	}
+
+	// Toelichting klapt open bij de actieve stap
+	&-text {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition: grid-template-rows .35s ease, opacity .35s ease;
+		visibility: hidden;
+	}
+
+	&-item.is-active &-text {
+		grid-template-rows: 1fr;
+		opacity: .75;
+		visibility: visible;
+	}
+
+	&-dot {
+		background-color: $white;
+		border: 0 solid $primary;
+		height: 20px;
+		transition: border-width .25s ease;
+		width: 20px;
+	}
+
+	&-item.is-active &-dot {
+		border-width: 7px;
+	}
+
+	&-number {
+		height: 28px;
+		width: 28px;
+	}
+}

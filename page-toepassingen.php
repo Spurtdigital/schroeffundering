@@ -1,7 +1,6 @@
-<?php
-/* Template Name: Page - Toepassingen (overzicht) */
-get_header();
+<?php /* Template Name: Page - Toepassingen (overzicht) */ get_header(); ?>
 
+<?php
 $segments = acf_get_field( 'field_application_segment' )['choices'] ?? [];
 $segment  = sanitize_key( $_GET['segment'] ?? '' );
 $segment  = isset( $segments[ $segment ] ) ? $segment : '';
@@ -14,9 +13,6 @@ $applications = new WP_Query( [
 	'meta_query'     => $segment ? [ [ 'key' => 'segment', 'value' => $segment ] ] : [],
 ] );
 
-// CTA-kaart na de 9e toepassing, of als laatste bij minder toepassingen
-$cta = min( 9, $applications->post_count );
-
 $links = [ [ 'title' => __( 'Alle', 'creators' ), 'url' => get_permalink(), 'active' => ! $segment ] ];
 
 foreach ( $segments as $value => $label ) {
@@ -24,10 +20,10 @@ foreach ( $segments as $value => $label ) {
 }
 ?>
 
-<section class="applications pb-lg-10 pb-6">
+<section class="applications pb-lg-9 pb-6">
 	<div class="container">
-		<div class="applications-header d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
-			<div class="applications-heading">
+		<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+			<div>
 				<h1 class="display-3 mb-1"><?php echo creators_title( get_field( 'alternative_title' ) ); ?></h1>
 				<?php if ( get_field( 'intro' ) ) : ?>
 					<p class="applications-intro small opacity-75 mb-0"><?php echo esc_html( get_field( 'intro' ) ); ?></p>
@@ -50,7 +46,7 @@ foreach ( $segments as $value => $label ) {
 					<?php get_template_part( 'template-parts/blocks/block', 'application' ); ?>
 				</div>
 
-				<?php if ( $applications->current_post + 1 === $cta ) : ?>
+				<?php if ( $applications->current_post + 1 === min( 9, $applications->post_count ) ) : // CTA-kaart na de 9e toepassing, of als laatste ?>
 					<div class="col-lg-4 col-md-6">
 						<?php get_template_part( 'template-parts/components/component', 'cta-card', [ 'plain' => true ] ); ?>
 					</div>

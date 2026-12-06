@@ -11,12 +11,46 @@
 .reviews {
 	&-score {
 		font-family: $display-font-family;
-		font-size: 64px;
+		font-size: 58px;
 		font-weight: 800;
 		letter-spacing: -.04em;
 
 		@include media-breakpoint-down(md) {
-			font-size: 44px;
+			font-size: 40px;
+		}
+	}
+
+	// Grotere variant (toepassing): vaste kaartbreedte, de laatste kaart steekt buiten de container
+	&--large &-slide {
+		@include media-breakpoint-up(xl) {
+			flex: 0 0 auto;
+			width: 336px; // 356px kaart + 16px gutter
+		}
+	}
+
+	&--large &-score {
+		@include media-breakpoint-up(md) {
+			font-size: 61px;
+		}
+	}
+
+	&--large &-item-avatar {
+		height: 36px;
+		width: 36px;
+	}
+
+	&--large &-item-text {
+		line-height: 1.75;
+	}
+
+	&--large .rating-stars {
+		font-size: 13px;
+	}
+
+	&--large .slider-arrow {
+		@include media-breakpoint-up(md) {
+			height: 40px;
+			width: 40px;
 		}
 	}
 
@@ -28,8 +62,8 @@
 
 		&-avatar {
 			background-color: $light;
-			height: 32px;
-			width: 32px;
+			height: 28px;
+			width: 28px;
 		}
 	}
 }

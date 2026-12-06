@@ -1,12 +1,12 @@
 // Zoekresultaten (search.php)
 .search {
 	&-intro {
-		max-width: 520px;
+		max-width: 468px;
 	}
 
 	// Ruimte tussen de groepen (projecten, toepassingen, pagina's…)
 	&-group + &-group {
-		margin-top: 64px;
+		margin-top: 56px;
 
 		@include media-breakpoint-down(lg) {
 			margin-top: 40px;
@@ -14,22 +14,22 @@
 	}
 
 	&-form {
-		max-width: 440px;
+		max-width: 396px;
 		width: 100%;
 
 		&-input {
-			font-size: 14px;
+			font-size: 13px;
 		}
 	}
 
 	&-empty {
-		min-height: 380px;
+		min-height: 344px;
 
 		&-icon {
 			background-color: $light;
 			color: $primary;
-			height: 56px;
-			width: 56px;
+			height: 52px;
+			width: 52px;
 		}
 	}
 }

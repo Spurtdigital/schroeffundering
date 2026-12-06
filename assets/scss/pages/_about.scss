@@ -2,9 +2,9 @@
 	&-number {
 		background-color: $secondary;
 		color: $white;
-		height: 36px;
+		height: 32px;
 		transition: background-color .2s ease;
-		width: 36px;
+		width: 32px;
 	}
 
 	&-value {
@@ -15,18 +15,18 @@
 
 	&-team {
 		&-card {
-			min-height: 320px;
+			min-height: 288px;
 		}
 
 		&-image {
 			display: block;
 			height: auto;
-			max-height: 300px;
+			max-height: 272px;
 			width: auto;
 		}
 
 		&-text {
-			max-width: 560px;
+			max-width: 504px;
 		}
 	}
 
@@ -35,26 +35,6 @@
 
 		&-number {
 			color: $primary;
-		}
-	}
-
-	&-gallery {
-		&-image {
-			display: block;
-			height: 332px;
-			object-fit: cover;
-			width: 100%;
-
-			&--large {
-				height: 680px;
-			}
-
-			@include media-breakpoint-down(lg) {
-				&,
-				&--large {
-					height: 320px;
-				}
-			}
 		}
 	}
 }

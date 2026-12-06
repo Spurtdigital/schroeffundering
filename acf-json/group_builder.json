@@ -857,13 +857,6 @@
                 "operator": "==",
                 "value": "project"
             }
-        ],
-        [
-            {
-                "param": "post_type",
-                "operator": "==",
-                "value": "application"
-            }
         ]
     ],
     "menu_order": 10,
@@ -877,5 +870,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794860281
+    "modified": 1796156456
 }

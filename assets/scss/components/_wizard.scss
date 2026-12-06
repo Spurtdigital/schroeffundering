@@ -1,0 +1,118 @@
+// Offertewizard (component-quote-wizard)
+.wizard {
+	scroll-margin-top: 80px;
+
+	&-number {
+		background-color: rgba($white, .12);
+		height: 28px;
+		width: 28px;
+		z-index: 1;
+	}
+
+	&-step:first-child &-number {
+		background-color: $primary;
+	}
+
+	// Lijntje tussen de stappen
+	&-step + &-step::before {
+		background-color: rgba($white, .12);
+		bottom: 50%;
+		content: "";
+		height: 32px;
+		left: 13px;
+		position: absolute;
+		transform: translateY(-12px);
+		width: 2px;
+	}
+
+	// Medewerker staat op de onderrand van de kaart; onder lg op de rand van de vragenkaart (gy-4 = 32px)
+	&-call {
+		margin-bottom: -32px;
+
+		@include media-breakpoint-up(lg) {
+			margin-bottom: -40px; // = py-lg-5 van de kaart
+		}
+	}
+
+	&-image {
+		height: auto;
+		max-height: 100px;
+		width: auto;
+
+		@include media-breakpoint-up(md) {
+			max-height: 116px;
+		}
+	}
+
+	&-bubble {
+		border-bottom-left-radius: 4px !important; // tekstballon
+		color: $secondary;
+		transition: color .3s ease;
+
+		&:hover {
+			color: $primary;
+		}
+	}
+
+	&-card {
+		box-shadow: 0 24px 48px rgba($black, .25);
+		color: $secondary;
+
+		@include media-breakpoint-up(lg) {
+			min-height: 404px;
+		}
+	}
+
+	&-bar {
+		background-color: var(--#{$prefix}body-bg);
+		border-radius: 3px;
+		height: 5px;
+		transition: background-color .35s ease;
+
+		&.is-active {
+			background-color: $primary;
+		}
+	}
+
+	&-title {
+		outline: 0;
+	}
+
+	&-answer {
+		border: 2px solid $gray-200;
+		color: inherit;
+		min-height: 64px;
+		text-align: left;
+		transition: border-color .3s ease;
+
+		&:hover,
+		&.is-active {
+			border-color: $primary;
+		}
+	}
+
+	&-arrow {
+		background-color: $secondary;
+		color: $white;
+		height: 28px;
+		transition: background-color .3s ease;
+		width: 28px;
+	}
+
+	&-answer:hover &-arrow,
+	&-answer.is-active &-arrow {
+		background-color: $primary;
+	}
+
+	&-back {
+		background: none;
+		border: 0;
+		color: inherit;
+		padding: 0;
+		transition: color .3s ease;
+
+		&:hover {
+			color: $primary;
+		}
+	}
+}

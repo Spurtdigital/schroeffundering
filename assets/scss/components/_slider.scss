@@ -57,10 +57,10 @@
 		background-color: transparent;
 		border: 1px solid rgba($secondary, .2);
 		color: $secondary;
-		height: 40px;
+		height: 36px;
 		overflow: hidden;
 		transition: background-color .35s ease, border-color .35s ease, color .35s ease, opacity .35s ease;
-		width: 40px;
+		width: 36px;
 
 		&--next {
 			--slider-arrow-shift: 14px;
@@ -94,6 +94,33 @@
 		@media (prefers-reduced-motion: reduce) {
 			i {
 				animation: none !important;
+			}
+		}
+	}
+
+	// Over een foto, links en rechts in het midden
+	&-arrows--overlay {
+		pointer-events: none;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 2;
+	}
+
+	&-arrows--overlay &-arrow {
+		background-color: $primary;
+		border-color: $primary;
+		color: $white;
+		pointer-events: auto;
+
+		@include media-breakpoint-up(md) {
+			height: 40px;
+			width: 40px;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				background-color: $secondary;
+				border-color: $secondary;
 			}
 		}
 	}

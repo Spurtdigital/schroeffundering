@@ -11,10 +11,6 @@ function creators_nav_menu($location, $class = '', $depth = 1) {
 	}
 }
 
-function creators_topmenu() {
-	creators_nav_menu('topmenu', 'js-header-top-menu d-flex reset-list gap-2', 2);
-}
-
 /**
  * Footer menu locaties (location => label). De menunaam wordt als kolomtitel getoond.
  */

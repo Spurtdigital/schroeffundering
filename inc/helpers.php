@@ -13,10 +13,17 @@ function creators_page_by_template( $template ) {
 }
 
 /**
+ * Kop met markdown-accent (**tekst**): alleen strong, em en br blijven over. Leeg blijft leeg.
+ */
+function creators_heading( $text ) {
+	return $text ? wp_kses( creators_markdown( $text ), [ 'strong' => [], 'em' => [], 'br' => [] ] ) : '';
+}
+
+/**
  * Titel met optionele markdown-accent (**tekst**) uit een alternatief titelveld, anders de gewone titel.
  */
 function creators_title( $alternative = '' ) {
-	return $alternative ? wp_kses( creators_markdown( $alternative ), [ 'strong' => [], 'em' => [], 'br' => [] ] ) : get_the_title();
+	return $alternative ? creators_heading( $alternative ) : esc_html( get_the_title() );
 }
 
 /**

@@ -25,6 +25,10 @@
 @import "components/cta-card";
 @import "components/filter";
 @import "components/slider";
+@import "components/help-link";
+@import "components/photo-grid";
+@import "components/timeline";
+@import "components/wizard";
 
 // --- LAYOUT
 @import "layout/header";
@@ -42,5 +46,6 @@
 @import "pages/projects";
 @import "pages/search";
 @import "pages/applications";
+@import "pages/application";
 @import "pages/project";
 @import "pages/builder";
