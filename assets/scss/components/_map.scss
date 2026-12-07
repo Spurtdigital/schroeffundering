@@ -1,0 +1,47 @@
+// Kaart met pins (component-map): contactpagina en Local-pagina's
+.map {
+	background-color: $gray-200;
+	min-height: 324px;
+
+	&-image {
+		height: 100%;
+		inset: 0;
+		object-fit: cover;
+		position: absolute;
+		width: 100%;
+	}
+
+	&-pin {
+		transform: translate(-6px, -50%);
+
+		&-dot {
+			background-color: $primary;
+			border: 2px solid $white;
+			box-shadow: 0 0 0 4px rgba($primary, .25);
+			height: 12px;
+			width: 12px;
+		}
+
+		&-label {
+			background-color: $secondary;
+			color: $white;
+			font-size: 12px;
+			padding: 4px 10px;
+			white-space: nowrap;
+
+			@include media-breakpoint-down(md) {
+				font-size: 10px;
+				padding: 2px 8px;
+			}
+		}
+
+		&--highlight &-dot {
+			background-color: $secondary;
+			box-shadow: 0 0 0 4px rgba($secondary, .25);
+		}
+
+		&--highlight &-label {
+			background-color: $primary;
+		}
+	}
+}

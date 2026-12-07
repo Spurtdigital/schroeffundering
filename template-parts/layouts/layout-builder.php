@@ -101,6 +101,37 @@ while ( have_rows( 'builder' ) ) : the_row();
 			</div>
 		</section>
 
+	<?php elseif ( 'highlights' === get_row_layout() ) : ?>
+		<section class="builder-row builder-highlights<?php echo $white; ?>">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-10 mx-auto">
+						<div class="bg-secondary text-white rounded-5 p-lg-4 p-3">
+							<div class="row align-items-center gy-3 gx-lg-4">
+								<div class="col-lg-5">
+									<h2 class="display-5 mb-0"><?php echo creators_heading( get_sub_field( 'title' ) ); ?></h2>
+								</div>
+								<?php if ( have_rows( 'items' ) ) : ?>
+									<div class="col-lg-7">
+										<ul class="row g-1 reset-list mb-0">
+											<?php while ( have_rows( 'items' ) ) : the_row(); ?>
+												<li class="col-sm-6">
+													<span class="builder-highlights-item small fw-medium d-flex align-items-center gap-1 h-100 rounded-3 p-2">
+														<span class="builder-highlights-check d-flex justify-content-center align-items-center flex-shrink-0 bg-primary rounded-circle" aria-hidden="true"><i class="fa-sharp fa-solid fa-check"></i></span>
+														<?php echo esc_html( get_sub_field( 'text' ) ); ?>
+													</span>
+												</li>
+											<?php endwhile; ?>
+										</ul>
+									</div>
+								<?php endif; ?>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
 	<?php elseif ( 'toc' === get_row_layout() ) : ?>
 		<section class="builder-row builder-toc<?php echo $white; ?>">
 			<div class="container">

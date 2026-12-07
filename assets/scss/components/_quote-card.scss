@@ -1,0 +1,27 @@
+// Offertekaart met toepassingen als keuzetegels (component-quote-card)
+.quote-card {
+	&-option {
+		border: 2px solid $gray-200;
+		cursor: pointer;
+		transition: border-color .2s ease;
+
+		&:hover,
+		&:has(input:checked) {
+			border-color: $primary;
+		}
+
+		&:has(input:focus-visible) {
+			outline: 2px solid $primary;
+			outline-offset: 2px;
+		}
+	}
+
+	&-image {
+		height: 40px;
+		width: 40px;
+	}
+
+	.rating-stars {
+		color: $primary;
+	}
+}

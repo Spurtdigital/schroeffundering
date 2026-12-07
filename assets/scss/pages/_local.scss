@@ -1,0 +1,66 @@
+// Local (single-local.php)
+.local {
+	&-hero {
+		&-card {
+			min-height: 504px;
+		}
+
+		// Verloop van links, zodat de tekst leesbaar blijft op de foto
+		&-card::after {
+			background: linear-gradient(to right, rgba($secondary, .92), rgba($secondary, .55) 55%, rgba($secondary, .2));
+			content: "";
+			inset: 0;
+			pointer-events: none;
+			position: absolute;
+		}
+
+		&-content {
+			z-index: 1;
+		}
+
+		&-badge {
+			padding: 4px 12px;
+
+			&::before {
+				background-color: $primary;
+				border-radius: 50%;
+				content: "";
+				height: 6px;
+				width: 6px;
+			}
+		}
+
+		&-title {
+			line-height: 1;
+
+			strong {
+				display: block;
+			}
+		}
+
+		&-intro {
+			max-width: 448px;
+		}
+	}
+
+	&-area {
+		&-title strong {
+			display: block;
+		}
+
+		&-map {
+			min-height: 432px;
+		}
+
+		&-link {
+			border-bottom: 1px solid $border-color;
+			color: $secondary;
+			transition: color .2s ease;
+
+			&:hover,
+			&[aria-current="page"] {
+				color: $primary;
+			}
+		}
+	}
+}

@@ -29,6 +29,9 @@
 @import "components/photo-grid";
 @import "components/timeline";
 @import "components/wizard";
+@import "components/map";
+@import "components/quote-card";
+@import "components/call-card";
 
 // --- LAYOUT
 @import "layout/header";
@@ -49,3 +52,5 @@
 @import "pages/application";
 @import "pages/project";
 @import "pages/builder";
+@import "pages/local";
+@import "pages/area";

@@ -1718,6 +1718,188 @@
             "layout": "block",
             "prefix_label": 0,
             "prefix_name": 0
+        },
+        {
+            "key": "field_options_local_tab",
+            "label": "Local",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_options_local",
+            "label": "Local-pagina's",
+            "name": "local",
+            "type": "group",
+            "instructions": "Gedeelde teksten voor alle Local-pagina's. Gebruik %s voor de naam van de regio, **tekst** voor oranje.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_options_local_quote_title",
+                    "label": "Offertekaart: titel",
+                    "name": "quote_title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Wat wil je funderen?\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_local_quote_text",
+                    "label": "Offertekaart: tekst",
+                    "name": "quote_text",
+                    "type": "text",
+                    "instructions": "Bijv. \"Kies je project, binnen 24 uur je offerte\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_local_call_label",
+                    "label": "Belkaart: label",
+                    "name": "call_label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Contact opnemen met ons?\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_local_call_title",
+                    "label": "Belkaart: titel",
+                    "name": "call_title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Ook een tof project draaien in **%s**?\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_local_employee",
+                    "label": "Belkaart: medewerker",
+                    "name": "employee",
+                    "type": "select",
+                    "instructions": "Kies uit Thema opties → Medewerkers.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {},
+                    "default_value": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0
+                },
+                {
+                    "key": "field_options_local_area_label",
+                    "label": "Werkgebied: label",
+                    "name": "area_label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Werkgebied\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_local_area_title",
+                    "label": "Werkgebied: titel",
+                    "name": "area_title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Wij zijn actief in **heel Nederland**\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_local_area_text",
+                    "label": "Werkgebied: tekst",
+                    "name": "area_text",
+                    "type": "textarea",
+                    "instructions": "Onder de titel, naast de kaart (kaart en pins komen van de contactpagina).",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "rows": 2,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_options_local_read_label",
+                    "label": "Artikelen: label",
+                    "name": "read_label",
+                    "type": "text",
+                    "instructions": "Bijv. \"Anderen bekeken ook\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_options_local_read_title",
+                    "label": "Artikelen: titel",
+                    "name": "read_title",
+                    "type": "text",
+                    "instructions": "Bijv. \"Kennis & tips\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
         }
     ],
     "location": [
@@ -1738,5 +1920,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796156632
+    "modified": 1796566403
 }

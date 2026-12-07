@@ -1,0 +1,32 @@
+// Werkgebied-overzicht (page-werkgebied.php)
+.area {
+	&-intro {
+		max-width: 576px;
+	}
+
+	// Kaart blijft staan tijdens het scrollen langs de regio's
+	&-aside {
+		@include media-breakpoint-up(lg) {
+			position: sticky;
+			top: 120px; // onder de vaste header
+		}
+	}
+
+	&-map {
+		min-height: 432px;
+	}
+
+	&-region-title,
+	&-place {
+		color: $secondary;
+		transition: color .2s ease;
+
+		&:hover {
+			color: $primary;
+		}
+	}
+
+	&-place {
+		border-top: 1px solid $border-color;
+	}
+}

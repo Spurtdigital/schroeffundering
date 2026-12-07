@@ -1,0 +1,29 @@
+// Donkere belkaart met medewerker (component-call-card)
+.call-card {
+	min-height: 344px;
+
+	&-content {
+		z-index: 1;
+	}
+
+	&-title {
+		line-height: 1.1;
+		max-width: 304px;
+	}
+
+	&-whatsapp {
+		background-color: rgba($white, .1);
+
+		&:hover {
+			background-color: rgba($white, .2);
+		}
+	}
+
+	&-image {
+		bottom: 0;
+		height: auto;
+		max-height: 60%;
+		right: 16px;
+		width: auto;
+	}
+}

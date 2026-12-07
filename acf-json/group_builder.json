@@ -824,6 +824,67 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_builder_highlights": {
+                    "key": "layout_builder_highlights",
+                    "name": "highlights",
+                    "label": "Highlights (donkere band)",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_builder_highlights_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "Gebruik **tekst** voor oranje.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            }
+                        },
+                        {
+                            "key": "field_builder_highlights_items",
+                            "label": "Punten",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "Korte punten met een vinkje, twee per rij.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "min": 0,
+                            "max": 0,
+                            "button_label": "Punt toevoegen",
+                            "collapsed": "",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_builder_highlights_items_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "parent_repeater": "field_builder_highlights_items"
+                                }
+                            ]
+                        }
+                    ]
                 }
             },
             "button_label": "Blok toevoegen",
@@ -857,6 +918,13 @@
                 "operator": "==",
                 "value": "project"
             }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "local"
+            }
         ]
     ],
     "menu_order": 10,
@@ -870,5 +938,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796156456
+    "modified": 1796566403
 }

@@ -3,12 +3,13 @@
  * Yoast-breadcrumb: overzichtspagina als tussenstap en een eigen scheidingsteken.
  */
 
-// Projecten, toepassingen en klantenservice-artikelen hebben geen archief: voeg de overzichtspagina (paginatemplate) toe als tussenstap.
+// Projecten, toepassingen, klantenservice-artikelen en Local hebben geen archief: voeg de overzichtspagina (paginatemplate) toe als tussenstap.
 add_filter( 'wpseo_breadcrumb_links', function ( $links ) {
 	$templates = [
 		'project'         => 'page-project.php',
 		'application'     => 'page-toepassingen.php',
 		'customerservice' => 'page-klantenservice.php',
+		'local'           => 'page-werkgebied.php',
 	];
 
 	if ( ! is_singular( array_keys( $templates ) ) ) {

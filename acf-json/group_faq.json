@@ -98,6 +98,20 @@
                 "operator": "==",
                 "value": "page-klantenservice.php"
             }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "local"
+            }
+        ],
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-werkgebied.php"
+            }
         ]
     ],
     "menu_order": 10,
@@ -109,5 +123,5 @@
     "active": false,
     "description": "Kloonbron: wordt als tab \"Veelgestelde vragen\" gebruikt in Klantenservice en het Projectenoverzicht.",
     "show_in_rest": 0,
-    "modified": 1794860281
+    "modified": 1796569567
 }

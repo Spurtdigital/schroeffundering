@@ -1,11 +1,7 @@
 <?php
 
+// De wrapper-span (.wpcf7-form-control-wrap) blijft staan: CF7 zet daar de foutmelding per veld in
 add_filter('wpcf7_form_elements', function($content) {
-	$content = preg_replace(
-		'/<(span).*?class="\s*(?:.*\s)?wpcf7-form-control-wrap(?:\s[^"]+)?\s*"[^\>]*>(.*)<\/\1>/i',
-		'\2',
-		$content
-	);
 	return str_replace('<br />', '', $content);
 });
 

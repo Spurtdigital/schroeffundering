@@ -49,15 +49,7 @@
 	<div class="container">
 		<div class="row g-2">
 			<div class="col-lg-7">
-				<div class="contact-map position-relative h-100 overflow-hidden rounded-5">
-					<?php echo wp_get_attachment_image( get_field( 'visit_map' ), 'large', false, [ 'class' => 'contact-map-image' ] ); ?>
-					<?php if ( get_field( 'visit_show_pins' ) ) : while ( have_rows( 'visit_pins' ) ) : the_row(); ?>
-						<span class="contact-pin<?php echo get_sub_field( 'highlight' ) ? ' contact-pin--highlight' : ''; ?> position-absolute d-flex align-items-center gap-1" style="left: <?php echo esc_attr( (float) get_sub_field( 'x' ) ); ?>%; top: <?php echo esc_attr( (float) get_sub_field( 'y' ) ); ?>%;">
-							<span class="contact-pin-dot rounded-circle"></span>
-							<span class="contact-pin-label fw-semibold rounded-pill"><?php echo esc_html( get_sub_field( 'name' ) ); ?></span>
-						</span>
-					<?php endwhile; endif; ?>
-				</div>
+				<?php get_template_part( 'template-parts/components/component', 'map', [ 'class' => 'h-100' ] ); ?>
 			</div>
 
 			<div class="col-lg-5">

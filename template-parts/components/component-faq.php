@@ -6,6 +6,7 @@
  * get_template_part( 'template-parts/components/component', 'faq', [ 'aside' => 'cta-card', 'aside_args' => get_field( 'cta' ) ] );
  * Met belknop en twee gelijke kolommen: get_template_part( ..., 'faq', [ 'call' => true ] );
  * Eigen vragen aangevuld met de algemene (Thema opties → Veelgestelde vragen): [ 'global' => true ]
+ * Met aside: intro onder de titel [ 'intro' => true ], balk naar de klantenservice onder de vragen [ 'more' => true ]
  */
 $source  = empty( $args['global'] ) ? false : 'option';
 $sources = $source ? [ false, 'option' ] : [ false ];
@@ -24,7 +25,16 @@ $call  = ! empty( $args['call'] ) && get_field( 'algemeen_telefoonnummer', 'opti
 				<div class="col-lg-7">
 					<span class="faq-label small fw-semibold d-block text-primary mb-1"><?php echo esc_html( get_field( 'faq_label', $source ) ); ?></span>
 					<h2 class="display-4 mb-lg-3 mb-2"><?php echo creators_heading( get_field( 'faq_title', $source ) ); ?></h2>
+					<?php if ( ! empty( $args['intro'] ) && get_field( 'faq_text', $source ) ) : ?>
+						<p class="faq-intro faq-intro--wide opacity-75 mt-n1 mb-lg-3 mb-2"><?php echo esc_html( get_field( 'faq_text', $source ) ); ?></p>
+					<?php endif; ?>
 					<?php get_template_part( 'template-parts/components/component', 'faq-list', [ 'sources' => $sources ] ); ?>
+					<?php if ( ! empty( $args['more'] ) && creators_page_by_template( 'page-klantenservice.php' ) ) : ?>
+						<a class="faq-more small fw-semibold d-flex justify-content-between align-items-center gap-2 rounded-4 text-decoration-none px-lg-3 px-2 mt-1" href="<?php echo esc_url( get_permalink( creators_page_by_template( 'page-klantenservice.php' ) ) ); ?>">
+							<span class="fw-normal"><?php esc_html_e( 'Staat je vraag er niet tussen?', 'creators' ); ?></span>
+							<span><?php esc_html_e( 'Bekijk de klantenservice', 'creators' ); ?> <i class="fa-sharp fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+						</a>
+					<?php endif; ?>
 				</div>
 				<div class="col-lg-5">
 					<?php get_template_part( 'template-parts/components/component', $aside, $args['aside_args'] ?? [] ); ?>

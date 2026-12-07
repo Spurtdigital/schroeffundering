@@ -58,3 +58,14 @@ function creators_reading_time( $post_id = 0 ) {
 
 	return max( 1, (int) ceil( count( preg_split( '/\s+/u', wp_strip_all_tags( $text ), -1, PREG_SPLIT_NO_EMPTY ) ) / 200 ) );
 }
+
+/**
+ * Local-pagina's voor de werkgebied-lijst: de plaatsen onder deze regio (Friesland → Sneek, Leeuwarden),
+ * anders de plaatsen in dezelfde regio (Sneek → andere plaatsen in Friesland), anders alle regio's.
+ */
+function creators_local_area( $post_id = 0 ) {
+	$post_id = $post_id ?: get_the_ID();
+	$args    = [ 'post_type' => 'local', 'posts_per_page' => -1, 'orderby' => 'title', 'order' => 'ASC' ];
+
+	return get_posts( $args + [ 'post_parent' => $post_id ] ) ?: get_posts( $args + [ 'post_parent' => wp_get_post_parent_id( $post_id ) ] );
+}

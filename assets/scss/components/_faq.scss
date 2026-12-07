@@ -1,6 +1,22 @@
 .faq {
 	&-intro {
 		max-width: 376px;
+
+		&--wide {
+			max-width: 560px;
+		}
+	}
+
+	// Balk onder de vragen naar de klantenservice
+	&-more {
+		border: 1px dashed $border-color;
+		color: $secondary;
+		min-height: 56px;
+		transition: color .2s ease;
+
+		&:hover {
+			color: $primary;
+		}
 	}
 
 	&-question {

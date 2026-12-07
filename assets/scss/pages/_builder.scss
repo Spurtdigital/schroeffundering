@@ -189,3 +189,16 @@
 		}
 	}
 }
+
+// Donkere band met punten (layout highlights)
+.builder-highlights {
+	&-item {
+		background-color: rgba($white, .08);
+	}
+
+	&-check {
+		font-size: 10px;
+		height: 20px;
+		width: 20px;
+	}
+}
